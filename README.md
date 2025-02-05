@@ -1,6 +1,6 @@
 [comment]: # (You may find the following markdown cheat sheet useful: https://www.markdownguide.org/cheat-sheet/. You may also consider using an online Markdown editor such as StackEdit or makeareadme.) 
 
-## Project title: *Medical Screening Assistant: A Chatbot to Help Nurses*
+## Project title: *Medical Screening Assistant - A Chatbot to Help Nurses*
 
 ### Student name: *Raj Vaghela*
 
