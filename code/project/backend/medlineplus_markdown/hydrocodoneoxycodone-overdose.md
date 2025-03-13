@@ -1,0 +1,153 @@
+# Hydrocodone/oxycodone overdose
+
+*Source: [https://medlineplus.gov/ency/article/007285.htm](https://medlineplus.gov/ency/article/007285.htm)*
+
+## Overview
+
+Hydrocodone and oxycodone are opioids, medicines that are mostly used to treat extreme pain.
+
+Hydrocodone and oxycodone overdose occurs when someone intentionally or accidentally takes too much medicine containing these ingredients. A person may accidentally take too much of the medicine because they are not getting pain relief from their normal doses. There are several reasons why a person may intentionally take too much of this medicine. It may be done to try to hurt oneself or to get high or intoxicated.
+
+Factors that have led to opioid misuse in the United States are increased marketing by drug companies, development of new drugs, increased supply of opioids, and prescription by health care providers.
+
+This article is for information only. DO NOT use it to treat or manage an actual overdose. If you or someone you are with has overdosed, call the local emergency number (such as 911), or the local poison control center can be reached directly by calling the national toll-free Poison Help hotline (1-800-222-1222) from anywhere in the United States.
+
+## Poisonous Ingredient
+
+Hydrocodone and oxycodone belong to a class of narcotic medicines called opioids. These medicines are man-made versions of the natural compounds found in opium.
+
+## Where Found
+
+Hydrocodone and oxycodone are most often found in prescription painkillers. The most common painkillers that include these two ingredients are:
+
+* Norco
+* OxyContin
+* Percocet
+* Percodan
+* Vicodin
+* Vicodin ES
+
+These medicines may also be combined with the non-narcotic medicine, acetaminophen (Tylenol).
+
+## Symptoms
+
+When you take the correct or prescribed dose of these medicines, side effects may occur. In addition to relieving pain, you may be drowsy, confused and in a daze, constipated, and possibly nauseated.
+
+When you take too much of these medicines, symptoms become much more serious. Symptoms may develop in many body systems:
+
+EYES, EARS, NOSE, AND THROAT:
+
+* Pinpoint pupils
+
+GASTROINTESTINAL SYSTEM:
+
+* Constipation
+* Nausea
+* Spasms (pain) of the stomach or intestinal tract
+* Vomiting
+
+HEART AND BLOOD VESSELS:
+
+* Low blood pressure
+* Weak pulse
+
+NERVOUS SYSTEM:
+
+* Coma (unresponsiveness)
+* Drowsiness
+* Possible seizures
+
+RESPIRATORY SYSTEM:
+
+* Difficulty breathing
+* Slow breathing that requires more effort
+* Shallow breathing
+* No breathing
+
+SKIN:
+
+* Bluish-colored fingernails and lips (cyanosis)
+
+OTHER SYMPTOMS:
+
+* Muscle damage from being immobile while unresponsive
+
+## Home Care
+
+In most states, Naloxone, the antidote for opiate overdose, is available from the pharmacy without a prescription.
+
+Naloxone is available as an intranasal spray, as well as an intramuscular injection and other FDA-approved product forms.
+
+Seek immediate medical help. DO NOT make a person throw up unless told to do so by poison control or a health care professional. Perform mouth-to-mouth breathing if the person stops breathing.
+
+## Before Calling Emergency
+
+The following information is helpful for emergency assistance:
+
+* The person's age, weight, and condition
+* Name of product (as well as the ingredients and strength, if known)
+* The time it was swallowed
+* The amount swallowed
+* If the medicine was prescribed for the person
+
+However, DO NOT delay calling for help if this information is not immediately available.
+
+## Poison Control
+
+Your local poison control center can be reached directly by calling the national toll-free Poison Help hotline (1-800-222-1222) from anywhere in the United States. This national hotline will let you talk to experts in poisoning. They will give you further instructions.
+
+This is a free and confidential service. All local poison control centers in the United States use this national number. You should call if you have any questions about poisoning or poison prevention. It does NOT need to be an emergency. You can call for any reason, 24 hours a day, 7 days a week.
+
+## What to Expect at the Emergency Room
+
+Take the container with you to the hospital, if possible.
+
+The provider will measure and monitor the person's vital signs, including temperature, pulse, breathing rate, and blood pressure. Symptoms will be treated as appropriate. The health care team will closely monitor the person's breathing. The person may receive:
+
+* Activated charcoal
+* Airway support, including oxygen, breathing tube through the mouth (intubation), and breathing machine (ventilator)
+* Blood and urine tests
+* Chest x-ray
+* Computerized axial tomography (CT) scan of the head
+* ECG (electrocardiogram, or heart tracing)
+* Fluids through a vein (intravenous or IV)
+* Laxative
+* Medicines to treat symptoms, including naloxone, an antidote to reverse the effect of the poison, many doses may be needed
+
+Additional therapies may be needed if the person took hydrocodone and oxycodone with other drugs, such as Tylenol or aspirin.
+
+## Outlook (Prognosis)
+
+A large overdose can cause a person to stop breathing and die if not treated right away. The person may need to be admitted to the hospital to continue treatment. Depending on the drug or drugs taken, multiple organs may be affected. This may affect the person's outcome and chances of survival.
+
+If you receive medical attention before serious problems with your breathing occur, you should have few long-term consequences. You will probably be back to normal in a day.
+
+However, this overdose can be deadly or can result in permanent brain damage if treatment is delayed and a large amount of oxycodone and hydrocodone is taken.
+
+## Alternative Names
+
+Overdose - hydrocodone; Overdose - oxycodone; Vicodin overdose; Percocet overdose; Percodan overdose; MS Contin overdose; OxyContin overdose
+
+## References
+
+Adams J, Bledsoe GH, Armstrong JH. Are pain management questions in patient satisfaction surveys driving the opioid epidemic? Am J Public Health. 2016;106(6):985-986. PMID: 27153016 www.ncbi.nlm.nih.gov/pmc/articles/PMC4880256/.
+
+Bluth MH, Pincus MR, Abraham NZ. Toxicology and therapeutic drug monitoring. In: McPherson RA, Pincus MR, eds. Henry's Clinical Diagnosis and Management by Laboratory Methods. 24th ed. Philadelphia, PA: Elsevier; 2022:chap 24.
+
+Gostin LO, Hodge JG Jr, Noe SA. Reframing the opioid epidemic as a national emergency. JAMA. 2017;318(16):1539-1540. PMID: 28832871 pubmed.ncbi.nlm.nih.gov/28832871/.
+
+Langman LJ, Bechtel LK, Meier BM, Holstege CP. Clinical toxicology. In: Rifai N, Chiu RWK, Young I, Burnham Carey-Ann D, Wittwer CT, eds. Tietz Textbook of Laboratory Medicine. 7th ed. St Louis, MO: Elsevier; 2023:chap 43.
+
+Mandell BF. The fifth vital sign: A complex story of politics and patient care. Cleve Clin J Med. 2016;83(6):400-401. PMID: 27281246 pubmed.ncbi.nlm.nih.gov/27281246/.
+
+Nikolaides JK, Thompson TM. Opioids. In: Walls RM, ed. Rosen's Emergency Medicine: Concepts and Clinical Practice. 10th ed. Philadelphia, PA: Elsevier; 2023:chap 151.
+
+## Review Date 1/2/2023
+
+Updated by: Jesse Borke, MD, CPE, FAAEM, FACEP, Attending Physician at Kaiser Permanente, Orange County, CA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+
+## Related MedlinePlus Health Topics
+
+* Opioid Overdose
+* Opioids and Opioid Use Disorder (OUD)
+

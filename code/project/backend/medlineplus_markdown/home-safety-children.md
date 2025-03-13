@@ -1,0 +1,147 @@
+# Home safety - children
+
+*Source: [https://medlineplus.gov/ency/patientinstructions/000389.htm](https://medlineplus.gov/ency/patientinstructions/000389.htm)*
+
+## Overview
+
+Most American children live healthy lives. Car seats, safe cribs, and strollers help protect your child in and near the home. Yet, parents and caregivers still have to be careful and cautious. Explain certain dangers to children. This can help them understand why and how they can stay safe.
+
+All teens and adults should learn CPR.
+
+## Poisoning
+
+Teach your child about poisons that may be in the home or in the yard. Your child should know about not eating berries or leaves from unknown plants. Almost any household substance, when eaten in large enough amounts, can be harmful or poisonous.
+
+Only buy toys that say non-toxic on the label.
+
+In the home:
+
+* Keep cleaning fluids, bug poisons, and other chemicals out of a child's reach. Do not store toxic substances in unmarked or inappropriate containers (such as food containers). Keep these things locked up if possible.
+* Do not use pesticides on plants if possible.
+* Buy medicines with child-resistant caps. Store all medicines out of the reach of children.
+* Keep cosmetics and nail polish out of reach.
+* Put safety latches on cabinets that a child should not open.
+
+If you suspect poisoning or have questions, contact the American Association of Poison Control Centers:
+
+* Poison Help Line -- 800-222-1222
+* Text "POISON" to 797979
+* poisonhelp.hrsa.gov
+
+## Preventing Falls
+
+Always keep one hand on an infant who is lying on a changing table.
+
+Place gates at the top and bottom of each stairway. Gates that screw into the wall are best. Follow the manufacturer's safety instructions.
+
+Teach your child how to climb up the stairs. When they are ready to climb down, show them how to go down steps backwards on their hands and knees. Show toddlers how to walk down steps one step at a time, holding on to someone's hand, a handrail, or the wall.
+
+Injury due to falls from windows can occur from even a first or second story window as well as from a high-rise. Follow these simple suggestions:
+
+* Do not put a crib or bed near a window that a child can open.
+* Place guards on windows to prevent them from opening wide enough for a child to fit through.
+* Make sure fire escapes are not accessible or have adequate fencing.
+
+Tips for avoiding falls from bunk beds include:
+
+* Children, 6 years old and younger, should not sleep in the top bunk. They lack the coordination to prevent themselves from falling.
+* Put bunk beds in a corner with walls on two sides. Make sure the guardrail and ladder for the top bunk are firmly attached.
+* Do not allow jumping or roughhousing on top of or underneath the bed.
+* Have a night light in the room.
+
+## Firearms
+
+Keep guns locked up and unloaded. Guns and ammunition should be kept in locked containers and stored separately.
+
+Never claim you have a gun with you just as a prank. Never say, even as a joke, that you are going to shoot someone.
+
+Help children understand the difference between real guns and weapons they see on TV, movies, or video games. A gunshot can permanently injure or kill someone.
+
+Teach children what to do when they come across a gun:
+
+* Stop and do not touch. This means not to play with the gun.
+* Leave the area. If you stay and someone else touches the gun, you may be in danger.
+* Tell an adult right away.
+
+## Choking
+
+Keep your child safe by taking action to prevent choking.
+
+* Keep toys with small parts out of the reach of infants and toddlers. This includes stuffed animals with buttons.
+* Do not allow young children to play with coins or put them in their mouths.
+* Be careful about toys that can easily break into smaller pieces.
+* Do not give popcorn, grapes, or nuts to infants.
+* Watch children when they eat. Do not let children crawl or walk around when they eat.
+
+Learn how to perform abdominal thrusts to dislodge an object a child is choking on.
+
+Window cords are also a danger for choking or strangulation. If possible, do not use window coverings that have cords that hang down. If there are cords:
+
+* Make sure cribs, beds, and furniture where children sleep, play, or crawl are away from any windows with cords.
+* Tie up the cords so they are out of reach. But never tie two cords together so they create a loop.
+
+## Suffocation
+
+To prevent accidents involving suffocation:
+
+* Keep plastic bags and other things that can cause suffocation away from children and out of their reach.
+* Do not put extra blankets and stuffed animals in a crib with a baby.
+* Put babies on their backs to sleep.
+
+## Burns
+
+Take precautions when cooking to prevent burns.
+
+* Make sure the handles on pots and pans are turned away from the edge of the stove.
+* Do not cook while carrying your child. This includes cooking on the stovetop, the oven, or a microwave.
+* Put child-proof covers on stove knobs. Or remove stove knobs when you are not cooking.
+* When cooking with older children, do not allow them to handle hot pots and pans or dishware.
+
+Other tips to prevent burns include:
+
+* When heating a baby bottle, always test the temperature of the liquid to prevent burning your baby's mouth.
+* Keep hot cups of liquid out of the reach of young children.
+* After ironing, allow the iron to cool in a safe spot away from young children.
+* Set the water heater temperature to 120Â°F (48.8Â°C). Always test the water temperature before your child bathes.
+* Keep matches and lighters locked up. When children are old enough, teach them how to use matches and lighters safely.
+
+## Safety When Outside
+
+Check playground equipment for signs of deterioration, weakness, and damage. Keep an eye on your child around the playground.
+
+Teach children what to do if strangers approach them.
+
+Teach them at an early age that no one should touch private areas of their bodies.
+
+Make sure children know their address and telephone numbers as early as possible. And teach them to call 911 or the local emergency number when there is trouble.
+
+Make sure your child knows how to stay safe around cars and traffic.
+
+* Teach your child to stop, look both ways, and listen for oncoming traffic.
+* Teach your child to be aware of cars in driveways and parking lots. Drivers backing up cannot see small children. Most vehicles do not have rear-mounted cameras.
+* Never leave your child unattended near streets or traffic.
+
+Important tips for safety in the yard include:
+
+* Never use a power mower when a child is in the yard. Sticks, rocks, and other objects can be thrown at high speeds by the mower and injure the child.
+* Keep children away from hot cooking grills. Keep matches, lighters, and charcoal fuel locked up. Do not dump charcoal ashes out until you are sure they are cool.
+* Put child-proof covers on grill knobs. Or, remove the knobs when the grill is not in use.
+* Follow the manufacturer's instructions about safely using and storing a propane cylinder tank for outdoor grills.
+
+## Images
+
+* Home safety
+* Child safety
+
+## References
+
+Centers for Disease Control and Prevention website. Child passenger safety. www.cdc.gov/child-passenger-safety/about/?CDC_AAref_Val=https://www.cdc.gov/injury/features/child-injury/index.html. Updated March 1, 2024. Accessed June 18, 2024.
+
+HealthyChildren.org website. Poison prevention & treatment tips for parents. www.healthychildren.org/English/safety-prevention/all-around/Pages/Poison-Prevention.aspx. Updated September 6, 2021. Accessed July 19, 2023.
+
+U.S. Department of Housing and Urban Development website. About home safety. www.hud.gov/program_offices/healthy_homes/healthyhomes/homesafety. Accessed July 19, 2023.
+
+## Review Date 7/1/2023
+
+Updated by: Charles I. Schwartz, MD, FAAP, Clinical Assistant Professor of Pediatrics, Perelman School of Medicine at the University of Pennsylvania, General Pediatrician at PennCare for Kids, Phoenixville, PA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+

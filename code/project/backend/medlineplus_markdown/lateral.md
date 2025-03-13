@@ -1,0 +1,26 @@
+# Lateral
+
+*Source: [https://medlineplus.gov/ency/article/002244.htm](https://medlineplus.gov/ency/article/002244.htm)*
+
+## Overview
+
+Lateral means to the side of, or away from, the middle of the body.
+
+Examples:
+
+* The ears are lateral to the nose.
+* The arms are lateral to the chest.
+
+## Images
+
+* Anatomical landmarks adult - side view
+* Lateral orientation
+
+## References
+
+Merriam-Webster Dictionary. Lateral. www.merriam-webster.com/dictionary/lateral. Accessed October 17, 2024.
+
+## Review Date 10/9/2024
+
+Updated by: Linda J. Vorvick, MD, Clinical Professor, Department of Family Medicine, UW Medicine, School of Medicine, University of Washington, Seattle, WA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+

@@ -1,0 +1,16 @@
+# Hyperimmunization
+
+*Source: [https://medlineplus.gov/ency/article/001361.htm](https://medlineplus.gov/ency/article/001361.htm)*
+
+## Overview
+
+Hyperimmunization is the presence of a larger than normal number of antibodies to a specific antigen. This creates a state of immunity that is greater than normal. Immune system overactivity can cause many different diseases.
+
+## References
+
+Crow MK. The innate and adaptive immune system. In: Goldman L, Cooney KA, eds. Goldman-Cecil Medicine. 27th ed. Philadelphia, PA: Elsevier; 2024:chap 35.
+
+## Review Date 7/8/2023
+
+Updated by: Linda J. Vorvick, MD, Clinical Professor, Department of Family Medicine, UW Medicine, School of Medicine, University of Washington, Seattle, WA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+

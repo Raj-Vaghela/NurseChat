@@ -1,0 +1,26 @@
+# Benign prostate hyperplasia (BPH) - resources
+
+*Source: [https://medlineplus.gov/ency/article/003977.htm](https://medlineplus.gov/ency/article/003977.htm)*
+
+## Overview
+
+The following organizations provide information on benign prostatic hyperplasia (prostate enlargement):
+
+* American Academy of Family Physician, Family Doctor -- familydoctor.org/condition/benign-prostatic-hyperplasia-bph/
+* US National Library of Medicine, MedlinePlus -- medlineplus.gov/enlargedprostatebph.html
+* National Association for Continence -- nafc.org/enlarged-prostate/
+* National Institute of Diabetes and Digestive and Kidney Diseases -- www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/prostate-enlargement-benign-prostatic-hyperplasia
+* Urology Care Foundation -- www.urologyhealth.org/urology-a-z/b/benign-prostatic-hyperplasia-(bph)
+
+## Alternative Names
+
+Resources - benign prostatic hyperplasia (BPH); Prostate enlargement resources; BPH resources; Enlarged prostate resources
+
+## Images
+
+* Hyperplasia
+
+## Review Date 2/5/2023
+
+Updated by: Jennifer K. Mannheim, ARNP, Medical Staff, Department of Psychiatry and Behavioral Health, Seattle Children's Hospital, Seattle, WA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+

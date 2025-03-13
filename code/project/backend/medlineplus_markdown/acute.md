@@ -1,0 +1,21 @@
+# Acute
+
+*Source: [https://medlineplus.gov/ency/article/002215.htm](https://medlineplus.gov/ency/article/002215.htm)*
+
+## Overview
+
+Acute means sudden. Acute symptoms appear, change, or worsen rapidly. It is the opposite of chronic.
+
+## Images
+
+* Acute vs. chronic conditions
+* Ruptured intracranial aneurysm
+
+## References
+
+Merriam-Webster Dictionary. Acute. www.merriam-webster.com/dictionary/acute. Accessed October 17, 2024.
+
+## Review Date 10/9/2024
+
+Updated by: Linda J. Vorvick, MD, Clinical Professor, Department of Family Medicine, UW Medicine, School of Medicine, University of Washington, Seattle, WA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+

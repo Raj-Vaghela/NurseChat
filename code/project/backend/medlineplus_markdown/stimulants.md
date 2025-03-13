@@ -1,0 +1,24 @@
+# Stimulants
+
+*Source: [https://medlineplus.gov/ency/article/002308.htm](https://medlineplus.gov/ency/article/002308.htm)*
+
+## Overview
+
+Stimulants are drugs or medicines that increase your heart rate, breathing rate, and brain function. Some stimulants affect only a specific organ, such as the heart, lungs, brain, or nervous system.
+
+Epinephrine is a stimulant. It is given during cardiac arrest to stimulate the heart and help restore the heartbeat.
+
+Other times, stimulants can cause unwanted side effects. For example, pseudoephedrine found in some cold medicines can increase the heart rate.
+
+## Images
+
+* Electrocardiogram (ECG)
+
+## References
+
+Taber's Medical Dictionary Online website. www.tabers.com/tabersonline. Accessed March 15, 2023.
+
+## Review Date 2/2/2023
+
+Updated by: Linda J. Vorvick, MD, Clinical Professor, Department of Family Medicine, UW Medicine, School of Medicine, University of Washington, Seattle, WA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+

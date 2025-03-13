@@ -1,0 +1,18 @@
+# Reye syndrome - resources
+
+*Source: [https://medlineplus.gov/ency/article/002192.htm](https://medlineplus.gov/ency/article/002192.htm)*
+
+## Overview
+
+Information and support for people with Reye Syndrome and their families can be found at:
+
+* National Institute of Neurologic Disorders and Stroke -- www.ninds.nih.gov/health-information/disorders/reyes-syndrome
+
+## Alternative Names
+
+Resources - Reye syndrome
+
+## Review Date 7/31/2024
+
+Updated by: Charles I. Schwartz, MD, FAAP, Clinical Assistant Professor of Pediatrics, Perelman School of Medicine at the University of Pennsylvania, General Pediatrician at PennCare for Kids, Phoenixville, PA. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.
+
