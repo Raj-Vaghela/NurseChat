@@ -68,8 +68,9 @@ def get_article_links():
                 href = a.get("href")
                 print(href)
                 
-                full_url = BASE_URL + href
-                all_article_links.append(full_url)
+                if not href.startswith('/'):
+                    full_url = BASE_URL + href
+                    all_article_links.append(full_url)
                 
                 # if href:
                 #     # Handle relative URLs
@@ -335,7 +336,7 @@ def process_medlineplus_to_markdown(sample_size=None):
 
         # Step 2: Scrape pages concurrently with 10 workers
         start_scrape_time = time.time()
-        with ThreadPoolExecutor(max_workers=10) as executor:
+        with ThreadPoolExecutor(max_workers=32) as executor:
             # Map each URL to a future
             future_to_url = {executor.submit(scrape_article_page, url): url for url in article_links}
 

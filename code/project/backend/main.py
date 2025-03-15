@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from api.scrape_endpoints.routes import scrape_router
+# from api.scrape_endpoints.process_nhs_factsheet_to_markdown import process_nhs_factsheet_to_markdown  
+
 
 #Extras-------------------------------------------
 # from api.extras_notusing_old.scrape2 import scrape_conditions_second
@@ -14,6 +16,17 @@ from api.scrape_endpoints.routes import scrape_router
 # from api.extras_notusing_old.xyz import xyz
 # from api.extras_notusing_old.xyz2 import xyz2
 #-------------------------------------------------
+
+
+
+# Initialize FastAPI app
+
+version = "1.0.0"
+app = FastAPI(
+    title="rcv2",
+    description="MMedical Screening Assistant - A Chatbot to Help Nurses",
+    version=version
+)
 
 #Extras-------------------------------------------    
 # @app.post("/scrap2/")
@@ -59,26 +72,14 @@ from api.scrape_endpoints.routes import scrape_router
 # @app.get("/xyz2")
 # async def xyz_endpoint():
 #     return xyz2()
-#
-# -------------------------------------------------
+
+#-------------------------------------------------
+
 # @app.post("/factsheets-nhs")
 # async def process_nhs_factsheet_to_markdown_endpoint():
-#     return await process_nhs_factsheet_to_markdown()
+#     result = await asyncio.to_thread(process_nhs_factsheet_to_markdown)
+#     return result 
 #-------------------------------------------------
 
 
-version= "0.0.1"
-
-# Initialize FastAPI app
-app = FastAPI(
-    title="rcv2",
-    description="Medical Screening Assistant - A Chatbot to Help Nurses",
-    version=version,
-)
-
-@app.get("/")
-async def root():
-    return {"message": "Hello World"}
-
 app.include_router(scrape_router, prefix=f"/get-factsheets")
-
