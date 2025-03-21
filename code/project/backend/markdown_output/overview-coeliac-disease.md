@@ -441,9 +441,7 @@ Oats do not contain gluten, but many people with coeliac disease avoid eating th
 
 There's also some evidence to suggest that a very small number of people may still be sensitive to products that are gluten-free and do not contain contaminated oats. This is because oats contain a protein called avenin, which is suitable for most people with coeliac disease but may trigger symptoms in a few people.
 
-If, after discussing this with your healthcare professional, you want to include oats in your diet, check the oats are pure and that there's no possibility of contamination with gluten.
-
-You should avoid eating oats until your gluten-free diet has taken full effect and your symptoms have been resolved. Once you're free of symptoms, gradually reintroduce oats into your diet. If you develop symptoms again, stop eating oats.
+If, after discussing this with your healthcare professional, you want to include oats in your diet, check the oats are pure and that there's no possibility of contamination with gluten. Avoid oats or oat products that are not labelled gluten-free.
 
 ## Advice on feeding your baby
 

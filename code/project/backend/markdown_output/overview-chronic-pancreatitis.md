@@ -149,7 +149,7 @@ See a GP if you're experiencing psychological and emotional difficulties. There 
 
 Talking to other people with the same condition can often reduce feelings of isolation and stress.
 
-The charity Guts UK, may be able to put you in touch with a local support group.
+The charity Guts UK, may be able to put you in touch with a support group.
 
 Page last reviewed: 26 May 2022 Next review due: 26 May 2025
 

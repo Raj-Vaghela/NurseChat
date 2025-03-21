@@ -182,9 +182,7 @@ You may need regular blood tests to monitor your liver function, and you'll be a
 
 ## Side effects
 
-A possible side effect of OCA is itching. If itching is a problem, your dose may be lowered or you may be offered medicine to treat the itching.
-
-If you have very advanced liver disease, you may be prescribed a lower dose of OCA.
+Side effects of elafibranor can include constipation, diarrhoea, headaches and feeling and being sick.
 
 ## Obeticholic acid
 
@@ -196,6 +194,15 @@ It may be offered as an option for treating PBC, either:
 * on its own – for people who cannot take UDCA
 
 People who may need OCA will first need to be assessed by a specialist team with experience in treating PBC.
+
+## Elafibranor
+
+Elafibranor is a treatment that works by reducing the amount of bile acid you produce. It also makes the bile acid you produce less damaging to your liver.
+
+It may be offered as an option for treating PBC, either:
+
+* in combination with UDCA – if UDCA is not working well enough
+* on its own – for people who cannot take UDCA
 
 ## Treating itchiness
 

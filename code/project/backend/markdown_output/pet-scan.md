@@ -4,89 +4,95 @@
 
 ## Overview
 
-Positron emission tomography (PET) scans produce detailed 3-dimensional images of the inside of the body.
+A PET scan is a test that uses a small amount of radiation to scan inside your body. It's used to diagnose and plan treatment for conditions such as cancer.
 
-The images can clearly show the part of the body being investigated, including any abnormal areas, and can highlight how well certain functions of the body are working.
+## Why a PET scan is done
 
-PET scans are often combined with CT scans to produce even more detailed images. This is known as a PET-CT scan.
+You may be referred for a PET scan to:
 
-They may also occasionally be combined with an MRI scan (known as a PET-MRI scan).
+* find out if symptoms you're having are caused by conditions such as cancer or dementia
+* help doctors plan your treatment for conditions such as cancer or epilepsy, or after a heart attack
+* check the size of cancer and how far it's spread (the stage)
 
-## Why PET scans are used
-
-A PET scan can show how well certain parts of your body are working, rather than simply showing what they look like.
-
-PET scans are particularly helpful for investigating confirmed cases of cancer to determine how far the cancer has spread and how well it's responding to treatment.
-
-PET scans are sometimes used to help plan operations, such as a coronary artery bypass graft or brain surgery for epilepsy.
-
-They can also help diagnose some conditions that affect the normal workings of the brain, such as dementia.
-
-## How PET scans work
-
-PET scanners work by detecting the radiation given off by a substance injected into your arm called a radiotracer as it collects in different parts of your body.
-
-In most PET scans a radiotracer called fluorodeoxyglucose (FDG) is used, which is similar to naturally occurring glucose (a type of sugar) so your body treats it in a similar way.
-
-By analysing the areas where the radiotracer does and does not build up, it's possible to work out how certain body functions are working.
-
-For example, using FDG in the body's tissues can help identify cancerous cells because they use glucose at a much faster rate than normal cells.
+A PET scan can be combined with a CT scan (called a PET-CT scan) or an MRI scan (called a PET-MRI scan) if doctors need more detailed images.
 
 ## Preparing for a PET scan
 
-PET scans are usually carried out on an outpatient basis. This means you won't need to stay in hospital overnight.
+The hospital where you're having the PET scan will tell you what you need to do before the scan.
 
-It's important you arrive on time because the radiotracer used for your scan only works well for a short time. Your scan may have to be cancelled if you're late.
+For example, you'll usually be asked to:
 
-Your appointment letter will mention anything you need to do to prepare for your scan.
+* stop eating 6 hours before the scan and drink only water
+* not do any strenuous exercise for up to 24 hours before the scan
+* not wear anything that has metal in it, such as jewellery, clothes with zips or poppers, bras or hair clips
 
-Usually, you’ll be advised not to eat anything for 6 hours beforehand, but you can drink water.
+Tell the hospital if:
 
-You should also avoid strenuous exercise for 24 hours before your appointment.
+* you're pregnant or might be pregnant
+* you're breastfeeding
+* you take any medicines
+* not eating for a few hours is a problem for you, for example if you have diabetes
+* you have any conditions that will make it difficult to lie still during the scan
 
-It's a good idea to wear loose, comfortable clothes. It may be possible to wear these during the scan, although sometimes you may be asked to change into a hospital gown.
+Talk to a GP or doctor at the hospital if you're feeling anxious about having a PET scan or have a fear of small spaces (claustrophobia).
 
-Avoid wearing jewellery and clothes that have metal parts, such as zips, because these will need to be removed.
+A PET scanner is open at both ends, but some people may still find it claustrophobic. You may be able to have medicine to help you relax.
 
-If you're claustrophobic, ask the hospital staff before the day of the scan about the possibility of having a mild sedative to help you relax.
+## What happens during a PET scan
 
-## Radiotracer injection
+A PET scan is done in a specialist hospital by a healthcare professional called a radiographer.
 
-The radiotracer is injected into a vein in your arm or hand about an hour before your scan, as it takes time for it to reach the right cells in your body.
+The scan usually takes around 30 to 60 minutes.
 
-It's important to relax, keep as still as possible, and avoid talking while you wait because moving and speaking can affect where the radiotracer goes in your body.
+## Before the PET scan
 
-You can go to the toilet if you need to before having the scan.
+You'll need to remove any jewellery and other objects containing metal. You may also be asked to change into a hospital gown.
 
-## The scan
+About an hour before the scan, you'll be given an injection of a small amount of a radioactive liquid (tracer) into a vein in your arm. This lets doctors spot any possible problems inside your body.
 
-During the scan, you lie on a flat bed that's moved into a large, cylindrical scanner.
+You'll need to lie down and rest so the tracer can work properly.
 
-The flat bed is moved into the scanner before the scan begins
+## During the PET scan
 
-Stay still and don't talk while the scanner takes pictures of your body.
+A PET scanner is a large machine with a short tunnel through it and a flat bed that moves through the scanner.
 
-The scan usually takes 30 to 60 minutes. Having the scan is completely painless, but you may feel uncomfortable lying still for this long.
+1. You'll be asked to lie on a flat bed. You may be asked to put your arms above your head or by your sides.
+2. The radiographer will control the scanner from another room. They'll be able to hear and speak to you during the scan.
+3. The bed moves backwards and forwards through the scanner. You'll need to lie still so it can take clear pictures.
 
-The medical team can see and talk to you throughout the scan.
+## After the PET scan
 
-## After the scan
+You'll usually be able to go home soon after the scan. You can eat and drink straight away.
 
-You shouldn't experience any side effects after having a PET scan and can usually go home the same day.
+The radiation from the tracer drops to a safe level quickly and will be gone from your body within a few hours. Drinking plenty of fluid will help flush it from your body.
 
-The results of your scan won't usually be available on the same day. They'll be sent to your specialist to be discussed at your next appointment.
+For safety, after the scan you'll need to avoid spending a long time or having close contact with young children or anyone who is pregnant. Hospital staff will tell you how long you need to do this for, such as for the rest of the day.
 
-## Possible risks of a PET scan
+## Getting your PET scan results
 
-Any exposure to radiation carries a very small risk of potential tissue damage that could cause cancer at a later date.
+It usually takes 1 or 2 weeks for you to get your PET scan results. The images need to be looked at by a specialist called a radiologist.
 
-But the amount of radiation you're exposed to in a standard PET scan is safe.
+The radiologist will send your PET scan results to the doctor who referred you for the scan. You may need a follow-up appointment to talk about your results.
 
-The radiotracer becomes quickly less radioactive over time and will usually be passed out of your body naturally within a few hours. Drinking plenty of fluid after the scan can help flush it from your body.
+If you have not heard anything after a few weeks, contact the doctor who referred you.
 
-As a precaution, you may be advised to avoid close contact with pregnant women, babies and young children for a few hours after having a PET scan. This is because you'll be slightly radioactive during this time.
+The doctor should talk to you about your results and explain what happens next.
 
-The CT component of a PET-CT scan also involves exposure to a small amount of additional radiation, but the risk of this causing any problems in the future is still very small.
+Ask to talk to a healthcare professional if you have questions about your results, or do not understand them.
 
-Page last reviewed: 17 March 2021 Next review due: 17 March 2024
+## Possible complications of a PET scan
+
+When you have a PET scan, the tracer injection that you're given contains a small amount of radiation.
+
+This is usually safe as the amount is very low and it leaves your body quickly. But any radiation can very slightly increase your risk of getting cancer in the future.
+
+If you have a PET-CT scan, there'll also be radiation from the CT scan, but this will still be a small amount.
+
+Talk to your doctor if you have any questions or worries about having the scan.
+
+If you're breastfeeding the hospital staff will tell you what to do to make sure it's safe for your baby, such as expressing milk before the scan and not breastfeeding for a few hours afterwards.
+
+It's also possible to have an allergic reaction to the tracer injection, but this is very rare. Tell the radiographer straight away if you start to feel unwell during the scan.
+
+Page last reviewed: 04 March 2025 Next review due: 04 March 2028
 

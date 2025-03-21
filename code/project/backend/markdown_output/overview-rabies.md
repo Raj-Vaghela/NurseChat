@@ -188,17 +188,11 @@ Most people who need it can have the rabies vaccine, including babies and childr
 
 You only cannot have the vaccine if you've had a serious allergic reaction (anaphylaxis) to a previous dose or to an ingredient in the vaccine.
 
-The rabies vaccine used in the UK contains egg protein. Tell the person vaccinating you if you have a severe egg allergy.
+Rabies vaccines can contain egg protein or small amounts of antibiotics called polymyxin B, streptomycin and neomycin. Tell the person vaccinating you if you have a severe allergy to eggs or any of these antibiotics.
 
 ## Getting vaccinated if you're unwell
 
 If you have a high temperature or feel too unwell to do your normal activities, wait until you're feeling better before having the rabies vaccine.
-
-## Rabies vaccine ingredients
-
-There is 1 type of rabies vaccine used in the UK. You can check the ingredients in the patient leaflet:
-
-Rabipur rabies vaccine patient leaflet (Electronic Medicines Compendium website)
 
 ## Where to get the rabies vaccine
 

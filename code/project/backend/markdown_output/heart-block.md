@@ -4,78 +4,108 @@
 
 ## Overview
 
-Heart block is a condition where the heart beats more slowly or with an abnormal rhythm. It's caused by a problem with the electrical pulses that control how your heart beats.
+Heart block is a condition where your heart beats too slowly or your heartbeat is not steady. It can happen if the electrical impulses in your heart are blocked or delayed. You usually only need treatment if it's causing symptoms.
 
-On this page we talk about atrioventricular (AV) heart block. Find out more about other types of heart block from the British Heart Foundation.
+## Symptoms of heart block
 
-Symptoms depend on how severe your heart block is. The least serious is 1st-degree heart block, which may not cause any symptoms.
+Symptoms of heart block may include:
 
-2nd-degree heart block sometimes causes troublesome symptoms that need treatment.
-
-3rd-degree heart block is the most serious and can sometimes be a medical emergency.
-
-All degrees of heart block can increase your risk of developing other heart rhythm problems, such as atrial fibrillation (an irregular and abnormally fast heart rate).
-
-## 1st-degree heart block
-
-1st-degree heart block does not usually cause any symptoms. Most people only find out they have it when they're tested for an unrelated medical condition.
-
-## 2nd-degree heart block
-
-Most people with the less serious type of 2nd-degree heart block, known as Mobitz type 1, do not have any symptoms. But some people may feel:
-
-* lightheaded or dizzy
-* faint
-
-People with the more serious type of 2nd-degree heart block, known as Mobitz type 2 heart block, are more likely to have Mobitz type 1 symptoms as well as:
-
+* dizziness
+* fainting or feeling like you're about to faint
 * chest pain
+* tiredness
 * shortness of breath
-* feeling very dizzy suddenly when standing up from a lying or sitting position – this is caused by having low blood pressure (hypotension)
 
-## 3rd-degree heart block
+These symptoms can range from mild to severe depending on the type of heart block you have and how it's affecting you.
 
-Symptoms of 3rd-degree or complete heart block include:
+You may have no symptoms and only find out you have heart block during tests for something else.
 
-* feeling faint
-* being short of breath
-* extreme tiredness, sometimes with confusion
-* chest pain
+## Urgent advice: Get help from NHS 111 if:
 
-Call 999 if your symptoms are severe or come on very quickly. These symptoms can be life threatening.
+* you feel dizzy all the time or it keeps coming back
+* you've fainted
+* you have shortness of breath that gets worse when you've been doing your normal activities, or when you lie down
+
+It's important to get medical advice to make sure it's nothing serious. You are not wasting anyone's time by getting it checked out.
+
+You can call 111 or get help from 111 online.
+
+## Immediate action required: Call 999 if:
+
+* you've been diagnosed with heart block and have chest pain
+* you have severe difficulty breathing – you're gasping, choking or not able to get words out
+* you feel sweaty, sick or lightheaded
+* someone faints and they are not breathing or cannot be woken up within 1 minute
+
+Call 999 straight away as you may need immediate treatment in hospital.
+
+Do not drive yourself to A&E.
+
+The person you speak to at 999 will give you advice about what to do.
+
+## How heart block is diagnosed
+
+The main test used to diagnose heart block is an electrocardiogram (ECG), which measures the electrical activity of your heart.
+
+It usually only takes a few minutes, but you may be asked to wear a portable ECG for 1 or 2 days to monitor your heart.
+
+Other tests that may be used to help diagnose heart block include:
+
+* an echocardiogram or MRI scan – to get a picture of your heart and the nearby blood vessels
+* exercise tests – to check your heart while you use a bike or treadmill
+* blood tests
+
+## Types of heart block
+
+The most common type of heart block is called AV (atrioventricular) heart block.
+
+AV heart block may be diagnosed as:
+
+* 1st-degree – which does not usually need treatment
+* 2nd-degree – which sometimes needs treatment
+* 3rd-degree (complete) – which often needs treatment
+
+There are other types of heart block which affect different areas of the heart, but the symptoms are often similar.
+
+Find out more about different types of heart block on the British Heart Foundation website.
+
+## Treatments for heart block
+
+The treatment for heart block depends on what's causing it and whether you have any symptoms.
+
+If you have heart block that is not causing any symptoms, you will not usually need any treatment.
+
+If you have severe symptoms, you may need a pacemaker, which keeps your heart beating regularly and not too slowly.
+
+You may need a pacemaker for a short time or permanently, depending on what's causing your heart block.
 
 ## Causes of heart block
 
-Some people are born with heart block – known as congenital heart block.
+Heart block is most often caused by a heart condition such as coronary heart disease, or a heart attack.
 
-But more commonly, heart block develops later in life. This is known as acquired heart block and can be caused by:
+Sometimes babies are born with heart block, known as congenital heart block.
 
-* other heart conditions, such as a heart attack
-* some prescription medicines
-* other conditions, such as Lyme disease
+Other possible causes of AV heart block include:
+
+* taking some types of medicine
+* infection and inflammation of the heart, caused by another condition
 * having heart surgery
 
-Babies are more likely to have congenital heart block if they're born with a heart defect, or if their mother has an autoimmune condition, such as lupus.
+Sometimes there's no obvious cause.
 
-## Treatment of heart block
+## Help and support for heart block
 
-Heart block normally only needs to be treated if it's causing symptoms.
+If you're diagnosed with heart block, you can get advice and support from your GP or other healthcare professionals.
 
-Depending on the cause of heart block and your symptoms, you may need to have a small device called a pacemaker fitted in your chest. A pacemaker is a small battery-operated device inserted under the skin of your chest. It sends frequent electrical pulses to keep your heart beating regularly.
+You can also get information and support from the British Heart Foundation.
 
-Read more about how a pacemaker is fitted
+## The British Heart Foundation
 
-Treatment for heart block usually works well. Most people live a normal active life with a pacemaker.
+The British Heart Foundation is a charity that provides information and support for anyone living with a heart condition.
 
-## Diagnosing heart block
+* Website: www.bhf.org.uk
+* Heart block (British Heart Foundation)
+* Heart Helpline: call, email or chat with a cardiac nurse (British Heart Foundation)
 
-Unless you're experiencing symptoms, heart block is often diagnosed during routine tests for other conditions.
-
-An electrocardiogram (ECG) is the main test used to diagnose heart block. It measures the electrical activity of your heart.
-
-An ECG can be carried out at rest or while you're exercising. Your doctor may ask you to wear a portable ECG monitor to get a reading over time. It provides a useful overall assessment of how well your heart is working.
-
-The results of an ECG can also sometimes indicate the type of heart block you have.
-
-Page last reviewed: 26 August 2020 Next review due: 26 August 2023
+Page last reviewed: 10 March 2025 Next review due: 10 March 2028
 

@@ -298,7 +298,7 @@ The side effects of these antibiotics are usually mild and can include:
 * diarrhoea
 * a metallic taste in your mouth
 
-You'll be tested at least 4 weeks after finishing your antibiotic course to see if there are any H. pylori bacteria left in your stomach. If there are, you may need a course of different antibiotics.
+You may need to be tested at least 4 weeks after finishing your antibiotic course to see if there are any H. pylori bacteria left in your stomach. If there are, you may need a course of different antibiotics.
 
 ## Proton pump inhibitors (PPIs)
 

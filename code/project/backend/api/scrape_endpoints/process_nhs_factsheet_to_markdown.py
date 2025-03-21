@@ -231,7 +231,7 @@ def scrape_condition_page(url, depth=0, max_depth=1, visited=None):
                 return None
 def save_conditions_to_db(conditions_data):
     """Save scraped data to Supabase in bulk."""
-    table = "conditions2mdByBS"  # Ensure this table exists in Supabase
+    table = "knowledge_base"  # Ensure this table exists in Supabase
     try:
         # Ensure the table has the right schema for markdown content
         supabase.table(table).insert(conditions_data).execute()
@@ -270,7 +270,7 @@ def process_nhs_factsheet_to_markdown():
 
         # Step 2: Scrape pages concurrently with 10 workers
         start_scrape_time = time.time()
-        with ThreadPoolExecutor(max_workers=10) as executor:
+        with ThreadPoolExecutor(max_workers=32) as executor:
             # Map each URL to a future
             future_to_url = {executor.submit(scrape_condition_page, url): url for url in condition_links}
 

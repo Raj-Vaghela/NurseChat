@@ -389,7 +389,9 @@ Want to know more?
 
 ## Lung cancer screening
 
-There's currently no national screening programme for lung cancer in the UK. However, trials and studies are assessing the effectiveness of lung cancer screening, so this may change in the future.
+If you're aged between 55 and 74 and have ever smoked, you may be offered an NHS lung health check (lung cancer screening).
+
+Lung health checks are currently only available in some parts of England. They will be available everywhere by 2029.
 
 Page last reviewed: 01 November 2022 Next review due: 01 November 2025
 

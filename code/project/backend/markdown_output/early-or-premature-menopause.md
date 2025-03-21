@@ -1,14 +1,14 @@
 # Early or premature menopause
 
-*Source: [https://www.nhs.uk/conditions/early-menopause/](https://www.nhs.uk/conditions/early-menopause/)*
+*Source: [https://www.nhs.uk/conditions/early-or-premature-menopause/](https://www.nhs.uk/conditions/early-or-premature-menopause/)*
 
 ## Overview
 
-Early menopause is when you stop having regular periods or your periods stop completely before the age of 45. Premature menopause is if this happens before the age of 40. It can happen naturally or be caused by treatments for other conditions.
+Early menopause is when you stop having regular periods before the age of 45. Premature menopause is if this happens before the age of 40. It can happen naturally or be caused by treatment for other conditions.
 
 ## Symptoms of early or premature menopause
 
-Menopause is when your periods stop due to lower hormone levels. It usually affects women between the ages of 45 and 55. It affects anyone who has periods.
+Menopause is when your periods stop due to lower hormone levels. It usually affects women between the ages of 45 and 55. It can affect anyone who has periods.
 
 The main symptom of early or premature menopause is not having your period regularly or your periods stopping completely before the age of 45.
 
@@ -59,7 +59,7 @@ You can also try making lifestyle changes to help manage your symptoms and stay 
 
 Find out more about things you can do to help with menopause symptoms and how menopause is treated.
 
-If treatments and lifestyle changes do not help and you're still getting symptoms, you can be referred to a specialist menopause centre.
+If these treatments and making lifestyle changes do not help and you're still getting symptoms, you can be referred to a specialist menopause centre.
 
 Find your nearest NHS or private menopause specialist on the British Menopause Society website
 
@@ -83,7 +83,7 @@ There are also options such as surrogacy or adoption.
 
 ## Find out more
 
-* Help and support if you're going through the menopause
+* Help and support if you're going through menopause
 * The Daisy Network: for premature menopause
 * Human Fertilisation and Embryology Authority: fertility treatment
 * Adoption UK

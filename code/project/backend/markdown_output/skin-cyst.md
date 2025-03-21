@@ -93,7 +93,7 @@ You may be more likely to get a skin cyst if:
 * you're an adult, particularly in middle age
 * you're a woman
 * you have acne
-* you have a rare condition, such as Gardner syndrome
+* you have a rare condition, such as familial adenomatous polyposis syndrome
 
 Skin cysts are not cancerous and you cannot get them from someone who has one.
 

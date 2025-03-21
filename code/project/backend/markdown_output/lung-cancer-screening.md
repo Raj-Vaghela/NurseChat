@@ -52,6 +52,7 @@ You can look for lung health checks in your area by visiting the websites below:
 
 * Kent and Medway
 * Surrey and Sussex
+* Thames Valley
 
 * Peninsula (Devon, Cornwall and the Isles of Scilly)
 * Somerset, Wiltshire, Avon and Gloucestershire (SWAG)

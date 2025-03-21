@@ -343,7 +343,7 @@ HRT can be taken by women who are going through the menopause, to help control s
 
 HRT has also been shown to keep bones strong and reduce the risk of getting osteoporosis. If you already have osteoporosis it can strengthen your bones and reduce your risk of breaking a bone.
 
-If you have early menopause, where your periods stop before the age of 45, you'll usually be advised to take HRT or a hormonal contraceptive until at least age 51. This increases your level of oestrogen, which helps protect you from osteoporosis and other health conditions.
+If you have early or premature menopause, where your periods stop before the age of 45, you'll usually be advised to take HRT or a hormonal contraceptive until at least age 51. This increases your level of oestrogen, which helps protect you from osteoporosis and other health conditions.
 
 Some types of HRT slightly increase the risk of breast cancer. The risk increases if you take HRT for a long time. HRT tablets (but not patches, gel or spray) slightly increase the risk of blood clots.
 

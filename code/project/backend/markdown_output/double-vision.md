@@ -23,7 +23,7 @@ Children often cannot tell if they have double vision. Signs that your child may
 
 ## What happens at your appointment
 
-If you have double vison, an optician or GP can ask about your symptoms and do some simple, painless eye tests.
+If you have double vision, an optician or GP can ask about your symptoms and do some simple, painless eye tests.
 
 They may refer you to an eye specialist in hospital for tests and treatment.
 

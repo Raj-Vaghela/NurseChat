@@ -4,86 +4,84 @@
 
 ## Overview
 
-Cushing's syndrome is a condition caused by having too much of a hormone called cortisol in your body. It can be serious if it's not treated.
+Cushing's syndrome is a rare condition caused by having too much of a hormone called cortisol in your body. You're more likely to get it if you take high doses of steroid medicines for a long time.
 
-## Who gets it and why
+## Causes of Cushing’s syndrome
 
-Cushing's syndrome is uncommon. It mostly affects people who have been taking steroid medicine, especially steroid tablets, for a long time. Steroids contain a synthetic version of cortisol.
+The most common cause of Cushing’s syndrome is taking high doses of steroid medicine, such as hydrocortisone or prednisolone for a long time.
 
-Very rarely, it can be caused by the body producing too much cortisol.
+Sometimes, a small, non-cancerous growth in the pituitary gland (near the brain) or adrenal glands (near the kidneys) can also cause too much cortisol to be released.
 
-This is usually the result of:
+These glands help control the amount of certain hormones in your body, including cortisol.
 
-* a growth (tumour) in the pituitary gland in the brain
-* a tumour in 1 of the adrenal glands above the kidneys
+If the problem is caused by the pituitary gland it’s called Cushing’s disease. If it's caused elsewhere in the body, it’s called Cushing's syndrome.
 
-The tumours are usually non-cancerous (benign). They're most common in young women.
+## Symptoms of Cushing’s syndrome
 
-## Symptoms of Cushing's syndrome
+Anyone can get Cushing’s syndrome, but it’s much more common in women than in men.
 
-Symptoms of Cushing's syndrome can start suddenly or gradually. They tend to get slowly worse if not treated.
+The symptoms often come on gradually and include:
 
-One of the main signs is weight gain and more body fat, such as:
+* having more body fat on your neck, upper back, chest and tummy – your arms and legs may look thin compared to the rest of your body
+* a red, round face – the redness may be harder to see on brown or black skin
+* skin that bruises easily and stretch marks on your tummy, hips, breasts and under your arms
+* muscle weakness, particularly at the top of your arms and legs
+* low sex drive (loss of libido)
+* changes in mood, such as feeling irritable, anxious or depressed
+* irregular periods or periods stopping completely
+* excessive hair growth (hirsutism)
 
-* increased fat on your chest and tummy, but slim arms and legs
-* a build-up of fat on the back of your neck and shoulders, known as a "buffalo hump"
-* a red, puffy, rounded face
+Cushing's syndrome is rare in children. If a child does get it, the main symptoms are obesity and being short for their age.
 
-Other symptoms include:
+## Non-urgent advice:  See a GP if:
 
-* skin that bruises easily
-* large purple stretch marks
-* weakness in your upper arms and thighs
-* a reduced sex drive (low libido) and fertility problems
-* depression and mood swings
+* you have symptoms of Cushing's syndrome, particularly if you're taking steroid medicine
 
-Cushing's syndrome can also cause high blood pressure, which can be serious if not treated.
+## What happens at your GP appointment
 
-## When to get medical advice
+If a GP thinks you might have Cushing’s syndrome, they can arrange for the amount of cortisol in a sample of your blood, pee or spit (saliva) to be checked.
 
-See a GP if you have symptoms of Cushing's syndrome, especially if you're taking steroids.
+If you have high cortisol, you may be referred to a hormone specialist (an endocrinologist) for further tests to check for problems with your pituitary or adrenal glands.
 
-Do not stop taking your medicine without getting medical advice.
+These may include blood tests and scans of your brain and kidneys.
 
-Lots of things can cause similar symptoms to Cushing's syndrome, so it's a good idea to get checked to find out what the problem is.
+## Treatments for Cushing's syndrome
 
-## Tests and diagnosis
+Treatment for Cushing’s syndrome depends on what’s causing it and how severe your symptoms are.
 
-Your doctor may suspect Cushing's syndrome if you have typical symptoms and are taking steroid medicine.
+Treatments can include:
 
-If you're not taking steroids, it can be difficult to diagnose because the symptoms can be similar to other conditions.
+* gradually reducing how much steroid medicine you take (if steroid medicine is causing Cushing’s syndrome)
+* medicine to control the amount of cortisol your adrenal glands produce
+* radiotherapy to get rid of a non-cancerous growth in the pituitary gland
+* surgery to remove a growth in the pituitary gland or adrenal glands
+* surgery to remove your adrenal glands – after surgery you’ll need to take medicines to replace hormones made by your adrenal glands for the rest of your life
 
-If Cushing's syndrome is suspected, the amount of cortisol in your body can be measured in your:
+After having treatment for Cushing’s syndrome, the amount of cortisol in your body will be checked. If it’s still high, you may need further treatment.
 
-* urine
-* blood
-* saliva
+## Find out more
 
-If these tests show a high level of cortisol, you may be referred to a specialist in hormone conditions (endocrinologist) to confirm or rule out Cushing's syndrome.
+* The Pituitary Foundation: treatment for Cushing’s
 
-You may also need other tests or scans to find out the cause.
+## Complications of Cushing’s syndrome
 
-## Treatment for Cushing's syndrome
+If Cushing’s syndrome is not treated it can cause serious health problems including:
 
-Cushing's syndrome usually gets better with treatment, although it might take a long time to recover completely.
+* heart attack and stroke
+* high blood pressure
+* type 2 diabetes
+* an increased risk of blood clots
+* weakened bones (osteoporosis)
+* kidney stones
 
-Treatment depends on what's causing it.
+## Help and support for Cushing's syndrome
 
-If it's caused by taking steroids:
+The Pituitary Foundation provides help and support for people affected by pituitary conditions like Cushing’s syndrome.
 
-* your steroid dose will be gradually reduced or stopped
+Their services include:
 
-If it's caused by a tumour, treatment may include:
+* The Pituitary Foundation: helplines
+* The Pituitary Foundation: Cushing’s syndrome online support group
 
-* surgery to remove the tumour
-* radiotherapy to destroy the tumour
-* medicines to reduce the effect of cortisol on your body
-
-Speak to your doctor about the benefits and risks of the different treatment options.
-
-## More information
-
-Read more about Cushing's syndrome and the main treatments from the Pituitary Foundation
-
-Page last reviewed: 25 March 2021 Next review due: 25 March 2024
+Page last reviewed: 19 March 2025 Next review due: 19 March 2028
 

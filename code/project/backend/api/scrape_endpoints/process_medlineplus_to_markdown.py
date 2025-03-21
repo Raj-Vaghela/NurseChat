@@ -148,9 +148,9 @@ def extract_sections(soup):
     
     return sections
 
-def find_related_links(soup):
+def find_sub_links(soup):
     """Extract related links from the page."""
-    related_links = []
+    sub_links = []
     
     # Look for "Related topics" section and other navigation elements
     related_sections = soup.select(".nlm-related-links, .nlm-see-also")
@@ -176,12 +176,12 @@ def find_related_links(soup):
             if "medlineplus.gov" in full_url:
                 link_text = link.text.strip()
                 if link_text:
-                    related_links.append({
+                    sub_links.append({
                         'url': full_url,
                         'text': link_text
                     })
     
-    return related_links
+    return sub_links
 
 def scrape_article_page(url, depth=0, max_depth=1, visited=None):
     """Extract relevant information from an article page with retries and format as markdown."""
@@ -206,7 +206,7 @@ def scrape_article_page(url, depth=0, max_depth=1, visited=None):
             title = title_element.text.strip() if title_element else "Unknown"
             
             # Find related links
-            related_links = find_related_links(soup)
+            sub_links = find_sub_links(soup)
             
             # Extract structured sections
             sections = extract_sections(soup)
@@ -216,9 +216,9 @@ def scrape_article_page(url, depth=0, max_depth=1, visited=None):
             markdown += f"*Source: [{url}]({url})*\n\n"
             
             # Add a table of contents if we have related links
-            if related_links and depth == 0:
+            if sub_links and depth == 0:
                 markdown += "## Related Topics\n\n"
-                for link in related_links:
+                for link in sub_links:
                     markdown += f"* [{link['text']}]({link['url']})\n"
                 markdown += "\n"
             
@@ -248,7 +248,7 @@ def scrape_article_page(url, depth=0, max_depth=1, visited=None):
             # Process related links if we haven't reached the depth limit
             sub_pages_content = ""
             if depth < max_depth:
-                for link in related_links:
+                for link in sub_links:
                     sub_url = link['url']
                     # Skip if it's just an anchor on the same page or if we've already visited
                     if sub_url == url or sub_url in visited:
@@ -274,7 +274,7 @@ def scrape_article_page(url, depth=0, max_depth=1, visited=None):
                 "title": title,
                 "url": url,
                 "markdown": markdown,
-                "related_links": related_links,
+                "sub_links": sub_links,
                 "raw_content": json.dumps(sections)  # Store structured data for potential other uses
             }
         except requests.RequestException as e:
@@ -287,7 +287,7 @@ def scrape_article_page(url, depth=0, max_depth=1, visited=None):
 
 def save_articles_to_db(articles_data):
     """Save scraped data to Supabase in bulk."""
-    table = "medlineplus_articles"  # Ensure this table exists in Supabase
+    table = "knowledge_base"  # Ensure this table exists in Supabase
     try:
         # Insert the data in batches to avoid request size limitations
         batch_size = 50

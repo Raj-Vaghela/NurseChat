@@ -336,7 +336,7 @@ There are many different ways your sleep can be analysed.
 
 ## Epworth sleepiness scale
 
-The Epworth sleepiness scale (PDF, 64kb) is a questionnaire used to assess how likely it is you'll fall asleep while doing different activities.
+The Epworth sleepiness scale is a questionnaire used to assess how likely it is you'll fall asleep while doing different activities.
 
 Your GP will use the results to decide whether to refer you to a sleep specialist.
 
