@@ -1,7 +1,9 @@
 import asyncio
 from fastapi import APIRouter
-from .vector import vectorMain
+from .vector_creation import vectorMain
 from .process_nhs_factsheet_to_markdown import process_nhs_factsheet_to_markdown
+from .test_retrieval import test_retrieval
+from .test2 import test_retrieval_pure_rag
 
 
 scrape_router = APIRouter()
@@ -9,12 +11,21 @@ scrape_router = APIRouter()
 @scrape_router.post("/get-health-content")
 async def scrape_health_content():  
     result = await asyncio.to_thread(process_nhs_factsheet_to_markdown)
-    return result
+    return result   
 
 @scrape_router.post("/vector-creation")
 async def createVectorStore():  
     result = await asyncio.to_thread(vectorMain)
     return result
+
+@scrape_router.post("/test-retrieval")
+def test_retrieval_endpoint():  
+    return test_retrieval()
+
+
+@scrape_router.post("/test-retrieval-nofilters")
+def test_2_endpoint():  
+    return test_retrieval_pure_rag()
 
 
 

@@ -1,12 +1,31 @@
 from fastapi import FastAPI
 from api.scrape_endpoints.routes import scrape_router
+from api.chat_endpoints.routes import chat_router
 
+# from api.chat_endpoints.chat import cache_document
+# from contextlib import asynccontextmanager
+
+# @asynccontextmanager
+# async def lifespan(app: FastAPI):
+#     # Startup: Cache the document
+#     try:
+#         cache_document()
+#     except Exception as e:
+#         print(f"Failed to cache document at startup: {e}")
+#     print("Document cached at startup.")
+    
+#     yield  # Application runs here      
+    
+#     # Shutdown: Optional cleanup (e.g., clear memory, close connections)
+#     print("Application shutting down.")
 
 version = "1.0.0"
 app = FastAPI(
     title="rcv2",
-    description="MMedical Screening Assistant - A Chatbot to Help Nurses",
+    description="Medical Screening Assistant - A Chatbot to Help Nurses",
     version=version
 )
 
 app.include_router(scrape_router, prefix=f"/get-factsheets")
+app.include_router(chat_router, prefix=f"/ai")
+

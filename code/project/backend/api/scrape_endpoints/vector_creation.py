@@ -5,11 +5,24 @@ import time
 import json
 import logging
 import numpy as np
+import re
 from tqdm import tqdm
 from typing import List, Dict, Tuple, Optional
 from supabase import create_client, Client
 from openai import OpenAI
 from dotenv import load_dotenv
+import scispacy
+import spacy
+
+# Set up logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("embeddings_process.log"),
+        logging.StreamHandler()
+    ]
+)
 
 # ----- Configuration Module -----
 
@@ -19,16 +32,6 @@ class Config:
     def __init__(self):
         # Load environment variables
         load_dotenv()
-        
-        # Set up logging
-        logging.basicConfig(
-            level=logging.INFO,
-            format='%(asctime)s - %(levelname)s - %(message)s',
-            handlers=[
-                logging.FileHandler("embeddings_process.log"),
-                logging.StreamHandler()
-            ]
-        )
         
         # Environment variables
         self.supabase_url = os.getenv("SUPABASE_URL")
@@ -41,7 +44,7 @@ class Config:
         self.chunk_token_limit = 7500  # Slightly less than max to account for padding
         
         # Processing settings
-        self.batch_size = 20  # Number of embeddings to process in a batch
+        self.batch_size = 50  # Number of embeddings to process in a batch
         self.max_retries = 3  # Maximum number of retries for failed API calls
         
         # Validate environment variables
@@ -245,6 +248,13 @@ class EmbeddingService:
         self.model_name = config.model_name
         self.stats = stats
     
+    def normalize_embedding(self, embedding: List[float]) -> List[float]:
+        """Normalize the embedding to unit length for accurate cosine similarity"""
+        norm = np.linalg.norm(embedding)
+        if norm == 0:
+            return embedding
+        return (np.array(embedding) / norm).tolist()
+    
     def generate_embedding(self, text: str, retry_count: int = 0) -> Optional[List[float]]:
         """Generate embedding with retry mechanism and exponential backoff"""
         if not text or not text.strip():
@@ -262,7 +272,8 @@ class EmbeddingService:
                 model=self.model_name,
                 input=text
             )
-            return response.data[0].embedding
+            embedding = response.data[0].embedding
+            return self.normalize_embedding(embedding)
         except Exception as e:
             if retry_count < self.max_retries:
                 # Exponential backoff
@@ -287,7 +298,7 @@ class DatabaseService:
         self.max_retries = config.max_retries
         self.stats = stats
     
-    def fetch_markdown_data(self, page_size: int = 100, page: int = 0) -> Tuple[List[Dict], int]:
+    def fetch_markdown_data(self, page_size: int = 500, page: int = 0) -> Tuple[List[Dict], int]:
         """
         Fetch data from knowledge_base table with pagination
         Returns: (data, total_count)
@@ -307,7 +318,7 @@ class DatabaseService:
         except Exception as e:
             logging.error(f"Error fetching data from Supabase: {str(e)}")
             return [], 0
-    
+
     def store_embeddings_batch(self, embeddings_batch: List[Dict], retry_count: int = 0) -> Tuple[int, Optional[str]]:
         """
         Store multiple embeddings in a single transaction with retry mechanism
@@ -332,7 +343,7 @@ class DatabaseService:
                 error_msg = str(e)
                 logging.error(f"Error storing embeddings batch after {self.max_retries} attempts: {error_msg}")
                 return 0, error_msg
-    
+
     def check_if_document_processed(self, doc_id: str) -> bool:
         """Check if a document has already been processed by checking if any chunks exist"""
         try:
@@ -344,7 +355,7 @@ class DatabaseService:
         except Exception as e:
             logging.error(f"Error checking if document was processed: {str(e)}")
             return False
-    
+
     def count_embeddings(self) -> Optional[int]:
         """Count total embeddings in the database"""
         try:
@@ -353,81 +364,6 @@ class DatabaseService:
         except Exception as e:
             logging.error(f"Error counting embeddings: {e}")
             return None
-
-# ----- Search Module -----
-
-class SearchService:
-    """Search for similar documents using vector similarity"""
-    
-    def __init__(self, clients: Clients, embedding_service: EmbeddingService):
-        self.supabase = clients.supabase
-        self.embedding_service = embedding_service
-    
-    def find_similar_documents(self, query_text: str, limit: int = 5) -> List[Dict]:
-        """Query the vector store for similar embeddings"""
-        # Generate embedding for the query text
-        query_embedding = self.embedding_service.generate_embedding(query_text)
-        if not query_embedding:
-            logging.error("Failed to generate embedding for query")
-            return []
-
-        # Call the custom PostgreSQL function to find similar embeddings
-        try:
-            response = self.supabase.rpc("find_similar_embeddings", {
-                "query_embedding": query_embedding,
-                "limit_count": limit * 2  # Fetch more results to account for multiple chunks per document
-            }).execute()
-        except Exception as e:
-            logging.error(f"Error querying similar embeddings: {str(e)}")
-            return []
-
-        if not response.data:
-            logging.info("No similar documents found or an error occurred.")
-            return []
-
-        return self._process_search_results(response.data, query_text, limit)
-    
-    def _process_search_results(self, results: List[Dict], query_text: str, limit: int) -> List[Dict]:
-        """Process and format search results"""
-        # Group results by original document ID
-        results_by_doc: Dict[str, List[Dict]] = {}
-        for result in results:
-            doc_id = result["metadata"]["document_id"]
-            if doc_id not in results_by_doc:
-                results_by_doc[doc_id] = []
-            results_by_doc[doc_id].append({
-                "chunk_id": result["id"],
-                "similarity": result["similarity"],
-                "metadata": result["metadata"]
-            })
-
-        # Sort chunks for each document by similarity and take the top chunk
-        final_results = []
-        for doc_id, chunks in results_by_doc.items():
-            best_chunk = max(chunks, key=lambda x: x["similarity"])
-            final_results.append(best_chunk)
-
-        # Sort final results by similarity and limit to the requested number
-        final_results = sorted(final_results, key=lambda x: x["similarity"], reverse=True)[:limit]
-
-        # Log and print the results
-        self._log_search_results(final_results, query_text)
-        
-        return final_results
-    
-    def _log_search_results(self, results: List[Dict], query_text: str):
-        """Log search results for debugging"""
-        print(f"Found {len(results)} similar documents for query: '{query_text}'")
-        logging.info(f"Found {len(results)} similar documents for query: '{query_text}'")
-        for result in results:
-            print(f"Document ID: {result['metadata']['document_id']}")
-            print(f"Chunk Index: {result['metadata']['chunk_index']}")
-            print(f"Similarity: {result['similarity']:.4f}")
-            print(f"Metadata: {result['metadata']}")
-            print("-" * 50)
-            logging.info(f"Document ID: {result['metadata']['document_id']}")
-            logging.info(f"Chunk Index: {result['metadata']['chunk_index']}")
-            logging.info(f"Similarity: {result['similarity']:.4f}")
 
 # ----- Document Processing Module -----
 
@@ -443,6 +379,17 @@ class DocumentProcessor:
         self.embedding_service = embedding_service
         self.db_service = db_service
         self.stats = stats
+        # Load SciSpaCy model for NER
+        self.nlp = spacy.load("en_ner_bc5cdr_md")
+    
+    def extract_keywords(self, text: str) -> str:
+        """Extract medical entities using SciSpaCy NER"""
+        doc = self.nlp(text)
+        # Extract entities (diseases and chemicals)
+        entities = [ent.text.lower() for ent in doc.ents if ent.label_ in ["DISEASE", "CHEMICAL"]]
+        # Remove duplicates and limit to 10 entities
+        entities = list(dict.fromkeys(entities))[:10]
+        return ", ".join(entities) if entities else "no entities"
     
     def process_document(self, doc_data: Dict) -> List[Dict]:
         """Process a single document and return embeddings to be inserted"""
@@ -467,7 +414,7 @@ class DocumentProcessor:
         chunks = self.text_chunker.chunk_markdown(markdown_content, doc_id)
         if not chunks:
             return []
-            
+                
         self.stats.update("total_chunks", len(chunks))
         
         # Process each chunk and prepare for insertion
@@ -491,6 +438,13 @@ class DocumentProcessor:
             # Generate a unique UUID for this chunk
             chunk_id = str(uuid.uuid4())
             
+            # Extract section titles from markdown
+            section_titles = self._extract_section_titles(chunk)
+            section_summary = "; ".join(section_titles) if section_titles else "No headings found"
+            
+            # Extract keywords using SciSpaCy NER
+            keywords = self.extract_keywords(chunk)
+            
             # Prepare metadata
             metadata = {
                 "document_id": doc_id,
@@ -498,7 +452,10 @@ class DocumentProcessor:
                 "title": title,
                 "url": url,
                 "sub_links": sub_links,
-                "chunk_text": chunk[:200]  # Store first 200 chars for debugging
+                "token_count": chunk_tokens,
+                "chunk_text": chunk[:200],  # Store first 200 chars for debugging only
+                "section_titles": section_summary[:500],  # Limit section summary length
+                "keywords": keywords  # Add keywords for filtering
             }
             
             # Add to batch
@@ -511,6 +468,31 @@ class DocumentProcessor:
             self.stats.update("successful_embeddings")
         
         return embeddings_to_insert
+        
+    def _extract_section_titles(self, markdown_text: str) -> List[str]:
+        """Extract section titles (headings) from markdown text"""
+        titles = []
+        
+        # Match markdown headings (# Title, ## Title, etc.)
+        heading_pattern = re.compile(r'^(#{1,6})\s+(.+?)$', re.MULTILINE)
+        
+        for match in heading_pattern.finditer(markdown_text):
+            heading_level = len(match.group(1))
+            heading_text = match.group(2).strip()
+            
+            # Skip if heading is empty
+            if not heading_text:
+                continue
+                
+            # Add heading to list with level indicator (H1, H2, etc.) instead of "#" characters
+            titles.append(f"H{heading_level}: {heading_text}")
+            
+            # Limit number of headings to avoid overly large metadata
+            if len(titles) >= 10:
+                titles.append("...")
+                break
+                
+        return titles
 
 # ----- Pipeline Orchestrator -----
 
@@ -527,7 +509,6 @@ class EmbeddingPipeline:
         self.text_chunker = TextChunker(self.clients, self.config, self.stats)
         self.embedding_service = EmbeddingService(self.clients, self.config, self.stats)
         self.db_service = DatabaseService(self.clients, self.config, self.stats)
-        self.search_service = SearchService(self.clients, self.embedding_service)
         self.document_processor = DocumentProcessor(
             self.text_chunker,
             self.embedding_service,
@@ -594,16 +575,6 @@ class EmbeddingPipeline:
         if embedding_count is not None:
             print(f"Total entries in embeddings table: {embedding_count}")
             logging.info(f"Total entries in embeddings table: {embedding_count}")
-        
-        # Test search functionality
-        self._run_test_search()
-    
-    def _run_test_search(self):
-        """Run a test search query"""
-        query_text = "What is the Alexander technique?"
-        print(f"\nSearching for documents similar to: '{query_text}'")
-        logging.info(f"\nSearching for documents similar to: '{query_text}'")
-        self.search_service.find_similar_documents(query_text, limit=3)
 
 # ----- Public API Function -----
 
