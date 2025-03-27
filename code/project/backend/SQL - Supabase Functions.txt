@@ -74,3 +74,33 @@ GRANT EXECUTE ON FUNCTION public.find_similar_embeddings TO anon;
 GRANT EXECUTE ON FUNCTION public.find_similar_embeddings TO authenticated;
 
 ===========================================================================
+
+CREATE OR REPLACE FUNCTION public.find_similar_embeddings_medical(
+    query_embedding vector(1536),
+    min_similarity float,
+    result_limit int
+)
+RETURNS TABLE (
+    id uuid,
+    metadata jsonb,
+    similarity float
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        e.id,
+        e.metadata,
+        (1 - (e.embedding <=> query_embedding)) AS similarity
+    FROM embeddings e
+    WHERE (1 - (e.embedding <=> query_embedding)) >= min_similarity
+    ORDER BY (1 - (e.embedding <=> query_embedding)) DESC
+    LIMIT result_limit;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Grant permissions
+GRANT EXECUTE ON FUNCTION public.find_similar_embeddings_medical TO anon;
+GRANT EXECUTE ON FUNCTION public.find_similar_embeddings_medical TO authenticated;
+
+======================================================================================
+

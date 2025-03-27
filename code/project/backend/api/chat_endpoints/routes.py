@@ -1,12 +1,18 @@
 import asyncio
 from fastapi import APIRouter
-from .chat import chat_endpoint, ChatRequest, ChatResponse
-
+# from .chat import chat_endpoint, ChatRequest, ChatResponse
+from .chat import NurseAssistantService, ChatRequest, ChatResponse
 chat_router = APIRouter()
+
+# @chat_router.post("/chat", response_model=ChatResponse)
+# async def chat(request: ChatRequest):
+#     return await chat_endpoint(request)
+
+chat_service = NurseAssistantService()
 
 @chat_router.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
-    return await chat_endpoint(request)
+    return await chat_service.chat(request)
 
 
 
