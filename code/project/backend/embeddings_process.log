@@ -25611,3 +25611,10 @@ Searching for documents similar to: 'I have a rash and fever, what could it be?'
 2025-03-27 20:42:07,187 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
 2025-03-27 20:42:08,758 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
 2025-03-27 20:42:08,764 - INFO - Retrieved 3 relevant chunks from vector store
+2025-03-30 02:04:55,550 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-03-30 02:05:34,955 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-03-30 02:05:37,502 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-03-30 02:05:37,527 - INFO - Retrieved 3 relevant chunks from vector store
+2025-03-30 02:05:56,557 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-03-30 02:05:57,049 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-03-30 02:05:57,068 - INFO - Retrieved 3 relevant chunks from vector store
