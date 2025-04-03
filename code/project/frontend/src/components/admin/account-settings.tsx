@@ -1,0 +1,225 @@
+'use client'
+
+import { useState } from 'react'
+import { supabase } from '@/lib/supabase'
+import { ConfirmationDialog } from '@/components/ui/confirmation-dialog'
+import { Loader } from '@/components/ui/loader'
+
+export function AccountSettings({ user }) {
+  const [showPasswordDialog, setShowPasswordDialog] = useState(false)
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [message, setMessage] = useState({ text: '', type: '' })
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [passwordError, setPasswordError] = useState('')
+
+  // Handle password change
+  const handlePasswordChange = async () => {
+    try {
+      // Validate password
+      if (password.length < 6) {
+        setPasswordError('Password must be at least 6 characters')
+        return
+      }
+      
+      if (password !== confirmPassword) {
+        setPasswordError('Passwords do not match')
+        return
+      }
+      
+      setPasswordError('')
+      setIsLoading(true)
+      setMessage({ text: '', type: '' })
+      
+      const { error } = await supabase.auth.updateUser({ 
+        password: password 
+      })
+      
+      if (error) throw error
+      
+      setMessage({ 
+        text: 'Password changed successfully', 
+        type: 'success' 
+      })
+      
+      // Close dialog and reset form
+      setShowPasswordDialog(false)
+      setPassword('')
+      setConfirmPassword('')
+    } catch (error) {
+      setMessage({ 
+        text: error.message || 'Failed to change password', 
+        type: 'error' 
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  // Delete user account
+  const handleDeleteAccount = async () => {
+    try {
+      setIsLoading(true)
+      setMessage({ text: '', type: '' })
+
+      // Note: In a real app, this would be an API call to your backend
+      // where you would delete the user using admin privileges
+      const { error } = await supabase.auth.admin.deleteUser(user.id)
+      
+      if (error) throw error
+      
+      setMessage({ 
+        text: 'Account deleted successfully. You will be logged out.', 
+        type: 'success' 
+      })
+      
+      // Sign out and redirect after successful deletion
+      setTimeout(async () => {
+        await supabase.auth.signOut()
+        window.location.href = '/login'
+      }, 2000)
+    } catch (error) {
+      setMessage({ 
+        text: error.message || 'Failed to delete account', 
+        type: 'error' 
+      })
+    } finally {
+      setIsLoading(false)
+      setShowDeleteDialog(false)
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Confirmation Dialogs */}
+      <ConfirmationDialog
+        isOpen={showPasswordDialog}
+        onClose={() => {
+          setShowPasswordDialog(false)
+          setPassword('')
+          setConfirmPassword('')
+          setPasswordError('')
+        }}
+        onConfirm={handlePasswordChange}
+        title="Change Password"
+        cancelText="Cancel"
+        confirmText="Change Password"
+        confirmDisabled={isLoading || !password || !confirmPassword || passwordError}
+      >
+        <div className="space-y-4 py-3">
+          <div>
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              New Password
+            </label>
+            <input
+              type="password"
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-3 py-2 bg-white/50 border border-white/40 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/30 dark:border-gray-600/30 dark:text-gray-200"
+              placeholder="Enter new password"
+            />
+          </div>
+          
+          <div>
+            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              Confirm Password
+            </label>
+            <input
+              type="password"
+              id="confirmPassword"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className="w-full px-3 py-2 bg-white/50 border border-white/40 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/30 dark:border-gray-600/30 dark:text-gray-200"
+              placeholder="Confirm new password"
+            />
+          </div>
+          
+          {passwordError && (
+            <div className="text-sm text-red-600 dark:text-red-400">
+              {passwordError}
+            </div>
+          )}
+        </div>
+      </ConfirmationDialog>
+      
+      <ConfirmationDialog
+        isOpen={showDeleteDialog}
+        onClose={() => setShowDeleteDialog(false)}
+        onConfirm={handleDeleteAccount}
+        title="Delete Account"
+        description="This will permanently delete your account and all your data. This action cannot be undone. Continue?"
+        confirmText="Delete Account"
+        cancelText="Cancel"
+        variant="destructive"
+      />
+      
+      {/* Account Info Card */}
+      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-xl shadow-sm p-5 dark:bg-gray-800/20 dark:border-gray-700/30">
+        <h3 className="text-lg font-medium text-gray-800 mb-4 dark:text-gray-200">Account Information</h3>
+        
+        {message.text && (
+          <div className={`mb-4 p-3 rounded-lg border ${
+            message.type === 'success' 
+              ? 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800/50' 
+              : 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800/50'
+          }`}>
+            {message.text}
+          </div>
+        )}
+        
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              value={user?.email || ''}
+              disabled
+              className="w-full px-3 py-2 bg-gray-100/50 border border-white/40 rounded-md shadow-sm text-gray-500 cursor-not-allowed dark:bg-gray-800/30 dark:border-gray-700/30 dark:text-gray-400"
+            />
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Email address cannot be changed</p>
+          </div>
+        </div>
+      </div>
+      
+      {/* Account Actions */}
+      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-xl shadow-sm p-5 dark:bg-gray-800/20 dark:border-gray-700/30">
+        <h3 className="text-lg font-medium text-red-600 mb-4 dark:text-red-400">Account Actions</h3>
+        
+        <div className="space-y-4">
+          <div>
+            <p className="text-sm text-gray-700 dark:text-gray-300">Change your account password</p>
+            <button
+              onClick={() => setShowPasswordDialog(true)}
+              disabled={isLoading}
+              className="mt-2 px-4 py-2 bg-amber-500/70 backdrop-blur-sm text-white rounded-lg hover:bg-amber-600/70 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-colors dark:bg-amber-600/70 dark:hover:bg-amber-500/70 disabled:opacity-50"
+            >
+              {isLoading ? 'Processing...' : 'Change Password'}
+            </button>
+          </div>
+          
+          <div className="pt-4 border-t border-gray-200 dark:border-gray-700/30">
+            <p className="text-sm text-gray-700 dark:text-gray-300">Delete your account and all associated data</p>
+            <button
+              onClick={() => setShowDeleteDialog(true)}
+              disabled={isLoading}
+              className="mt-2 px-4 py-2 bg-red-500/70 backdrop-blur-sm text-white rounded-lg hover:bg-red-600/70 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors dark:bg-red-600/70 dark:hover:bg-red-500/70 disabled:opacity-50"
+            >
+              {isLoading ? 'Processing...' : 'Delete Account'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {isLoading && (
+        <div className="fixed inset-0 z-50 bg-white/30 backdrop-blur-sm dark:bg-gray-900/30 flex items-center justify-center">
+          <Loader size="large" color="primary" />
+        </div>
+      )}
+    </div>
+  )
+} 

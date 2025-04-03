@@ -33,8 +33,26 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(defaultTheme);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Get stored theme from localStorage or use default
+    const storedTheme = localStorage.getItem(storageKey) as Theme | null;
+    if (storedTheme) {
+      setTheme(storedTheme);
+    } else if (enableSystem) {
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      setTheme(systemTheme);
+    }
+    
+    setMounted(true);
+  }, [enableSystem, storageKey]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
 
@@ -51,7 +69,7 @@ export function ThemeProvider({
 
     root.classList.add(theme);
     root.setAttribute(attribute, theme);
-  }, [theme, attribute, enableSystem]);
+  }, [theme, attribute, enableSystem, mounted]);
 
   const value = {
     theme,
@@ -60,6 +78,11 @@ export function ThemeProvider({
       setTheme(theme);
     },
   };
+
+  // Return without rendering children to avoid theme flash
+  if (!mounted) {
+    return <div style={{ visibility: "hidden" }}>{children}</div>;
+  }
 
   return (
     <ThemeProviderContext.Provider {...props} value={value}>

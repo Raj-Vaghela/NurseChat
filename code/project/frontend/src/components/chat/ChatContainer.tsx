@@ -8,6 +8,7 @@ import { QuickAction } from './QuickAction';
 import axios from 'axios';
 import { v4 as uuidv4 } from 'uuid';
 import { Button } from "@/components/ui/button";
+import { Loader } from '@/components/ui/loader'
 
 interface Message {
   id: string;
@@ -239,6 +240,11 @@ export function ChatContainer() {
           />
         </CardFooter>
       </Card>
+      {isLoading && (
+        <div className="absolute inset-0 z-10 bg-white/30 backdrop-blur-sm dark:bg-gray-900/30 flex items-center justify-center">
+          <Loader size="medium" color="primary" />
+        </div>
+      )}
     </div>
   );
 } 

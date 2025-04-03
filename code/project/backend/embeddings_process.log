@@ -25618,3 +25618,77 @@ Searching for documents similar to: 'I have a rash and fever, what could it be?'
 2025-03-30 02:05:56,557 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
 2025-03-30 02:05:57,049 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
 2025-03-30 02:05:57,068 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-02 01:37:38,771 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 01:47:58,868 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:47:58,938 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:48:27,598 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:49:53,812 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:49:53,872 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:50:16,511 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:50:16,579 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:50:19,156 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:50:19,229 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:50:44,365 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:50:44,453 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:55:10,747 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:55:10,817 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:55:22,336 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:55:22,396 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:58:47,218 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:58:47,294 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 01:59:38,980 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:00:17,098 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:06:54,436 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:06:55,671 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:06:55,763 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:06:55,819 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:06:55,873 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:10:01,215 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:10:01,286 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:10:32,508 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:12:15,178 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:12:15,254 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:13:21,428 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:13:21,503 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:13:25,670 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:13:25,733 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:13:27,577 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:13:27,630 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:14:28,508 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:14:28,563 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:14:52,090 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:14:52,158 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:18:39,277 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:20:47,590 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:20:47,676 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:21:49,642 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:21:49,700 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 403 Forbidden"
+2025-04-02 02:22:09,353 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:22:09,424 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:24:38,105 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:25:13,453 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:25:49,302 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:26:18,013 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:26:18,117 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:27:07,757 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:27:07,840 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/auth/v1/user "HTTP/2 200 OK"
+2025-04-02 02:33:13,089 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-02 02:33:15,743 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-02 02:33:15,798 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-02 02:35:20,214 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:49:20,439 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:51:27,737 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:52:03,256 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 02:52:48,254 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 03:19:35,297 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 03:21:01,469 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 03:30:40,557 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 03:47:44,061 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 04:25:14,708 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 04:29:59,290 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-02 05:37:52,547 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-02 05:37:55,620 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-02 05:37:55,668 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-02 19:39:31,399 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-03 03:18:38,029 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-03 05:19:02,917 - INFO - Document too small for caching: 1144 tokens, using directly

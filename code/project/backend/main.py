@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from api.scrape_endpoints.routes import scrape_router
 from api.chat_endpoints.routes import chat_router
+from api.admin_endpoints.routes import admin_router
 
 # from api.chat_endpoints.chat import cache_document
 # from contextlib import asynccontextmanager
@@ -38,4 +39,5 @@ app.add_middleware(
 
 app.include_router(scrape_router, prefix=f"/get-factsheets")
 app.include_router(chat_router, prefix=f"/ai")
+app.include_router(admin_router, prefix=f"/admin")
 

@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 import React from "react";
+import { useTheme } from "@/components/theme-provider";
 
 export function BackgroundGradientAnimation({
   firstColor = "22, 163, 74",
@@ -32,8 +33,10 @@ export function BackgroundGradientAnimation({
   interactive?: boolean;
   containerClassName?: string;
 }) {
+  const { theme } = useTheme();
   // Define transparent background to let colors blend naturally
   const background = `transparent`;
+  const isDark = theme === "dark";
 
   return (
     <div
@@ -46,7 +49,7 @@ export function BackgroundGradientAnimation({
       }}
     >
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-white to-white"
+        className={`absolute inset-0 ${isDark ? 'bg-gray-950/95' : 'bg-white/95'}`}
       />
       <div
         className="absolute inset-0 flex items-center justify-center"
@@ -55,7 +58,7 @@ export function BackgroundGradientAnimation({
           className="animate-[moveVertical_30s_ease_infinite] absolute h-[35%] w-[45%] rounded-full"
           style={{
             filter: "blur(7rem)",
-            background: `rgba(${firstColor}, 0.6)`,
+            background: `rgba(${firstColor}, ${isDark ? '0.4' : '0.5'})`,
             left: "10%",
             top: "15%",
           }}
@@ -64,7 +67,7 @@ export function BackgroundGradientAnimation({
           className="animate-[moveInCircle_20s_reverse_infinite] absolute h-[30%] w-[35%] rounded-full"
           style={{
             filter: "blur(7rem)",
-            background: `rgba(${secondColor}, 0.6)`,
+            background: `rgba(${secondColor}, ${isDark ? '0.4' : '0.5'})`,
             right: "15%",
             top: "20%",
           }}
@@ -73,7 +76,7 @@ export function BackgroundGradientAnimation({
           className="animate-[moveInCircle_40s_linear_infinite] absolute h-[35%] w-[40%] rounded-full"
           style={{
             filter: "blur(7rem)",
-            background: `rgba(${thirdColor}, 0.6)`,
+            background: `rgba(${thirdColor}, ${isDark ? '0.4' : '0.5'})`,
             left: "10%",
             bottom: "10%",
           }}
@@ -82,7 +85,7 @@ export function BackgroundGradientAnimation({
           className="animate-[moveHorizontal_40s_ease_infinite] absolute h-[38%] w-[48%] rounded-full"
           style={{
             filter: "blur(7rem)",
-            background: `rgba(${fourthColor}, 0.7)`,
+            background: `rgba(${fourthColor}, ${isDark ? '0.5' : '0.5'})`,
             right: "10%",
             bottom: "15%",
           }}
@@ -91,7 +94,7 @@ export function BackgroundGradientAnimation({
           className="animate-[moveInCircle_20s_ease_infinite] absolute h-[30%] w-[40%] rounded-full"
           style={{
             filter: "blur(7rem)",
-            background: `rgba(${fifthColor}, 0.6)`,
+            background: `rgba(${fifthColor}, ${isDark ? '0.4' : '0.5'})`,
             right: "35%",
             top: "40%",
           }}
@@ -100,7 +103,7 @@ export function BackgroundGradientAnimation({
           className="animate-[moveHorizontal_30s_ease_infinite] absolute h-[25%] w-[30%] rounded-full"
           style={{
             filter: "blur(7rem)",
-            background: `rgba(${sixthColor || firstColor}, 0.6)`,
+            background: `rgba(${sixthColor || firstColor}, ${isDark ? '0.3' : '0.5'})`,
             left: "40%",
             top: "25%",
           }}
@@ -109,7 +112,7 @@ export function BackgroundGradientAnimation({
           className="animate-[moveVertical_25s_ease_infinite] absolute h-[32%] w-[32%] rounded-full"
           style={{
             filter: "blur(7rem)",
-            background: `rgba(${seventhColor || secondColor}, 0.5)`,
+            background: `rgba(${seventhColor || secondColor}, ${isDark ? '0.3' : '0.5'})`,
             left: "30%",
             bottom: "30%",
           }}
