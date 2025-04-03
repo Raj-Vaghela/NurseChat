@@ -12,15 +12,18 @@ import { DashboardOverview } from '@/components/admin/dashboard-overview'
 import { UserManagement } from '@/components/admin/user-management'
 import { AccountSettings } from "@/components/admin/account-settings"
 import { FullScreenLoader } from '@/components/ui/loader'
+import { useToast } from '@/components/ui/toast-context'
 
 export default function AdminDashboard() {
   const router = useRouter()
   const { user, isLoading, isAdmin, signOut } = useAuth()
+  const { theme, setTheme } = useTheme()
   const [users, setUsers] = useState([])
   const [isLoadingUsers, setIsLoadingUsers] = useState(false)
   const [isUpdatingUser, setIsUpdatingUser] = useState(false)
   const [error, setError] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
+  const { showToast } = useToast()
   const [showForfeitDialog, setShowForfeitDialog] = useState(false)
   const [pendingUserId, setPendingUserId] = useState(null)
   const [pendingCurrentStatus, setPendingCurrentStatus] = useState(null)
@@ -51,13 +54,6 @@ export default function AdminDashboard() {
       }
     }
   }, [user, isLoading, isAdmin, router])
-
-  useEffect(() => {
-    // If user is admin, fetch users automatically
-    if (user && isAdmin && !isLoading) {
-      fetchUsers();
-    }
-  }, [user, isAdmin, isLoading]);
 
   const fetchUsers = async () => {
     try {
@@ -98,12 +94,12 @@ export default function AdminDashboard() {
       
       const data = await response.json()
       setUsers(data)
-      setSuccessMessage('Users loaded successfully')
+      showToast('Users loaded successfully', 'success')
     } catch (error) {
       if (error.name === 'AbortError') {
-        setError('Request timed out. Please try again.')
+        showToast('Request timed out. Please try again.', 'error')
       } else {
-      setError(error.message || 'Failed to fetch users')
+        showToast(error.message || 'Failed to fetch users', 'error')
       }
     } finally {
       setIsLoadingUsers(false)
@@ -162,7 +158,7 @@ export default function AdminDashboard() {
         ? "Admin privileges forfeited. You will be redirected." 
         : `User admin status updated to ${newStatus ? 'admin' : 'user'}`;
       
-      setSuccessMessage(message)
+      showToast(message, 'success')
       
       // If admin forfeited their role, redirect them after a short delay
       if (isSelfDemotion) {
@@ -172,9 +168,9 @@ export default function AdminDashboard() {
       }
     } catch (error) {
       if (error.name === 'AbortError') {
-        setError('Request timed out. Please try again.')
+        showToast('Request timed out. Please try again.', 'error')
       } else {
-      setError(error.message || 'Failed to update user status')
+        showToast(error.message || 'Failed to update user status', 'error')
       }
     } finally {
       setIsUpdatingUser(false)
@@ -235,18 +231,6 @@ export default function AdminDashboard() {
           />
           
           <main className="flex-1 overflow-y-auto p-6">
-                {error && (
-                  <div className="bg-red-100 text-red-800 p-3 rounded-lg border border-red-200 mb-4 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800/50">
-                    {error}
-                  </div>
-                )}
-                
-                {successMessage && (
-                  <div className="bg-green-100 text-green-800 p-3 rounded-lg border border-green-200 mb-4 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800/50">
-                    {successMessage}
-                  </div>
-                )}
-                
             {/* Tab content */}
             {activeTab === 'dashboard' && (
               <div className="space-y-6">

@@ -5,6 +5,15 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTheme } from '@/components/theme-provider'
 
+interface AdminSidebarProps {
+  user: any;
+  signOut: () => Promise<void>;
+  isCollapsed: boolean;
+  setIsCollapsed: (collapsed: boolean) => void;
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}
+
 export function AdminSidebar({ 
   user, 
   signOut, 
@@ -12,7 +21,7 @@ export function AdminSidebar({
   setIsCollapsed, 
   activeTab, 
   setActiveTab 
-}) {
+}: AdminSidebarProps) {
   const router = useRouter()
   const { theme, setTheme } = useTheme()
   const [isHovering, setIsHovering] = useState(false)
@@ -129,7 +138,7 @@ export function AdminSidebar({
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="w-5 h-5 flex-shrink-0"
+              className="w-5 h-5 flex-shrink-0 text-red-500 dark:text-red-400"
             >
               <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
               <path d="M16 17l5-5-5-5" />

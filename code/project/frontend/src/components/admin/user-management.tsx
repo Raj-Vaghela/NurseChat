@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { Loader } from '@/components/ui/loader'
+import { useToast } from '@/components/ui/toast-context'
 
 export function UserManagement({ 
   users, 
@@ -30,6 +31,7 @@ export function UserManagement({
   setDialogVariant,
   setShowForfeitDialog
 }) {
+  const { showToast } = useToast()
   
   const fetchUsers = async () => {
     try {
@@ -69,11 +71,12 @@ export function UserManagement({
       
       const data = await response.json()
       setUsers(data)
+      showToast('Users loaded successfully', 'success')
     } catch (error) {
       if (error.name === 'AbortError') {
-        setError('Request timed out. Please try again.')
+        showToast('Request timed out. Please try again.', 'error')
       } else {
-        setError(error.message || 'Failed to fetch users')
+        showToast(error.message || 'Failed to fetch users', 'error')
       }
     } finally {
       setIsLoadingUsers(false)
@@ -111,7 +114,7 @@ export function UserManagement({
       setShowForfeitDialog(true);
       return;
     } catch (error) {
-      setError(error.message || 'Failed to update user status')
+      showToast(error.message || 'Failed to update user status', 'error')
     } finally {
       setIsUpdatingUser(false)
     }
@@ -165,12 +168,6 @@ export function UserManagement({
         </div>
         
         <div className="p-4">
-          {error && (
-            <div className="bg-red-100 text-red-800 p-3 rounded-lg border border-red-200 mb-4 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800/50">
-              {error}
-            </div>
-          )}
-          
           <div className="overflow-x-auto bg-white/70 backdrop-blur-sm rounded-lg shadow-sm border border-white/40 dark:bg-gray-800/30 dark:border-gray-700/30">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700/40">
               <thead className="bg-gray-50 dark:bg-gray-700/40">

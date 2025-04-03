@@ -150,6 +150,31 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.1);
 }
 
+/* Dark mode variants for frosted chat bubbles */
+.frosted-bubble-green-dark {
+  background-color: rgba(34, 197, 94, 0.15);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  max-width: 100%;
+  color: #ecfdf5;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.frosted-bubble-blue-dark {
+  background-color: rgba(59, 130, 246, 0.15);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  max-width: 100%;
+  color: #e0f2fe;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
 /* Frosted input bar - keeping just specific overrides since base styles are in the common section */
 .frosted-input {
   border-radius: 9999px;
@@ -157,6 +182,11 @@
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .frosted-input {
+  background-color: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
 /* Remove old chat bubble styles with the diamond shapes */
@@ -318,6 +348,30 @@
 }
 
 .dark {
+  --background: oklch(0.145 0.002 269.064);
+  --foreground: oklch(0.967 0.004 286.221);
+  --card: oklch(0.145 0.002 269.064);
+  --card-foreground: oklch(0.967 0.004 286.221);
+  --popover: oklch(0.157 0.002 264.013);
+  --popover-foreground: oklch(0.967 0.004 286.221);
+  --primary: oklch(0.549 0.196 287.023);
+  --primary-foreground: oklch(0.167 0.005 288.287);
+  --secondary: oklch(0.205 0.008 285.967);
+  --secondary-foreground: oklch(0.967 0.004 286.221);
+  --muted: oklch(0.205 0.008 285.967);
+  --muted-foreground: oklch(0.639 0.001 286.298);
+  --accent: oklch(0.205 0.008 285.967);
+  --accent-foreground: oklch(0.967 0.004 286.221);
+  --destructive: oklch(0.697 0.224 27.283);
+  --destructive-foreground: oklch(0.967 0.004 286.221);
+  --border: oklch(0.205 0.008 285.967);
+  --input: oklch(0.205 0.008 285.967);
+  --ring: oklch(0.404 0.104 286.86);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: hsl(240 5.9% 10%);
   --sidebar-foreground: hsl(240 4.8% 95.9%);
   --sidebar-primary: hsl(224.3 76.3% 48%);
