@@ -10,6 +10,16 @@ import { v4 as uuidv4 } from 'uuid';
 import { Button } from "@/components/ui/button";
 import { Loader } from '@/components/ui/loader'
 import { useTheme } from '@/components/theme-provider';
+import { useAuth } from '@/lib/auth-context';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 
 interface Message {
   id: string;
@@ -50,11 +60,19 @@ export function ChatContainer() {
   const [isConnected, setIsConnected] = useState(true); // Default to true to avoid initial red indicator
   const [showQuickActions, setShowQuickActions] = useState(true);
   const [draftMessage, setDraftMessage] = useState('');
+  const [showSignOutDialog, setShowSignOutDialog] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme } = useTheme();
+  const { signOut, user, isAdmin, profile } = useAuth();
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    // Redirect will happen via the auth state change listener
+    setShowSignOutDialog(false);
   };
 
   useEffect(() => {
@@ -154,40 +172,68 @@ export function ChatContainer() {
                 </svg>
               </div>
               <div>
-                <h3 className="font-bold text-gray-800 dark:text-gray-100">NurseChat</h3>
+                <h3 className="font-bold text-gray-800 dark:text-gray-100">NurseChat{profile && ` - Hi, ${profile.firstName || profile.fullName.split(' ')[0]}!`}</h3>
                 <div className="flex items-center gap-1">
                   <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`}></span>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{isConnected ? 'Connected' : 'Disconnected'}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{isConnected ? 'Connected' : 'NurseChat apologizes 😓'}</p>
                 </div>
               </div>
             </div>
             
-            {/* Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-white/30 dark:hover:bg-gray-700/30 transition-colors"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <svg className="w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="2" />
-                  <path d="M12 2V4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M12 20V22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M4.93 4.93L6.34 6.34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M17.66 17.66L19.07 19.07" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M2 12H4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M20 12H22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M6.34 17.66L4.93 19.07" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M19.07 4.93L17.66 6.34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              ) : (
-                <svg className="w-5 h-5 text-gray-700 dark:text-gray-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+            <div className="flex items-center gap-2">
+              {/* Theme Toggle Button */}
+              <button
+                onClick={toggleTheme}
+                className="p-2 rounded-full hover:bg-white/30 dark:hover:bg-gray-700/30 transition-colors"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? (
+                  <svg className="w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="2" />
+                    <path d="M12 2V4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M12 20V22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M4.93 4.93L6.34 6.34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M17.66 17.66L19.07 19.07" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M2 12H4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M20 12H22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M6.34 17.66L4.93 19.07" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M19.07 4.93L17.66 6.34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <svg className="w-5 h-5 text-gray-700 dark:text-gray-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+              </button>
+              
+              {/* Profile/Signout Button */}
+              {user && (
+                <button
+                  onClick={() => setShowSignOutDialog(true)}
+                  className="p-2 rounded-full hover:bg-red-500/20 dark:hover:bg-red-500/10 transition-colors text-red-500/80 dark:text-red-400/80 hover:text-red-600 dark:hover:text-red-400"
+                  aria-label="Sign out"
+                >
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 17L21 12M21 12L16 7M21 12H9M9 3H7.8C6.11984 3 5.27976 3 4.63803 3.32698C4.07354 3.6146 3.6146 4.07354 3.32698 4.63803C3 5.27976 3 6.11984 3 7.8V16.2C3 17.8802 3 18.7202 3.32698 19.362C3.6146 19.9265 4.07354 20.3854 4.63803 20.673C5.27976 21 6.11984 21 7.8 21H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
               )}
-            </button>
+            </div>
           </div>
         </CardHeader>
+        
+        {/* Sign Out Confirmation Dialog */}
+        <ConfirmationDialog
+          isOpen={showSignOutDialog}
+          onClose={() => setShowSignOutDialog(false)}
+          onConfirm={handleSignOut}
+          title="Sign Out Confirmation"
+          description="Are you sure you want to sign out of NurseChat?"
+          confirmText="Sign Out"
+          cancelText="Cancel"
+          variant="destructive"
+        />
+        
         <CardContent className="px-4 py-2 overflow-y-auto flex-grow">
           <div className="flex flex-col gap-2">
             {messages.map((message) => (
@@ -198,6 +244,37 @@ export function ChatContainer() {
                 timestamp={message.timestamp}
               />
             ))}
+            {isLoading && (
+              <div className="flex w-full justify-start">
+                <div className="flex-shrink-0 mr-3">
+                  <div className="w-8 h-8 rounded-full bg-green-100/70 dark:bg-green-900/40 flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-5 h-5 text-green-500 dark:text-green-400"
+                    >
+                      <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                      <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                      <circle cx="20" cy="10" r="2" />
+                    </svg>
+                  </div>
+                </div>
+                <div className="flex flex-col items-start max-w-[75%]">
+                  <div className="frosted-bubble-green dark:frosted-bubble-green-dark shadow-sm flex items-center space-x-2 py-2">
+                    <div className="typing-animation">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
             <div ref={messagesEndRef} />
           </div>
         </CardContent>
@@ -271,11 +348,6 @@ export function ChatContainer() {
           />
         </CardFooter>
       </Card>
-      {isLoading && (
-        <div className="absolute inset-0 z-10 bg-white/30 backdrop-blur-sm dark:bg-gray-900/30 flex items-center justify-center">
-          <Loader size="medium" color="primary" />
-        </div>
-      )}
     </div>
   );
 } 

@@ -32,10 +32,10 @@ export function ConfirmationDialog({
 }: ConfirmationDialogProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-white/60 backdrop-blur-md border-2 border-white/30 shadow-lg">
+      <DialogContent className="bg-white/80 backdrop-blur-md border border-white/40 shadow-lg dark:bg-gray-800/80 dark:border-gray-700/40">
         <DialogHeader>
-          <DialogTitle className="text-gray-800 font-semibold">{title}</DialogTitle>
-          <DialogDescription className="text-gray-600 mt-2">
+          <DialogTitle className="text-gray-800 font-semibold dark:text-gray-200">{title}</DialogTitle>
+          <DialogDescription className="text-gray-600 mt-2 dark:text-gray-400">
             {description}
           </DialogDescription>
         </DialogHeader>
@@ -43,7 +43,7 @@ export function ConfirmationDialog({
           <Button
             variant="outline"
             onClick={onClose}
-            className="backdrop-blur-sm bg-white/30 text-gray-700 hover:bg-white/40 border border-white/40"
+            className="bg-white/70 dark:bg-gray-800/70 text-gray-700 dark:text-gray-300 hover:bg-gray-100/90 dark:hover:bg-gray-700/90 border border-gray-200/70 dark:border-gray-700/50"
           >
             {cancelText}
           </Button>
@@ -55,8 +55,8 @@ export function ConfirmationDialog({
             }}
             className={
               variant === "destructive"
-                ? "bg-gradient-to-r from-red-500/70 to-orange-500/70 hover:from-red-500/80 hover:to-orange-500/80 text-white font-medium backdrop-blur-md shadow-sm border border-white/30"
-                : "bg-gradient-to-r from-blue-500/40 to-green-500/40 hover:from-blue-500/50 hover:to-green-500/50 text-white font-medium backdrop-blur-md shadow-sm border border-white/30"
+                ? "bg-red-500/70 hover:bg-red-500/80 text-white backdrop-blur-md shadow-sm border border-red-400/40 dark:border-red-500/30 dark:bg-red-600/30 dark:hover:bg-red-600/40"
+                : "bg-blue-500/70 hover:bg-blue-500/80 text-white backdrop-blur-md shadow-sm border border-blue-400/40 dark:border-blue-500/30 dark:bg-blue-600/30 dark:hover:bg-blue-600/40"
             }
           >
             {confirmText}

@@ -1,7 +1,0 @@
-{
-  "dependencies": {
-    "framer-motion": "^12.6.3",
-    "lucide-react": "^0.487.0",
-    "uuid": "^11.1.0"
-  }
-}

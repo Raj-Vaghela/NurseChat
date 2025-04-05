@@ -8,6 +8,7 @@ import os
 import logging
 from datetime import datetime
 from dotenv import load_dotenv
+import time
 
 # Configure logging
 logging.basicConfig(
@@ -81,19 +82,48 @@ class SessionManager:
 # ----- Document Cache (CAG) -----
 class HospitalDocumentCache:
     def __init__(self):
-        self.document_path = config.document_path
+        self.supabase = supabase_client
         self.cached_content = None
         self.document_text = ""
+        self.document_path = config.document_path  # Keep for fallback
+        self.last_refresh_time = 0
+        self.cache_refresh_interval = 3600  # Refresh cache every hour
         self.cache_document()
 
     def cache_document(self):
         try:
-            with open(self.document_path, "r", encoding="utf-8") as f:
-                self.document_text = f.read()
+            # First try to get from Supabase
+            current_time = time.time()
+            if current_time - self.last_refresh_time < self.cache_refresh_interval and self.document_text:
+                logger.info("Using cached hospital document (cache still valid)")
+                return
+
+            # Get the active hospital info file from Supabase
+            logger.info("Fetching hospital info from Supabase")
+            response = self.supabase.table("hospital_info_files") \
+                .select("*") \
+                .eq("is_active", True) \
+                .order("uploaded_at", desc=True) \
+                .limit(1) \
+                .execute()
+            
+            if response.data and len(response.data) > 0:
+                file_data = response.data[0]
+                self.document_text = file_data["file_content"]
+                logger.info(f"Retrieved hospital info from Supabase (version: {file_data['version']})")
+                self.last_refresh_time = current_time
+            else:
+                # Fallback to local file if no document in Supabase
+                logger.warning("No active hospital info file found in Supabase, falling back to local file")
+                with open(self.document_path, "r", encoding="utf-8") as f:
+                    self.document_text = f.read()
+            
+            # Cache with Gemini if document is large enough
             token_count = len(self.document_text.split())
             if token_count < 32768:
                 logger.info(f"Document too small for caching: {token_count} tokens, using directly")
                 return
+                
             system_prompt = """
             You are a nurse assistant with access to hospital information. Use this document to answer hospital-related questions, provide details about hospital services, and direct patients to specific facilities based on their needs.
             """
@@ -107,9 +137,21 @@ class HospitalDocumentCache:
             logger.info("Hospital document cached with Gemini API")
         except Exception as e:
             logger.error(f"Failed to cache hospital document: {str(e)}")
-            self.document_text = ""
+            try:
+                # Last resort fallback - try to read from local file if Supabase fails
+                if not self.document_text:
+                    logger.warning("Attempting to read from local file as fallback")
+                    with open(self.document_path, "r", encoding="utf-8") as f:
+                        self.document_text = f.read()
+            except Exception as file_error:
+                logger.error(f"Failed to read local file as fallback: {str(file_error)}")
+                self.document_text = "Hospital information is currently unavailable."
 
     def get_document_content(self) -> tuple[Optional[any], str]:
+        # Check if we need to refresh the cache
+        if time.time() - self.last_refresh_time >= self.cache_refresh_interval:
+            logger.info("Cache expired, refreshing hospital document")
+            self.cache_document()
         return self.cached_content, self.document_text
 
 # ----- Vector Store (Pure RAG) -----

@@ -25700,3 +25700,274 @@ Searching for documents similar to: 'I have a rash and fever, what could it be?'
 2025-04-04 00:47:07,112 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
 2025-04-04 00:47:07,308 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
 2025-04-04 00:47:07,318 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 01:03:47,949 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 01:03:48,311 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 01:03:48,319 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 01:09:49,518 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 01:09:49,827 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 01:09:49,830 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 01:10:18,009 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 01:10:18,147 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 01:10:18,150 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 01:13:12,194 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 01:13:12,557 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 01:13:12,568 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 01:17:15,024 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 01:17:15,360 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 01:17:15,363 - INFO - No similar documents found in vector store
+2025-04-04 01:18:04,066 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 01:18:04,253 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 01:18:04,255 - INFO - No similar documents found in vector store
+2025-04-04 01:18:13,628 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 01:18:13,761 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 01:18:13,771 - INFO - No similar documents found in vector store
+2025-04-04 02:06:34,819 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:06:35,867 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:06:35,886 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:06:35,888 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:08:08,608 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:08:08,787 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:08:08,804 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:08:08,807 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:08:08,807 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:08:08,876 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:08:08,885 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:08:08,889 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:14:58,433 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:14:58,844 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:14:58,846 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:14:58,856 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:14:58,859 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:14:59,014 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:14:59,019 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:14:59,051 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:24:53,088 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:24:53,460 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:24:53,471 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:24:53,472 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:24:53,473 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:24:53,525 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:24:53,533 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:24:53,547 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:25:02,733 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:25:02,902 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:25:02,904 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:25:02,905 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:25:02,905 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:25:02,957 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:25:02,997 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:25:03,000 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:55:50,610 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:55:51,017 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:55:51,027 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:55:51,028 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:55:51,029 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:55:51,088 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:55:51,097 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:55:51,110 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:56:01,388 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:56:01,520 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:56:01,529 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:56:01,531 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:56:01,532 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:56:01,597 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:56:01,643 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:56:01,647 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:56:17,212 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:56:17,510 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:56:17,524 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:56:17,525 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:56:17,527 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:56:17,584 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:56:17,588 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:56:17,592 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:56:20,159 - ERROR - Error generating response: ("Invalid operation: The `response.text` quick accessor requires the response to contain a valid `Part`, but none were returned. The candidate's [finish_reason](https://ai.google.dev/api/generate-content#finishreason) is 3. The candidate's safety_ratings are: [category: HARM_CATEGORY_SEXUALLY_EXPLICIT\nprobability: MEDIUM\n, category: HARM_CATEGORY_HATE_SPEECH\nprobability: NEGLIGIBLE\n, category: HARM_CATEGORY_HARASSMENT\nprobability: NEGLIGIBLE\n, category: HARM_CATEGORY_DANGEROUS_CONTENT\nprobability: NEGLIGIBLE\n].", [category: HARM_CATEGORY_SEXUALLY_EXPLICIT
+probability: MEDIUM
+, category: HARM_CATEGORY_HATE_SPEECH
+probability: NEGLIGIBLE
+, category: HARM_CATEGORY_HARASSMENT
+probability: NEGLIGIBLE
+, category: HARM_CATEGORY_DANGEROUS_CONTENT
+probability: NEGLIGIBLE
+])
+2025-04-04 02:56:22,326 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:56:22,423 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:56:22,428 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:56:22,428 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:56:22,430 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:56:22,465 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:56:22,469 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:56:22,477 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 02:56:23,856 - ERROR - Error generating response: ("Invalid operation: The `response.text` quick accessor requires the response to contain a valid `Part`, but none were returned. The candidate's [finish_reason](https://ai.google.dev/api/generate-content#finishreason) is 3. The candidate's safety_ratings are: [category: HARM_CATEGORY_SEXUALLY_EXPLICIT\nprobability: MEDIUM\n, category: HARM_CATEGORY_HATE_SPEECH\nprobability: NEGLIGIBLE\n, category: HARM_CATEGORY_HARASSMENT\nprobability: NEGLIGIBLE\n, category: HARM_CATEGORY_DANGEROUS_CONTENT\nprobability: NEGLIGIBLE\n].", [category: HARM_CATEGORY_SEXUALLY_EXPLICIT
+probability: MEDIUM
+, category: HARM_CATEGORY_HATE_SPEECH
+probability: NEGLIGIBLE
+, category: HARM_CATEGORY_HARASSMENT
+probability: NEGLIGIBLE
+, category: HARM_CATEGORY_DANGEROUS_CONTENT
+probability: NEGLIGIBLE
+])
+2025-04-04 02:57:02,043 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 02:57:02,240 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 02:57:02,249 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 02:57:02,250 - INFO - Cache expired, refreshing hospital document
+2025-04-04 02:57:02,251 - INFO - Fetching hospital info from Supabase
+2025-04-04 02:57:02,293 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 02:57:02,304 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 02:57:02,308 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 03:04:48,236 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 03:04:48,435 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 03:04:48,438 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 03:04:48,439 - INFO - Cache expired, refreshing hospital document
+2025-04-04 03:04:48,440 - INFO - Fetching hospital info from Supabase
+2025-04-04 03:04:48,493 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 03:04:48,496 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 03:04:48,501 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 05:06:17,647 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 05:06:18,558 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 05:06:18,567 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 05:06:18,569 - INFO - Cache expired, refreshing hospital document
+2025-04-04 05:06:18,571 - INFO - Fetching hospital info from Supabase
+2025-04-04 05:06:18,637 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 05:06:18,644 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 05:06:18,651 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 05:07:12,303 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 05:07:12,504 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 05:07:12,510 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 05:07:12,510 - INFO - Cache expired, refreshing hospital document
+2025-04-04 05:07:12,512 - INFO - Fetching hospital info from Supabase
+2025-04-04 05:07:12,570 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 05:07:12,624 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 05:07:12,626 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 05:07:30,366 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 05:07:30,567 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 05:07:30,572 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 05:07:30,574 - INFO - Cache expired, refreshing hospital document
+2025-04-04 05:07:30,575 - INFO - Fetching hospital info from Supabase
+2025-04-04 05:07:30,630 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 05:07:30,633 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 05:07:30,636 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 05:07:41,442 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 05:07:41,602 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 05:07:41,607 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 05:07:41,608 - INFO - Cache expired, refreshing hospital document
+2025-04-04 05:07:41,609 - INFO - Fetching hospital info from Supabase
+2025-04-04 05:07:41,669 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 05:07:41,680 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 05:07:41,684 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 05:08:01,951 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 05:08:02,315 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 05:08:02,318 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 05:08:02,321 - INFO - Cache expired, refreshing hospital document
+2025-04-04 05:08:02,321 - INFO - Fetching hospital info from Supabase
+2025-04-04 05:08:02,363 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 05:08:02,367 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 05:08:02,371 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 14:11:22,160 - INFO - Fetching hospital info from Supabase
+2025-04-04 14:11:24,095 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 14:11:24,109 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 14:11:24,112 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 14:11:49,581 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 14:11:51,013 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 14:11:51,023 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 14:11:51,024 - INFO - Cache expired, refreshing hospital document
+2025-04-04 14:11:51,024 - INFO - Fetching hospital info from Supabase
+2025-04-04 14:11:51,105 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 14:11:51,112 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 14:11:51,115 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 14:14:00,194 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 14:14:00,740 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 14:14:00,762 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 14:14:00,771 - INFO - Cache expired, refreshing hospital document
+2025-04-04 14:14:00,774 - INFO - Fetching hospital info from Supabase
+2025-04-04 14:14:00,866 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 14:14:00,878 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 14:14:00,886 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 14:14:24,117 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 14:14:24,344 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 14:14:24,361 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 14:14:24,368 - INFO - Cache expired, refreshing hospital document
+2025-04-04 14:14:24,371 - INFO - Fetching hospital info from Supabase
+2025-04-04 14:14:24,459 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 14:14:24,462 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 14:14:24,466 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-04 14:14:45,689 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-04 14:14:45,898 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-04 14:14:45,908 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-04 14:14:45,909 - INFO - Cache expired, refreshing hospital document
+2025-04-04 14:14:45,911 - INFO - Fetching hospital info from Supabase
+2025-04-04 14:14:46,023 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-04 14:14:46,027 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-04 14:14:46,030 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 21:40:12,202 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 21:40:14,724 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 21:40:14,740 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-05 21:40:14,742 - INFO - Cache expired, refreshing hospital document
+2025-04-05 21:40:14,746 - INFO - Fetching hospital info from Supabase
+2025-04-05 21:40:14,834 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 21:40:14,842 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 21:40:14,851 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 21:40:30,016 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 21:40:30,235 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 21:40:30,239 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-05 21:40:30,240 - INFO - Cache expired, refreshing hospital document
+2025-04-05 21:40:30,241 - INFO - Fetching hospital info from Supabase
+2025-04-05 21:40:30,300 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 21:40:30,304 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 21:40:30,305 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 21:41:49,624 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 21:41:49,947 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 21:41:50,075 - INFO - No similar documents found in vector store
+2025-04-05 21:41:50,076 - INFO - Cache expired, refreshing hospital document
+2025-04-05 21:41:50,076 - INFO - Fetching hospital info from Supabase
+2025-04-05 21:41:50,136 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 21:41:50,139 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 21:41:50,143 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 21:42:05,423 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 21:42:05,569 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 21:42:05,572 - INFO - No similar documents found in vector store
+2025-04-05 21:42:05,573 - INFO - Cache expired, refreshing hospital document
+2025-04-05 21:42:05,574 - INFO - Fetching hospital info from Supabase
+2025-04-05 21:42:05,625 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 21:42:05,630 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 21:42:05,634 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 21:42:18,703 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 21:42:18,898 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 21:42:18,906 - INFO - No similar documents found in vector store
+2025-04-05 21:42:18,907 - INFO - Cache expired, refreshing hospital document
+2025-04-05 21:42:18,907 - INFO - Fetching hospital info from Supabase
+2025-04-05 21:42:18,952 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 21:42:18,954 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 21:42:18,959 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 21:42:32,334 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 21:42:32,490 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 21:42:32,492 - INFO - No similar documents found in vector store
+2025-04-05 21:42:32,493 - INFO - Cache expired, refreshing hospital document
+2025-04-05 21:42:32,495 - INFO - Fetching hospital info from Supabase
+2025-04-05 21:42:32,551 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 21:42:32,553 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 21:42:32,556 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 21:43:09,203 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 21:43:09,489 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 21:43:09,519 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-05 21:43:09,521 - INFO - Cache expired, refreshing hospital document
+2025-04-05 21:43:09,521 - INFO - Fetching hospital info from Supabase
+2025-04-05 21:43:09,581 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 21:43:09,584 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 21:43:09,666 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 22:18:07,564 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 22:18:07,987 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 22:18:08,121 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-05 22:18:08,124 - INFO - Cache expired, refreshing hospital document
+2025-04-05 22:18:08,127 - INFO - Fetching hospital info from Supabase
+2025-04-05 22:18:08,192 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 22:18:08,199 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 22:18:08,211 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-05 22:18:18,190 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-05 22:18:18,362 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-05 22:18:18,365 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-05 22:18:18,366 - INFO - Cache expired, refreshing hospital document
+2025-04-05 22:18:18,367 - INFO - Fetching hospital info from Supabase
+2025-04-05 22:18:18,413 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-05 22:18:18,416 - WARNING - No active hospital info file found in Supabase, falling back to local file
+2025-04-05 22:18:18,420 - INFO - Document too small for caching: 1144 tokens, using directly

@@ -4,9 +4,18 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase, isUserAdmin } from './supabase'
 import { Session, User } from '@supabase/supabase-js'
 
+// Define user profile interface
+interface UserProfile {
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+}
+
 type AuthContextType = {
   session: Session | null
   user: User | null
+  profile: UserProfile | null
   isLoading: boolean
   isAdmin: boolean
   signOut: () => Promise<void>
@@ -15,6 +24,7 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType>({
   session: null,
   user: null,
+  profile: null,
   isLoading: true,
   isAdmin: false,
   signOut: async () => {}
@@ -23,23 +33,45 @@ const AuthContext = createContext<AuthContextType>({
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [user, setUser] = useState<User | null>(null)
+  const [profile, setProfile] = useState<UserProfile | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isAdmin, setIsAdmin] = useState(false)
+
+  // Process user metadata and extract profile information
+  const processUserMetadata = (user: User | null) => {
+    if (!user) {
+      setProfile(null)
+      return
+    }
+    
+    const metadata = user.user_metadata || {};
+    const firstName = metadata.first_name || metadata.given_name || '';
+    const lastName = metadata.last_name || metadata.family_name || '';
+    
+    // For social logins, the names might come from different places
+    const fullName = metadata.full_name || metadata.name || `${firstName} ${lastName}`.trim();
+    
+    setProfile({
+      firstName,
+      lastName,
+      fullName: fullName || user.email?.split('@')[0] || 'User',
+      email: user.email || '',
+    });
+  };
 
   useEffect(() => {
     // Initial session check
     const initializeAuth = async () => {
       try {
+        // Check for existing session in browser storage first for a faster response
         const { data: { session } } = await supabase.auth.getSession()
-        setSession(session)
-        setUser(session?.user ?? null)
         
-        if (session?.user) {
-          // Debug output to check metadata structure
-          console.log('User metadata:', session.user.user_metadata)
-          console.log('App metadata:', session.user.app_metadata)
+        if (session) {
+          setSession(session)
+          setUser(session.user ?? null)
+          processUserMetadata(session.user)
           
-          // Check for admin flag in different possible locations
+          // Simplified admin check
           const adminStatus = 
             session.user.user_metadata?.isAdmin === true || 
             session.user.app_metadata?.isAdmin === true ||
@@ -61,9 +93,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       async (event, session) => {
         setSession(session)
         setUser(session?.user ?? null)
+        processUserMetadata(session?.user ?? null)
         
         if (session?.user) {
-          const adminStatus = await isUserAdmin()
+          // Simplified admin check to avoid extra API call
+          const adminStatus = 
+            session.user.user_metadata?.isAdmin === true || 
+            session.user.app_metadata?.isAdmin === true ||
+            session.user.raw_user_meta_data?.isAdmin === true;
+          
           setIsAdmin(adminStatus)
         } else {
           setIsAdmin(false)
@@ -79,11 +117,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const signOut = async () => {
-    await supabase.auth.signOut()
+    try {
+      await supabase.auth.signOut()
+      // Clear local state on signout
+      setUser(null)
+      setSession(null)
+      setProfile(null)
+      setIsAdmin(false)
+      
+      // Redirect will happen via the auth state change listener
+    } catch (error) {
+      console.error("Error signing out:", error)
+    }
   }
 
   return (
-    <AuthContext.Provider value={{ session, user, isLoading, isAdmin, signOut }}>
+    <AuthContext.Provider value={{ session, user, profile, isLoading, isAdmin, signOut }}>
       {children}
     </AuthContext.Provider>
   )

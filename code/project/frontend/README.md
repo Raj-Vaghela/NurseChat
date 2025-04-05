@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NurseChat Frontend
+
+This is the frontend for the NurseChat application, a medical screening assistant for nurses.
 
 ## Getting Started
 
@@ -10,22 +12,65 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setting Up Supabase Authentication
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project uses Supabase for authentication and user management.
+
+### Configuring OAuth Providers
+
+To enable social login with Google, GitHub, and other providers:
+
+1. Go to your Supabase project dashboard
+2. Navigate to Authentication → Providers
+3. Set up each provider you want to use:
+
+#### Google OAuth Setup
+
+1. Enable Google provider in Supabase
+2. Create a Google Cloud project at [console.cloud.google.com](https://console.cloud.google.com/)
+3. Configure OAuth consent screen
+4. Create OAuth credentials (Web application type)
+5. Add authorized redirect URI: `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`
+6. Copy the Client ID and Client Secret to Supabase
+
+#### GitHub OAuth Setup
+
+1. Enable GitHub provider in Supabase
+2. Go to GitHub → Settings → Developer settings → OAuth Apps → New OAuth App
+3. Set Authorization callback URL to: `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`
+4. Copy the Client ID and Client Secret to Supabase
+
+### User Metadata
+
+When users sign up, the application collects and stores:
+- First name
+- Last name
+- Full name (combined from first and last)
+
+This information is stored in the user's metadata in Supabase and is available through the Auth context in the application.
+
+## Environment Variables
+
+Create a `.env.local` file with the following variables:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+To learn more about the technologies used:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Supabase Documentation](https://supabase.io/docs)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 

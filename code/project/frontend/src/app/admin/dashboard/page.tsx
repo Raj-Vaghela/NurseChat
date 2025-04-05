@@ -11,6 +11,7 @@ import { AdminHeader } from '@/components/ui/admin-header'
 import { DashboardOverview } from '@/components/admin/dashboard-overview'
 import { UserManagement } from '@/components/admin/user-management'
 import { AccountSettings } from "@/components/admin/account-settings"
+import { HospitalInfoManagement } from '@/components/admin/hospital-info-management'
 import { FullScreenLoader } from '@/components/ui/loader'
 import { useToast } from '@/components/ui/toast-context'
 
@@ -61,10 +62,8 @@ export default function AdminDashboard() {
       setIsLoadingUsers(true)
       setError('')
       
-      // We'll keep any success message visible for a few seconds rather than clearing it immediately
-      setTimeout(() => {
+      // Remove success message timeout
       setSuccessMessage('')
-      }, 2000)
       
       // Get the current session
       const { data: { session } } = await supabase.auth.getSession()
@@ -75,12 +74,13 @@ export default function AdminDashboard() {
       }
       
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+      // Reduce timeout from 10 seconds to 5 seconds
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
       
       const response = await fetch('/api/admin/users', {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
-          'Cache-Control': 'no-cache'
+          'Cache-Control': 'no-store'
         },
         signal: controller.signal
       });
@@ -94,7 +94,7 @@ export default function AdminDashboard() {
       
       const data = await response.json()
       setUsers(data)
-      showToast('Users loaded successfully', 'success')
+      showToast('Users loaded', 'success')
     } catch (error) {
       if (error.name === 'AbortError') {
         showToast('Request timed out. Please try again.', 'error')
@@ -123,14 +123,15 @@ export default function AdminDashboard() {
       const newStatus = !currentStatus
       
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
+      // Reduce timeout from 8 seconds to 5 seconds
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
       
       const response = await fetch('/api/admin/update-admin-status', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${accessToken}`,
-          'Cache-Control': 'no-cache'
+          'Cache-Control': 'no-store'
         },
         body: JSON.stringify({
           userId,
@@ -162,9 +163,10 @@ export default function AdminDashboard() {
       
       // If admin forfeited their role, redirect them after a short delay
       if (isSelfDemotion) {
+        // Reduce redirect delay from 2000ms to 1000ms
         setTimeout(() => {
           router.push('/');
-        }, 2000);
+        }, 1000);
       }
     } catch (error) {
       if (error.name === 'AbortError') {
@@ -186,13 +188,9 @@ export default function AdminDashboard() {
     }
   }
 
-  if (isLoading) {
-    return <FullScreenLoader />
-  }
-
-  // Only render the dashboard if the user is an admin
-  if (!isAdmin) {
-    return null
+  // Only render when authenticated and admin
+  if (isLoading || !user || !isAdmin) {
+    return null;
   }
 
   return (
@@ -271,88 +269,7 @@ export default function AdminDashboard() {
             
             {activeTab === 'hospital' && (
               <div className="space-y-4">
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-xl shadow-sm dark:bg-gray-800/20 dark:border-gray-700/30">
-                  <div className="border-b border-white/30 px-4 py-3 bg-white/30 flex justify-between items-center dark:bg-gray-800/10 dark:border-gray-700/20">
-                    <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200">Hospital Information</h3>
-                  </div>
-                  <div className="p-4">
-                    <div className="space-y-6">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg border border-white/40 shadow-sm dark:bg-gray-800/30 dark:border-gray-700/30">
-                          <h4 className="text-md font-medium text-gray-800 mb-2 dark:text-gray-200">Hospital Details</h4>
-                          <div className="space-y-2">
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Name:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">St. Mary's Medical Center</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Location:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">London, UK</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Established:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">1972</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Type:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">Teaching Hospital</span>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg border border-white/40 shadow-sm dark:bg-gray-800/30 dark:border-gray-700/30">
-                          <h4 className="text-md font-medium text-gray-800 mb-2 dark:text-gray-200">Contact Information</h4>
-                          <div className="space-y-2">
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Phone:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">+44 20 7123 4567</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Email:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">contact@stmarys.nhs.uk</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Website:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">www.stmarys.nhs.uk</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-sm text-gray-600 dark:text-gray-400">Emergency:</span>
-                              <span className="text-sm font-medium text-gray-800 dark:text-gray-200">999</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg border border-white/40 shadow-sm dark:bg-gray-800/30 dark:border-gray-700/30">
-                        <h4 className="text-md font-medium text-gray-800 mb-2 dark:text-gray-200">System Information</h4>
-                        <div className="space-y-2">
-                          <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Application Version:</span>
-                            <span className="text-sm font-medium text-gray-800 dark:text-gray-200">1.0.0</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Chatbot Status:</span>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300">
-                              <span className="w-2 h-2 mr-1 bg-green-500 rounded-full animate-pulse"></span>
-                              Online
-                            </span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Last Updated:</span>
-                            <span className="text-sm font-medium text-gray-800 dark:text-gray-200">Today at 09:45</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-sm text-gray-600 dark:text-gray-400">Database Status:</span>
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300">
-                              <span className="w-2 h-2 mr-1 bg-green-500 rounded-full animate-pulse"></span>
-                              Connected
-                              </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <HospitalInfoManagement />
               </div>
             )}
             

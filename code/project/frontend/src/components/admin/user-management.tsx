@@ -38,10 +38,8 @@ export function UserManagement({
       setIsLoadingUsers(true)
       setError('')
       
-      // We'll keep any success message visible for a few seconds rather than clearing it immediately
-      setTimeout(() => {
-        setSuccessMessage('')
-      }, 2000)
+      // Remove success message timeout
+      setSuccessMessage('')
       
       // Get the current session
       const { data: { session } } = await supabase.auth.getSession()
@@ -52,12 +50,13 @@ export function UserManagement({
       }
       
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+      // Reduce timeout from 10 seconds to 5 seconds
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
       
       const response = await fetch('/api/admin/users', {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
-          'Cache-Control': 'no-cache'
+          'Cache-Control': 'no-store'
         },
         signal: controller.signal
       });
@@ -71,7 +70,7 @@ export function UserManagement({
       
       const data = await response.json()
       setUsers(data)
-      showToast('Users loaded successfully', 'success')
+      showToast('Users loaded', 'success')
     } catch (error) {
       if (error.name === 'AbortError') {
         showToast('Request timed out. Please try again.', 'error')
