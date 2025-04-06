@@ -87,7 +87,8 @@ class HospitalDocumentCache:
         self.document_text = ""
         self.document_path = config.document_path  # Keep for fallback
         self.last_refresh_time = 0
-        self.cache_refresh_interval = 3600  # Refresh cache every hour
+        self.cache_refresh_interval = 300  # Refresh cache every 5 minutes (changed from 1 hour)
+        self.active_file_info = {"source": "none", "id": None, "version": None, "file_name": None}
         self.cache_document()
 
     def cache_document(self):
@@ -95,11 +96,15 @@ class HospitalDocumentCache:
             # First try to get from Supabase
             current_time = time.time()
             if current_time - self.last_refresh_time < self.cache_refresh_interval and self.document_text:
-                logger.info("Using cached hospital document (cache still valid)")
+                logger.info(f"Using cached hospital document from {self.active_file_info['source']} " +
+                           (f"[ID: {self.active_file_info['id']}, Version: {self.active_file_info['version']}, " +
+                            f"File: {self.active_file_info['file_name']}]" 
+                            if self.active_file_info['source'] == 'supabase' else 
+                            f"[File: {self.document_path}]"))
                 return
 
             # Get the active hospital info file from Supabase
-            logger.info("Fetching hospital info from Supabase")
+            logger.info("Fetching hospital info from Supabase...")
             response = self.supabase.table("hospital_info_files") \
                 .select("*") \
                 .eq("is_active", True) \
@@ -110,13 +115,29 @@ class HospitalDocumentCache:
             if response.data and len(response.data) > 0:
                 file_data = response.data[0]
                 self.document_text = file_data["file_content"]
-                logger.info(f"Retrieved hospital info from Supabase (version: {file_data['version']})")
+                self.active_file_info = {
+                    "source": "supabase",
+                    "id": file_data["id"],
+                    "version": file_data["version"],
+                    "file_name": file_data["file_name"]
+                }
+                logger.info(f"Retrieved hospital info from Supabase - " +
+                           f"ID: {file_data['id']}, Version: {file_data['version']}, " +
+                           f"File: {file_data['file_name']}")
                 self.last_refresh_time = current_time
             else:
                 # Fallback to local file if no document in Supabase
                 logger.warning("No active hospital info file found in Supabase, falling back to local file")
                 with open(self.document_path, "r", encoding="utf-8") as f:
                     self.document_text = f.read()
+                self.active_file_info = {
+                    "source": "local_file",
+                    "id": None,
+                    "version": None,
+                    "file_name": self.document_path
+                }
+                logger.info(f"Using local file: {self.document_path}")
+                self.last_refresh_time = current_time
             
             # Cache with Gemini if document is large enough
             token_count = len(self.document_text.split())
@@ -143,9 +164,23 @@ class HospitalDocumentCache:
                     logger.warning("Attempting to read from local file as fallback")
                     with open(self.document_path, "r", encoding="utf-8") as f:
                         self.document_text = f.read()
+                    self.active_file_info = {
+                        "source": "local_file_fallback",
+                        "id": None,
+                        "version": None,
+                        "file_name": self.document_path
+                    }
+                    logger.info(f"Using local file fallback: {self.document_path}")
+                    self.last_refresh_time = current_time
             except Exception as file_error:
                 logger.error(f"Failed to read local file as fallback: {str(file_error)}")
                 self.document_text = "Hospital information is currently unavailable."
+                self.active_file_info = {
+                    "source": "error_fallback",
+                    "id": None,
+                    "version": None,
+                    "file_name": None
+                }
 
     def get_document_content(self) -> tuple[Optional[any], str]:
         # Check if we need to refresh the cache

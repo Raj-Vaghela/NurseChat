@@ -4,8 +4,11 @@ import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog'
 import { Loader } from '@/components/ui/loader'
+import { User } from '@supabase/supabase-js'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
 
-export function AccountSettings({ user }) {
+export function AccountSettings({ user }: { user: User }) {
   const [showPasswordDialog, setShowPasswordDialog] = useState(false)
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -47,7 +50,7 @@ export function AccountSettings({ user }) {
       setShowPasswordDialog(false)
       setPassword('')
       setConfirmPassword('')
-    } catch (error) {
+    } catch (error: any) {
       setMessage({ 
         text: error.message || 'Failed to change password', 
         type: 'error' 
@@ -79,7 +82,7 @@ export function AccountSettings({ user }) {
         await supabase.auth.signOut()
         window.location.href = '/login'
       }, 2000)
-    } catch (error) {
+    } catch (error: any) {
       setMessage({ 
         text: error.message || 'Failed to delete account', 
         type: 'error' 
@@ -92,57 +95,77 @@ export function AccountSettings({ user }) {
 
   return (
     <div className="space-y-6">
-      {/* Confirmation Dialogs */}
-      <ConfirmationDialog
-        isOpen={showPasswordDialog}
-        onClose={() => {
+      {/* Password Change Dialog */}
+      <Dialog open={showPasswordDialog} onOpenChange={(open) => {
+        if (!open) {
           setShowPasswordDialog(false)
           setPassword('')
           setConfirmPassword('')
           setPasswordError('')
-        }}
-        onConfirm={handlePasswordChange}
-        title="Change Password"
-        cancelText="Cancel"
-        confirmText="Change Password"
-        confirmDisabled={isLoading || !password || !confirmPassword || passwordError}
-      >
-        <div className="space-y-4 py-3">
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
-              New Password
-            </label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 bg-white/50 border border-white/40 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/30 dark:border-gray-600/30 dark:text-gray-200"
-              placeholder="Enter new password"
-            />
-          </div>
-          
-          <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
-              Confirm Password
-            </label>
-            <input
-              type="password"
-              id="confirmPassword"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3 py-2 bg-white/50 border border-white/40 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/30 dark:border-gray-600/30 dark:text-gray-200"
-              placeholder="Confirm new password"
-            />
-          </div>
-          
-          {passwordError && (
-            <div className="text-sm text-red-600 dark:text-red-400">
-              {passwordError}
+        }
+      }}>
+        <DialogContent className="bg-white/80 backdrop-blur-md border border-white/40 shadow-lg dark:bg-gray-800/80 dark:border-gray-700/40">
+          <DialogHeader>
+            <DialogTitle className="text-gray-800 font-semibold dark:text-gray-200">Change Password</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-3">
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+                New Password
+              </label>
+              <input
+                type="password"
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-3 py-2 bg-white/50 border border-white/40 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/30 dark:border-gray-600/30 dark:text-gray-200"
+                placeholder="Enter new password"
+              />
             </div>
-          )}
-        </div>
-      </ConfirmationDialog>
+            
+            <div>
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">
+                Confirm Password
+              </label>
+              <input
+                type="password"
+                id="confirmPassword"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full px-3 py-2 bg-white/50 border border-white/40 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700/30 dark:border-gray-600/30 dark:text-gray-200"
+                placeholder="Confirm new password"
+              />
+            </div>
+            
+            {passwordError && (
+              <div className="text-sm text-red-600 dark:text-red-400">
+                {passwordError}
+              </div>
+            )}
+          </div>
+          <DialogFooter className="mt-4 flex justify-end gap-3">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setShowPasswordDialog(false)
+                setPassword('')
+                setConfirmPassword('')
+                setPasswordError('')
+              }}
+              className="bg-white/70 dark:bg-gray-800/70 text-gray-700 dark:text-gray-300 hover:bg-gray-100/90 dark:hover:bg-gray-700/90 border border-gray-200/70 dark:border-gray-700/50"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handlePasswordChange}
+              disabled={isLoading || !password || !confirmPassword || !!passwordError}
+              className="bg-amber-500/70 hover:bg-amber-500/80 text-white backdrop-blur-md shadow-sm border border-amber-400/40 dark:border-amber-500/30 dark:bg-amber-600/30 dark:hover:bg-amber-600/40"
+            >
+              Change Password
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       
       <ConfirmationDialog
         isOpen={showDeleteDialog}

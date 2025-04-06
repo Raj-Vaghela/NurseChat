@@ -4,6 +4,42 @@ import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { Loader } from '@/components/ui/loader'
 import { useToast } from '@/components/ui/toast-context'
+import { User } from '@supabase/supabase-js'
+
+type UserData = {
+  user_id: string
+  email: string
+  metadata?: {
+    isAdmin?: boolean
+  }
+}
+
+type UserManagementProps = {
+  users: UserData[]
+  setUsers: (users: UserData[]) => void
+  user: User | null
+  isLoadingUsers: boolean
+  setIsLoadingUsers: (loading: boolean) => void
+  isUpdatingUser: boolean
+  setIsUpdatingUser: (updating: boolean) => void
+  error: string
+  setError: (error: string) => void
+  successMessage: string
+  setSuccessMessage: (message: string) => void
+  pendingUserId: string | null
+  setPendingUserId: (id: string | null) => void
+  pendingCurrentStatus: boolean | null
+  setPendingCurrentStatus: (status: boolean | null) => void
+  dialogTitle: string
+  setDialogTitle: (title: string) => void
+  dialogDescription: string
+  setDialogDescription: (description: string) => void
+  dialogConfirmText: string
+  setDialogConfirmText: (text: string) => void
+  dialogVariant: 'default' | 'destructive'
+  setDialogVariant: (variant: 'default' | 'destructive') => void
+  setShowForfeitDialog: (show: boolean) => void
+}
 
 export function UserManagement({ 
   users, 
@@ -30,7 +66,7 @@ export function UserManagement({
   dialogVariant,
   setDialogVariant,
   setShowForfeitDialog
-}) {
+}: UserManagementProps) {
   const { showToast } = useToast()
   
   const fetchUsers = async () => {
@@ -71,7 +107,7 @@ export function UserManagement({
       const data = await response.json()
       setUsers(data)
       showToast('Users loaded', 'success')
-    } catch (error) {
+    } catch (error: any) {
       if (error.name === 'AbortError') {
         showToast('Request timed out. Please try again.', 'error')
       } else {
@@ -82,7 +118,7 @@ export function UserManagement({
     }
   }
 
-  const updateAdminStatus = async (userId, currentStatus) => {
+  const updateAdminStatus = async (userId: string, currentStatus: boolean | undefined) => {
     try {
       // Check if admin is trying to remove themselves
       const isSelfDemotion = userId === user?.id && currentStatus === true;
@@ -109,10 +145,10 @@ export function UserManagement({
       
       // Show confirmation dialog for all cases
       setPendingUserId(userId);
-      setPendingCurrentStatus(currentStatus);
+      setPendingCurrentStatus(currentStatus || false);
       setShowForfeitDialog(true);
       return;
-    } catch (error) {
+    } catch (error: any) {
       showToast(error.message || 'Failed to update user status', 'error')
     } finally {
       setIsUpdatingUser(false)

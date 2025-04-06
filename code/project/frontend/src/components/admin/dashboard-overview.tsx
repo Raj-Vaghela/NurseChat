@@ -2,7 +2,17 @@
 
 import { useState, useEffect } from 'react'
 
-export function DashboardOverview({ users }) {
+type User = {
+  id: string
+  email?: string
+  created_at: string
+  metadata?: {
+    isAdmin?: boolean
+  }
+  status?: string
+}
+
+export function DashboardOverview({ users }: { users: User[] }) {
   return (
     <div className="space-y-6">
       <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-xl shadow-sm p-4 dark:bg-gray-800/20 dark:border-gray-700/30">

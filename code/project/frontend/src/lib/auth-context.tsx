@@ -54,7 +54,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setProfile({
       firstName,
       lastName,
-      fullName: fullName || user.email?.split('@')[0] || 'User',
+      fullName: fullName || user.email || 'User',
       email: user.email || '',
     });
   };

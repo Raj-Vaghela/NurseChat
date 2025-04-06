@@ -11,7 +11,7 @@ import { AdminHeader } from '@/components/ui/admin-header'
 import { DashboardOverview } from '@/components/admin/dashboard-overview'
 import { UserManagement } from '@/components/admin/user-management'
 import { AccountSettings } from "@/components/admin/account-settings"
-import { HospitalInfoManagement } from '@/components/admin/hospital-info-management'
+import { HospitalInfoUpload } from '@/components/admin/hospital-info-upload'
 import { FullScreenLoader } from '@/components/ui/loader'
 import { useToast } from '@/components/ui/toast-context'
 
@@ -267,15 +267,15 @@ export default function AdminDashboard() {
                 </div>
             )}
             
-            {activeTab === 'hospital' && (
+            {activeTab === 'account' && (
               <div className="space-y-4">
-                <HospitalInfoManagement />
+                <AccountSettings user={user} />
               </div>
             )}
             
-            {activeTab === 'account' && (
+            {activeTab === 'hospital' && (
               <div className="space-y-4">
-                <AccountSettings user={{ email: user?.email || 'admin@example.com' }} />
+                <HospitalInfoUpload />
               </div>
             )}
           </main>
