@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useCallback, useMemo } from 'react'
+import { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import { useAuth } from '@/lib/auth-context'
 import { supabase } from '@/lib/supabase'
 import { useToast } from '@/components/ui/toast-context'
@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card'
 import { Loader } from '@/components/ui/loader'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog'
-import { FileText, Upload, X, Check, AlertTriangle, CalendarClock, UploadCloud, Info, CheckCircle, Sparkles, Trash2 } from 'lucide-react'
+import { FileText, Upload, X, Check, AlertTriangle, CalendarClock, UploadCloud, Info, CheckCircle, Sparkles, Trash2, Clock, ArrowUpDown, Eye, ChevronDown, ChevronUp, User, FileUp } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -66,6 +66,31 @@ const StatusItem = ({
   </motion.div>
 );
 
+// Define interfaces for better type safety
+interface HospitalInfoFile {
+  id: string;
+  file_name: string;
+  file_content: string;
+  is_active: boolean;
+  uploaded_at: string;
+  uploaded_by: string;
+  scheduled_activation_time: string | null;
+}
+
+// Add a UserData interface to properly type the API response
+interface UserData {
+  id: string;
+  name?: string;
+  email?: string;
+}
+
+// Add a function to safely get uploader name
+function getUploaderName(id: string, uploaderMap: Record<string, string>): string {
+  if (!id) return 'Unknown User';
+  if (!uploaderMap) return 'Unknown User';
+  return uploaderMap[id as keyof typeof uploaderMap] || 'Unknown User';
+}
+
 export function HospitalInfoUpload() {
   const { user } = useAuth()
   const { showToast } = useToast()
@@ -92,6 +117,15 @@ export function HospitalInfoUpload() {
   const [scheduledDate, setScheduledDate] = useState<string>('')
   const [scheduledTime, setScheduledTime] = useState<string>('')
   
+  // File history state
+  const [fileHistory, setFileHistory] = useState<HospitalInfoFile[]>([])
+  const [isLoadingHistory, setIsLoadingHistory] = useState(false)
+  const [selectedHistoryFile, setSelectedHistoryFile] = useState<string | null>(null)
+  const [showHistoryPreview, setShowHistoryPreview] = useState(false)
+  const [historyFileContent, setHistoryFileContent] = useState('')
+  const [showFileHistory, setShowFileHistory] = useState(false)
+  const [uploaderNames, setUploaderNames] = useState<Record<string, string>>({})
+  
   // Animation states
   const [showParticles, setShowParticles] = useState(false)
   
@@ -105,6 +139,180 @@ export function HospitalInfoUpload() {
   const now = new Date()
   const currentDate = now.toISOString().split('T')[0] // YYYY-MM-DD
   const currentTime = now.toTimeString().slice(0, 5) // HH:MM
+  
+  // Add a state for rendered rows to avoid type issues
+  const [fileHistoryRows, setFileHistoryRows] = useState<React.ReactNode[]>([]);
+  
+  // Fetch file history on component mount
+  useEffect(() => {
+    // Don't automatically fetch on mount
+    // Only fetch when user clicks the history button
+  }, []);
+  
+  // Fetch file history after successful upload/activation
+  useEffect(() => {
+    if (activationStatus === 'success' || activationStatus === 'scheduled') {
+      if (showFileHistory) {
+        fetchFileHistory();
+      }
+    }
+  }, [activationStatus, showFileHistory]);
+  
+  // Modify the fetchFileHistory function to use the user data
+  const fetchFileHistory = async () => {
+    try {
+      setIsLoadingHistory(true);
+      
+      // Get current session
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || !session.access_token) {
+        throw new Error('You must be signed in to view file history');
+      }
+      
+      const response = await fetch('/api/admin/hospital-info/history', {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to fetch file history');
+      }
+      
+      const data = await response.json();
+      const files = (data.files || []) as HospitalInfoFile[];
+      setFileHistory(files);
+      
+      // Fetch user details for all uploaders
+      if (files && files.length > 0) {
+        const uploaderIds = [...new Set(files.map(file => file.uploaded_by))];
+        const userNames: Record<string, string> = {};
+        
+        // Fetch user details for each uploader
+        for (const id of uploaderIds) {
+          try {
+            if (!id) continue; // Skip if id is null or undefined
+            
+            const userResponse = await fetch(`/api/admin/users/${id}`, {
+              headers: {
+                'Authorization': `Bearer ${session.access_token}`
+              }
+            });
+            
+            if (userResponse.ok) {
+              const userData = await userResponse.json();
+              // Use name if available, otherwise use email
+              userNames[id] = userData.name || userData.email || 'Unknown User';
+            } else {
+              console.error(`Error response from user API for ID ${id}:`, await userResponse.text());
+              userNames[id] = 'Unknown User';
+            }
+          } catch (error) {
+            console.error(`Error fetching user details for ${id}:`, error);
+            userNames[id] = 'Unknown User';
+          }
+        }
+        
+        // Store the safe names map
+        setUploaderNames(userNames);
+        
+        // Generate the table rows as React elements
+        const rows = files.map((item, index) => {
+          // Use type assertion to safely access the property
+          const uploaderId = item.uploaded_by as string;
+          const uploaderName = userNames[uploaderId] || 'Unknown User';
+          
+          return (
+            <tr 
+              key={item.id} 
+              className={`${index % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-gray-50/50 dark:bg-gray-800/30'} hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-colors`}
+            >
+              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                <div className="flex items-center gap-2">
+                  <FileText size={16} className="text-blue-500" />
+                  <span>{item.file_name}</span>
+                  {item.is_active && (
+                    <span className="px-2 py-0.5 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 flex items-center gap-1">
+                      <CheckCircle size={10} />
+                      Active
+                    </span>
+                  )}
+                </div>
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                {formatDate(item.uploaded_at)}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                {uploaderName}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <Button
+                  onClick={() => handleViewHistoryFile(item.id)}
+                  variant="outline"
+                  size="sm"
+                  className="text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/40 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+                >
+                  <Eye size={14} className="mr-1" />
+                  View
+                </Button>
+              </td>
+            </tr>
+          );
+        });
+        
+        setFileHistoryRows(rows);
+      }
+    } catch (error) {
+      console.error('Error fetching file history:', error);
+      showToast('Failed to load file history', 'error');
+    } finally {
+      setIsLoadingHistory(false);
+    }
+  };
+  
+  // Handle viewing a historical file
+  const handleViewHistoryFile = async (fileId: string) => {
+    try {
+      setSelectedHistoryFile(fileId);
+      setShowHistoryPreview(true);
+      
+      // Get current session
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || !session.access_token) {
+        throw new Error('You must be signed in to view file content');
+      }
+      
+      const response = await fetch(`/api/admin/hospital-info/${fileId}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`
+        }
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to fetch file content');
+      }
+      
+      const data = await response.json();
+      setHistoryFileContent(data.content || '');
+    } catch (error) {
+      console.error('Error fetching file content:', error);
+      showToast('Failed to load file content', 'error');
+    }
+  };
+  
+  // Format date for display
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(date);
+  };
   
   // Handle file drop or selection
   const handleFileDrop = useCallback((selectedFile: File) => {
@@ -360,7 +568,7 @@ export function HospitalInfoUpload() {
   }, [showParticles]);
   
   return (
-    <div className="w-full">
+    <div className="w-full space-y-8 max-h-[calc(100vh-120px)] overflow-auto pr-2">
       {/* Main Content Area with two-column layout */}
       <div className="flex flex-col lg:flex-row w-full rounded-xl overflow-hidden border-2 border-blue-100/50 dark:border-blue-900/30 shadow-lg bg-white dark:bg-gray-900">
         {/* Left Column - Upload Area (2/3 width) */}
@@ -382,11 +590,11 @@ export function HospitalInfoUpload() {
             {/* Empty State - Dropzone */}
             {!file && !isUploading && (
               <motion.div
-                className={`
+            className={`
                   relative flex flex-col items-center justify-center w-full min-h-[350px] 
                   border-2 border-dashed rounded-xl cursor-pointer overflow-hidden
                   transition-all duration-300 ease-in-out
-                  ${isDragging 
+              ${isDragging 
                     ? 'border-blue-400 bg-blue-50/50 dark:bg-blue-900/20 shadow-lg' 
                     : 'border-gray-300 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-600 bg-gray-50/50 dark:bg-gray-800/20'
                   }
@@ -398,11 +606,11 @@ export function HospitalInfoUpload() {
                   scale: 1.01, 
                   boxShadow: '0 0 20px rgba(59, 130, 246, 0.2)'
                 }}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-              >
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+            onClick={() => fileInputRef.current?.click()}
+          >
                 {/* Background pattern */}
                 <div 
                   className="absolute inset-0 opacity-5 dark:opacity-10 pointer-events-none" 
@@ -415,21 +623,21 @@ export function HospitalInfoUpload() {
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 via-transparent to-purple-50/30 dark:from-blue-900/10 dark:via-transparent dark:to-purple-900/10 pointer-events-none"></div>
                 
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  className="hidden"
+            <input
+              type="file"
+              ref={fileInputRef}
+              className="hidden"
                   accept=".txt,text/plain"
-                  onChange={handleFileChange}
-                />
-                
+              onChange={handleFileChange}
+            />
+            
                 <motion.div
                   className="flex flex-col items-center justify-center z-10 p-6 text-center"
                   animate={{ y: isDragging ? -10 : 0 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                 >
                   <motion.div animate={{ scale: isDragging ? 1.1 : 1 }} transition={{ duration: 0.2 }}>
-                    <UploadCloud 
+                    <FileUp 
                       className={`w-20 h-20 mb-4 transition-colors duration-300 ${
                         isDragging ? 'text-blue-500 drop-shadow-md' : 'text-gray-400 dark:text-gray-500'
                       }`} 
@@ -444,7 +652,7 @@ export function HospitalInfoUpload() {
                   </p>
                   <div className="inline-block px-4 py-2 rounded-full text-xs text-blue-800 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800/50">
                     Supported files: .txt only (max {MAX_FILE_SIZE_MB}MB)
-                  </div>
+              </div>
                 </motion.div>
               </motion.div>
             )}
@@ -459,7 +667,7 @@ export function HospitalInfoUpload() {
               >
                 <div className="w-16 h-16 mb-4 relative">
                   <div className="w-full h-full rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
-                </div>
+              </div>
                 <p className="text-lg font-medium text-gray-700 dark:text-gray-300">Processing file...</p>
                 <p className="text-sm text-gray-500 dark:text-gray-400">Please wait a moment</p>
               </motion.div>
@@ -476,28 +684,28 @@ export function HospitalInfoUpload() {
                 <div className="relative flex items-center justify-center mb-4">
                   <div className="w-20 h-20 bg-blue-100/70 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
                     <FileText className="w-10 h-10 text-blue-500 dark:text-blue-400" />
-                  </div>
+              </div>
                   {/* Particles container */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     {particles}
-                  </div>
-                </div>
-                
+            </div>
+          </div>
+          
                 <div className="text-center mb-5">
                   <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-1">{file.name}</h3>
                   <p className="text-gray-500 dark:text-gray-400">{(file.size / 1024).toFixed(1)} KB</p>
                 </div>
                 
                 <div className="flex justify-center space-x-4">
-                  <Button
+                <Button 
                     onClick={handlePreviewClick}
                     className="px-6 py-2.5 flex items-center gap-2"
-                  >
+                >
                     <Sparkles size={18} />
                     <span>Preview & Activate</span>
-                  </Button>
+                </Button>
                   
-                  <Button
+              <Button 
                     onClick={removeFile}
                     variant="outline"
                     size="icon"
@@ -505,8 +713,8 @@ export function HospitalInfoUpload() {
                     title="Remove File"
                   >
                     <Trash2 size={18} />
-                  </Button>
-                </div>
+              </Button>
+            </div>
               </motion.div>
             )}
           </div>
@@ -559,7 +767,7 @@ export function HospitalInfoUpload() {
             {/* Workflow Steps */}
             <div className="space-y-3">
               <StatusItem
-                icon={UploadCloud}
+                icon={FileUp}
                 title="Upload File"
                 description="Select or drag a .txt knowledge file"
                 isActive={currentStep === 1}
@@ -584,10 +792,98 @@ export function HospitalInfoUpload() {
         </div>
       </div>
       
-      {/* Preview Modal Dialog */}
+      {/* File History Section */}
+      <div className="border-2 border-blue-100/50 dark:border-blue-900/30 rounded-xl shadow-lg bg-white dark:bg-gray-900 overflow-hidden mb-6">
+        <div className="p-6 border-b border-gray-200 dark:border-gray-800">
+          <div 
+            className="flex items-center justify-between cursor-pointer"
+            onClick={() => {
+              if (!showFileHistory) {
+                fetchFileHistory();
+              }
+              setShowFileHistory(!showFileHistory);
+            }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="bg-purple-100 dark:bg-purple-900/40 p-2 rounded-lg">
+                <Clock size={22} className="text-purple-600 dark:text-purple-400" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">File History</h2>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  Previous versions of hospital information files
+                </p>
+              </div>
+            </div>
+            <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-full">
+              {showFileHistory ? (
+                <ChevronUp size={20} className="text-gray-600 dark:text-gray-400" />
+              ) : (
+                <ChevronDown size={20} className="text-gray-600 dark:text-gray-400" />
+              )}
+              </div>
+            </div>
+            
+          {/* History table - only show when expanded */}
+          {showFileHistory && (
+            <div className="mt-4 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
+              {isLoadingHistory ? (
+                <div className="py-16 flex items-center justify-center">
+                  <div className="w-10 h-10 relative">
+                    <div className="w-full h-full rounded-full border-4 border-purple-500 border-t-transparent animate-spin"></div>
+                  </div>
+                </div>
+              ) : fileHistory.length === 0 ? (
+                <div className="py-12 text-center">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
+                    <Info size={24} className="text-gray-400 dark:text-gray-500" />
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-1">No File History</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Upload a hospital information file to start building a history.
+                  </p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead>
+                      <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                          <div className="flex items-center gap-1">
+                            <span>File Name</span>
+                            <ArrowUpDown size={14} />
+                          </div>
+                        </th>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                          <div className="flex items-center gap-1">
+                            <span>Uploaded</span>
+                            <ArrowUpDown size={14} />
+                          </div>
+                        </th>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                          <div className="flex items-center gap-1">
+                            <span>Uploaded By</span>
+                            <User size={14} />
+                          </div>
+                        </th>
+                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
+                      {fileHistoryRows}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      
+      {/* History File Preview Modal */}
       <AnimatePresence>
-        {showPreview && (
-      <Dialog open={showPreview} onOpenChange={setShowPreview}>
+        {showHistoryPreview && (
+          <Dialog open={showHistoryPreview} onOpenChange={setShowHistoryPreview}>
             <DialogContent className="max-w-4xl max-h-[90vh] p-0 overflow-hidden bg-white dark:bg-gray-900 border-2 border-blue-100/50 dark:border-blue-900/30 shadow-xl">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -596,7 +892,43 @@ export function HospitalInfoUpload() {
                 transition={{ duration: 0.3 }}
                 className="relative"
               >
-                {/* Modal Header */}
+                <DialogHeader className="border-b border-gray-200 dark:border-gray-800 p-6">
+                  <DialogTitle className="flex items-center gap-2 text-xl text-gray-800 dark:text-gray-100">
+                    <Clock size={22} className="text-purple-500" />
+                    Historical File Version
+                  </DialogTitle>
+                  <DialogDescription className="text-gray-600 dark:text-gray-400">
+                    Viewing a previous version of hospital information
+                  </DialogDescription>
+                </DialogHeader>
+                
+                <div className="p-6">
+                  <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg border border-gray-200 dark:border-gray-800 p-4 overflow-auto max-h-[60vh] custom-scrollbar">
+                    <pre className="text-sm whitespace-pre-wrap font-mono text-gray-800 dark:text-gray-300">
+                      {historyFileContent}
+                    </pre>
+                  </div>
+                </div>
+                
+                {/* Removed redundant close button */}
+              </motion.div>
+            </DialogContent>
+          </Dialog>
+        )}
+      </AnimatePresence>
+      
+      {/* Preview Modal Dialog */}
+      <AnimatePresence>
+        {showPreview && (
+          <Dialog open={showPreview} onOpenChange={setShowPreview}>
+            <DialogContent className="max-w-4xl max-h-[90vh] p-0 overflow-hidden bg-white dark:bg-gray-900 border-2 border-blue-100/50 dark:border-blue-900/30 shadow-xl">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.3 }}
+                className="relative"
+              >
                 <DialogHeader className="border-b border-gray-200 dark:border-gray-800 p-6">
                   <DialogTitle className="flex items-center gap-2 text-xl text-gray-800 dark:text-gray-100">
                     <FileText size={22} className="text-blue-500" />
@@ -606,254 +938,63 @@ export function HospitalInfoUpload() {
                     {modalView === 'preview' 
                       ? 'Review the content before proceeding to activation' 
                       : 'Set how and when the file should be activated'}
-            </DialogDescription>
-          </DialogHeader>
-          
-                {/* Content Area */}
-                <AnimatePresence mode="wait">
-                  {/* FILE PREVIEW VIEW */}
-                  {modalView === 'preview' && (
-                    <motion.div
-                      key="preview-view"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="p-6">
-                        {isLoadingPreview ? (
-                          <div className="flex justify-center items-center py-10">
-                            <div className="w-10 h-10 relative">
-                              <div className="w-full h-full rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="relative">
-                            <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg border border-gray-200 dark:border-gray-800 p-4 overflow-auto max-h-[40vh] custom-scrollbar">
-                              <div className="flex justify-end mb-2">
-                                <Button
-                                  onClick={() => setIsFullScreen(true)}
-                                  variant="outline"
-                                  size="icon"
-                                  className="h-8 w-8 border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-300 hover:bg-gray-100"
-                                  title="Full Screen View"
-                                >
-                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
-                                  </svg>
-                                </Button>
-                              </div>
-                              <pre className="text-sm whitespace-pre-wrap font-mono text-gray-800 dark:text-gray-300">
-                                {fileContent}
-                              </pre>
-                            </div>
-                          </div>
-                        )}
+                  </DialogDescription>
+                </DialogHeader>
+                
+                <div className="p-6">
+                  {isLoadingPreview ? (
+                    <div className="flex justify-center items-center py-10">
+                      <div className="w-10 h-10 relative">
+                        <div className="w-full h-full rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
                       </div>
-                      
-                      {/* Preview Footer with next button */}
-                      <div className="border-t border-gray-200 dark:border-gray-800 p-6 flex justify-between items-center">
-                        <Button 
-                          variant="outline" 
-                          onClick={() => setShowPreview(false)}
-                          className="border-gray-300 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:border-gray-500"
-                        >
-                          Cancel
-                        </Button>
-                        
-                        <Button
-                          onClick={handleNavigateToActivate}
-                          className="flex items-center gap-2"
-                          disabled={isLoadingPreview}
-                        >
-                          <span>Continue to Activation</span>
-                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M8.66667 3.33333L13.3333 8L8.66667 12.6667M13.3333 8L2.66667 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                          </svg>
-                        </Button>
+                    </div>
+                  ) : (
+                    <div className="relative">
+                      <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg border border-gray-200 dark:border-gray-800 p-4 overflow-auto max-h-[40vh] custom-scrollbar">
+                        <div className="flex justify-end mb-2">
+                          <Button
+                            onClick={() => setIsFullScreen(true)}
+                            variant="outline"
+                            size="icon"
+                            className="h-8 w-8 border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-300 hover:bg-gray-100"
+                            title="Full Screen View"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+                            </svg>
+                          </Button>
+                        </div>
+                        <pre className="text-sm whitespace-pre-wrap font-mono text-gray-800 dark:text-gray-300">
+                          {fileContent}
+                        </pre>
                       </div>
-                    </motion.div>
-                  )}
-                  
-                  {/* ACTIVATION VIEW */}
-                  {modalView === 'activate' && (
-                    <motion.div
-                      key="activate-view"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <div className="p-6">
-                        <h4 className="text-base font-medium mb-4 text-gray-800 dark:text-gray-200">Activation Options</h4>
-                        
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                          {/* Immediate Activation Option */}
-                          <motion.div
-                            className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
-                              activationType === 'now' 
-                                ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-900/20' 
-                                : 'border-gray-200 dark:border-gray-800 hover:border-blue-300 dark:hover:border-blue-700'
-                            }`}
-                            onClick={() => {
-                              setActivationType('now');
-                              setShowScheduler(false);
-                            }}
-                            whileHover={{ scale: activationType !== 'now' ? 1.02 : 1 }}
-                          >
-                            <div className="flex items-start gap-3">
-                              <div className="flex-shrink-0 mt-1">
-                <input
-                  type="radio"
-                  id="activation-now"
-                  checked={activationType === 'now'}
-                                  onChange={() => {
-                                    setActivationType('now');
-                                    setShowScheduler(false);
-                                  }}
-                  className="rounded-full"
-                />
-                              </div>
-                              <div>
-                                <Label htmlFor="activation-now" className="block text-base font-medium cursor-pointer mb-1 text-gray-800 dark:text-gray-200">
-                  Activate immediately
-                </Label>
-                                <p className="text-xs text-gray-600 dark:text-gray-400">
-                                  This file will become the active hospital information used by the chatbot as soon as it's uploaded.
-                                </p>
-                              </div>
               </div>
-                          </motion.div>
-                          
-                          {/* Scheduled Activation Option */}
-                          <motion.div
-                            className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
-                              activationType === 'scheduled' 
-                                ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-900/20' 
-                                : 'border-gray-200 dark:border-gray-800 hover:border-blue-300 dark:hover:border-blue-700'
-                            }`}
-                            onClick={() => {
-                              setActivationType('scheduled');
-                              setShowScheduler(true);
-                            }}
-                            whileHover={{ scale: activationType !== 'scheduled' ? 1.02 : 1 }}
-                          >
-                            <div className="flex items-start gap-3">
-                              <div className="flex-shrink-0 mt-1">
-                <input
-                  type="radio"
-                  id="activation-scheduled"
-                  checked={activationType === 'scheduled'}
-                                  onChange={() => {
-                                    setActivationType('scheduled');
-                                    setShowScheduler(true);
-                                  }}
-                  className="rounded-full"
-                />
-                              </div>
-                              <div>
-                                <Label htmlFor="activation-scheduled" className="block text-base font-medium cursor-pointer mb-1 text-gray-800 dark:text-gray-200">
-                  Schedule activation
-                </Label>
-                                <p className="text-xs text-gray-600 dark:text-gray-400">
-                                  Set a specific date and time when this file should become active.
-                                </p>
-              </div>
-                            </div>
-                          </motion.div>
-            </div>
-            
-                        {/* Scheduler Section (Conditional) */}
-                        <AnimatePresence>
-                          {showScheduler && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                              animate={{ opacity: 1, height: 'auto', marginTop: '1rem' }}
-                              exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                              transition={{ duration: 0.3 }}
-                              className="pt-4 border-t border-gray-200 dark:border-gray-700"
-                            >
-                              <div className="p-4 bg-blue-50/50 dark:bg-blue-900/10 rounded-lg border border-blue-200 dark:border-blue-800/50">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                                    <Label htmlFor="scheduled-date" className="font-medium text-gray-800 dark:text-gray-200">Date</Label>
-                                    <div className="flex items-center space-x-2 w-full bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-800/50 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-500 transition-all">
-                                      <CalendarClock className="text-gray-400" size={18} />
-                    <Input
-                      id="scheduled-date"
-                      type="date"
-                      value={scheduledDate}
-                      onChange={(e) => setScheduledDate(e.target.value)}
-                      min={currentDate}
-                                        className="border-0 focus-visible:ring-0 text-gray-800 dark:text-gray-200 p-0 text-sm"
-                      required
-                    />
-                                    </div>
-                  </div>
-                  <div className="space-y-2">
-                                    <Label htmlFor="scheduled-time" className="font-medium text-gray-800 dark:text-gray-200">Time</Label>
-                                    <div className="flex items-center space-x-2 w-full bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-800/50 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-500 transition-all">
-                                      <CalendarClock className="text-gray-400" size={18} />
-                    <Input
-                      id="scheduled-time"
-                      type="time"
-                      value={scheduledTime}
-                      onChange={(e) => setScheduledTime(e.target.value)}
-                                        className="border-0 focus-visible:ring-0 text-gray-800 dark:text-gray-200 p-0 text-sm"
-                      required
-                    />
-                  </div>
-                </div>
-                                </div>
-                                <p className="text-xs text-blue-700 dark:text-blue-300 mt-3 flex items-center gap-1.5">
-                                  <CalendarClock size={14} />
-                  The file will automatically become active at the specified date and time.
-                </p>
-              </div>
-                            </motion.div>
             )}
-                        </AnimatePresence>
           </div>
           
-                      {/* Activation Footer with back button */}
-                      <div className="border-t border-gray-200 dark:border-gray-800 p-6 flex justify-between items-center">
-                        <Button
-                          variant="outline"
-                          onClick={handleNavigateToPreview}
-                          className="flex items-center gap-2 border-gray-300 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:border-gray-500"
-                        >
-                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M7.33333 3.33333L2.66667 8L7.33333 12.6667M2.66667 8L13.3333 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                          </svg>
-                          <span>Back to Preview</span>
-                        </Button>
-                        
-                        {activationType === 'now' ? (
-                          <Button
-                            onClick={handleActivateNow}
-                            className="flex items-center gap-2"
-                            disabled={activationStatus === 'processing'}
-                          >
-                            <Check size={18} />
-                            <span>Upload & Activate</span>
-                          </Button>
-                        ) : (
-                          <Button
-                            onClick={handleScheduleActivation}
-                            disabled={!scheduledDate || !scheduledTime || activationStatus === 'processing'}
-                            className="flex items-center gap-2"
-                          >
-                            <CalendarClock size={18} />
-                            <span>Upload & Schedule</span>
-                          </Button>
-                        )}
-            </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div className="border-t border-gray-200 dark:border-gray-800 p-6 flex justify-between items-center">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowPreview(false)}
+                    className="border-gray-300 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:border-gray-500"
+              >
+                Cancel
+              </Button>
+                  
+              <Button 
+                    onClick={handleNavigateToActivate}
+                    className="flex items-center gap-2"
+                    disabled={isLoadingPreview}
+                  >
+                    <span>Continue to Activation</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8.66667 3.33333L13.3333 8L8.66667 12.6667M13.3333 8L2.66667 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </Button>
+                </div>
               </motion.div>
-        </DialogContent>
-      </Dialog>
+            </DialogContent>
+          </Dialog>
         )}
       </AnimatePresence>
       
@@ -899,10 +1040,10 @@ export function HospitalInfoUpload() {
                   <pre className="text-sm whitespace-pre-wrap font-mono text-gray-800 dark:text-gray-300">
                     {fileContent}
                   </pre>
-                </div>
+            </div>
               </motion.div>
-            </DialogContent>
-          </Dialog>
+        </DialogContent>
+      </Dialog>
         )}
       </AnimatePresence>
     </div>
@@ -934,16 +1075,17 @@ export function HospitalInfoUpload() {
   
   /* Dark mode styles */
   .dark .custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.3);
+    background: rgba(17, 24, 39, 0.6);
+    border-radius: 8px;
   }
   
   .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgba(96, 165, 250, 0.3);
+    background-color: rgba(55, 65, 81, 0.7);
     border: 3px solid transparent;
     background-clip: content-box;
   }
   
   .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(96, 165, 250, 0.5);
+    background-color: rgba(75, 85, 99, 0.8);
   }
 `}</style> 
