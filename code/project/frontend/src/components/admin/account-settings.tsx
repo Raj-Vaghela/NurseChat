@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { ConfirmationDialog } from '@/components/ui/confirmation-dialog'
 import { Loader } from '@/components/ui/loader'
 import { User } from '@supabase/supabase-js'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog'
@@ -10,7 +9,6 @@ import { Button } from '@/components/ui/button'
 
 export function AccountSettings({ user }: { user: User }) {
   const [showPasswordDialog, setShowPasswordDialog] = useState(false)
-  const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [message, setMessage] = useState({ text: '', type: '' })
   const [password, setPassword] = useState('')
@@ -57,39 +55,6 @@ export function AccountSettings({ user }: { user: User }) {
       })
     } finally {
       setIsLoading(false)
-    }
-  }
-
-  // Delete user account
-  const handleDeleteAccount = async () => {
-    try {
-      setIsLoading(true)
-      setMessage({ text: '', type: '' })
-
-      // Note: In a real app, this would be an API call to your backend
-      // where you would delete the user using admin privileges
-      const { error } = await supabase.auth.admin.deleteUser(user.id)
-      
-      if (error) throw error
-      
-      setMessage({ 
-        text: 'Account deleted successfully. You will be logged out.', 
-        type: 'success' 
-      })
-      
-      // Sign out and redirect after successful deletion
-      setTimeout(async () => {
-        await supabase.auth.signOut()
-        window.location.href = '/login'
-      }, 2000)
-    } catch (error: any) {
-      setMessage({ 
-        text: error.message || 'Failed to delete account', 
-        type: 'error' 
-      })
-    } finally {
-      setIsLoading(false)
-      setShowDeleteDialog(false)
     }
   }
 
@@ -167,17 +132,6 @@ export function AccountSettings({ user }: { user: User }) {
         </DialogContent>
       </Dialog>
       
-      <ConfirmationDialog
-        isOpen={showDeleteDialog}
-        onClose={() => setShowDeleteDialog(false)}
-        onConfirm={handleDeleteAccount}
-        title="Delete Account"
-        description="This will permanently delete your account and all your data. This action cannot be undone. Continue?"
-        confirmText="Delete Account"
-        cancelText="Cancel"
-        variant="destructive"
-      />
-      
       {/* Account Info Card */}
       <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-xl shadow-sm p-5 dark:bg-gray-800/20 dark:border-gray-700/30">
         <h3 className="text-lg font-medium text-gray-800 mb-4 dark:text-gray-200">Account Information</h3>
@@ -222,17 +176,6 @@ export function AccountSettings({ user }: { user: User }) {
               className="mt-2 px-4 py-2 bg-amber-500/70 backdrop-blur-sm text-white rounded-lg hover:bg-amber-600/70 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-colors dark:bg-amber-600/70 dark:hover:bg-amber-500/70 disabled:opacity-50"
             >
               {isLoading ? 'Processing...' : 'Change Password'}
-            </button>
-          </div>
-          
-          <div className="pt-4 border-t border-gray-200 dark:border-gray-700/30">
-            <p className="text-sm text-gray-700 dark:text-gray-300">Delete your account and all associated data</p>
-            <button
-              onClick={() => setShowDeleteDialog(true)}
-              disabled={isLoading}
-              className="mt-2 px-4 py-2 bg-red-500/70 backdrop-blur-sm text-white rounded-lg hover:bg-red-600/70 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors dark:bg-red-600/70 dark:hover:bg-red-500/70 disabled:opacity-50"
-            >
-              {isLoading ? 'Processing...' : 'Delete Account'}
             </button>
           </div>
         </div>

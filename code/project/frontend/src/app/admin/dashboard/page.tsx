@@ -56,6 +56,13 @@ export default function AdminDashboard() {
     }
   }, [user, isLoading, isAdmin, router])
 
+  // Add new useEffect to load users data when users tab is selected
+  useEffect(() => {
+    if (activeTab === 'users' && user && isAdmin && !isLoadingUsers && users.length === 0) {
+      fetchUsers();
+    }
+  }, [activeTab, user, isAdmin]);
+
   const fetchUsers = async () => {
     try {
       // Show loading state in the button only, not full screen

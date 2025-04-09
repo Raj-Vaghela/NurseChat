@@ -1,6 +1,6 @@
-**Report on Facilities at General Hospital of Gujarat**
+**Report on Facilities at General Hospital of Surat**
 
-**1. Types of Wards at General Hospital of Gujarat**
+**1. Types of Wards at General Hospital of Surat**
 
 Our hospital provides specialized wards to cater to different medical needs. Below is a breakdown of our wards, their locations, and their in-charge personnel:
 
@@ -19,9 +19,9 @@ Our hospital provides specialized wards to cater to different medical needs. Bel
 - **Burns Unit** (1st Floor, Block C) – Head: Dr. Matthew Taylor | Day Shift: Dr. Zoe Carter | Night Shift: Dr. Nathan King
 - **Renal (Kidney) Ward** (4th Floor, Block E) – Head: Dr. Benjamin White | Day Shift: Dr. Daniel Allen | Night Shift: Dr. Victoria Young
 
-If a patient requires a specialized ward not available in our hospital, we recommend referral to **Gujarat Royal Infirmary** or **Nottingham City Hospital**, both of which have extensive facilities.
+If a patient requires a specialized ward not available in our hospital, we recommend referral to **Surat Royal Infirmary** or **Nottingham City Hospital**, both of which have extensive facilities.
 
-**2. Types of Labs at General Hospital of Gujarat**
+**2. Types of Labs at General Hospital of Surat**
 
 We have well-equipped laboratories to assist in diagnosis and treatment. Below is a list of labs, their locations, and heads:
 
@@ -34,7 +34,7 @@ We have well-equipped laboratories to assist in diagnosis and treatment. Below i
 - **Immunology Lab** (2nd Floor, Block B) – Head: Dr. Henry Walker
 - **Genetics Lab** (2nd Floor, Block C) – Head: Dr. Jessica Hall
 
-We do **not** currently have a **Toxicology Lab (for poison and drug overdose cases)** or a **Forensic Lab (for crime-related medical investigations)**. For such cases, we collaborate with **Toxicology Unit at Birmingham Hospital** and **Forensic Department at Gujarat Police Medical Centre**.
+We do **not** currently have a **Toxicology Lab (for poison and drug overdose cases)** or a **Forensic Lab (for crime-related medical investigations)**. For such cases, we collaborate with **Toxicology Unit at Birmingham Hospital** and **Forensic Department at Surat Police Medical Centre**.
 
 **3. Specialists and Their Availability**
 
@@ -76,7 +76,7 @@ We have highly skilled specialists in various fields to ensure comprehensive pat
 
 In cases where we lack certain facilities, we have strong referral partnerships:
 
-- **Gujarat Royal Infirmary** – For highly specialized surgeries and transplant services.
+- **Surat Royal Infirmary** – For highly specialized surgeries and transplant services.
 
 - **Nottingham City Hospital** – For advanced cancer treatments.
 
@@ -88,7 +88,7 @@ In cases where we lack certain facilities, we have strong referral partnerships:
 
 **7. Directional Details**
 
-- **Main Entrance**: Located on Gujarat Road, accessible via Gate 1.
+- **Main Entrance**: Located on Surat Road, accessible via Gate 1.
 
 - **Reception & Emergency**: Ground Floor, Block C, straight from Main Entrance.
 

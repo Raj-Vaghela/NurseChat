@@ -948,7 +948,8 @@ export function HospitalInfoUpload() {
                         <div className="w-full h-full rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
                       </div>
                     </div>
-                  ) : (
+                  ) : modalView === 'preview' ? (
+                    // Preview View
                     <div className="relative">
                       <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg border border-gray-200 dark:border-gray-800 p-4 overflow-auto max-h-[40vh] custom-scrollbar">
                         <div className="flex justify-end mb-2">
@@ -968,29 +969,153 @@ export function HospitalInfoUpload() {
                           {fileContent}
                         </pre>
                       </div>
-              </div>
-            )}
-          </div>
+                    </div>
+                  ) : (
+                    // Activation Options View
+                    <div className="space-y-6">
+                      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800/50">
+                        <h4 className="font-medium flex items-center gap-2 mb-2 text-gray-800 dark:text-gray-200">
+                          <AlertTriangle size={16} className="text-amber-500" /> 
+                          Important Note
+                        </h4>
+                        <p className="text-sm text-gray-700 dark:text-gray-300">
+                          This will update the hospital information used by the AI assistant. Activating a new file will replace the currently active information.
+                        </p>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">Choose Activation Method</h3>
+                        
+                        {/* Immediate Activation Option */}
+                        <div 
+                          className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
+                            activationType === 'now' 
+                              ? 'border-blue-400 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/30' 
+                              : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-800/70'
+                          }`}
+                          onClick={() => setActivationType('now')}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                              activationType === 'now' 
+                                ? 'border-blue-500 bg-white dark:bg-gray-800' 
+                                : 'border-gray-400 dark:border-gray-500'
+                            }`}>
+                              {activationType === 'now' && (
+                                <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                              )}
+                            </div>
+                            <div>
+                              <h4 className="font-medium text-gray-800 dark:text-gray-200">Activate Immediately</h4>
+                              <p className="text-sm text-gray-600 dark:text-gray-400">
+                                The file will become active as soon as you confirm, replacing any current information.
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Scheduled Activation Option */}
+                        <div 
+                          className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
+                            activationType === 'scheduled' 
+                              ? 'border-blue-400 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/30' 
+                              : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-800/70'
+                          }`}
+                          onClick={() => {
+                            setActivationType('scheduled');
+                            setShowScheduler(true);
+                          }}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                              activationType === 'scheduled' 
+                                ? 'border-blue-500 bg-white dark:bg-gray-800' 
+                                : 'border-gray-400 dark:border-gray-500'
+                            }`}>
+                              {activationType === 'scheduled' && (
+                                <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+                              )}
+                            </div>
+                            <div>
+                              <h4 className="font-medium text-gray-800 dark:text-gray-200">Schedule for Later</h4>
+                              <p className="text-sm text-gray-600 dark:text-gray-400">
+                                Set a future date and time when this file should become active.
+                              </p>
+                            </div>
+                          </div>
+                          
+                          {/* Date/Time Selectors */}
+                          {activationType === 'scheduled' && (
+                            <div className="mt-4 pl-8 space-y-3">
+                              <div className="grid grid-cols-2 gap-3">
+                                <div>
+                                  <Label htmlFor="activation-date" className="block mb-1 text-sm">Activation Date</Label>
+                                  <Input 
+                                    id="activation-date"
+                                    type="date" 
+                                    value={scheduledDate}
+                                    min={currentDate}
+                                    onChange={(e) => setScheduledDate(e.target.value)}
+                                    className="w-full"
+                                  />
+                                </div>
+                                <div>
+                                  <Label htmlFor="activation-time" className="block mb-1 text-sm">Activation Time</Label>
+                                  <Input 
+                                    id="activation-time"
+                                    type="time" 
+                                    value={scheduledTime}
+                                    onChange={(e) => setScheduledTime(e.target.value)}
+                                    className="w-full"
+                                  />
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">
+                                The file will automatically activate at the specified time.
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
           
                 <div className="border-t border-gray-200 dark:border-gray-800 p-6 flex justify-between items-center">
-              <Button 
-                variant="outline" 
-                onClick={() => setShowPreview(false)}
+                  <Button 
+                    variant="outline" 
+                    onClick={() => {
+                      if (modalView === 'activate') {
+                        handleNavigateToPreview();
+                      } else {
+                        setShowPreview(false);
+                      }
+                    }}
                     className="border-gray-300 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:border-gray-500"
-              >
-                Cancel
-              </Button>
-                  
-              <Button 
-                    onClick={handleNavigateToActivate}
-                    className="flex items-center gap-2"
-                    disabled={isLoadingPreview}
                   >
-                    <span>Continue to Activation</span>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M8.66667 3.33333L13.3333 8L8.66667 12.6667M13.3333 8L2.66667 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
+                    {modalView === 'activate' ? 'Back to Preview' : 'Cancel'}
                   </Button>
+                  
+                  {modalView === 'preview' ? (
+                    <Button 
+                      onClick={handleNavigateToActivate}
+                      className="flex items-center gap-2"
+                      disabled={isLoadingPreview}
+                    >
+                      <span>Continue to Activation</span>
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8.66667 3.33333L13.3333 8L8.66667 12.6667M13.3333 8L2.66667 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </Button>
+                  ) : (
+                    <Button 
+                      onClick={activationType === 'now' ? handleActivateNow : handleScheduleActivation}
+                      className="flex items-center gap-2"
+                      disabled={activationType === 'scheduled' && (!scheduledDate || !scheduledTime)}
+                    >
+                      {activationType === 'now' ? 'Activate Now' : 'Schedule Activation'}
+                    </Button>
+                  )}
                 </div>
               </motion.div>
             </DialogContent>
