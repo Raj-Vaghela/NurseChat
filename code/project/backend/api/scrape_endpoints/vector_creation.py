@@ -11,8 +11,8 @@ from typing import List, Dict, Tuple, Optional
 from supabase import create_client, Client
 from openai import OpenAI
 from dotenv import load_dotenv
-import scispacy
-import spacy
+# import scispacy  # Commented out spacy imports
+# import spacy
 
 # Set up logging
 logging.basicConfig(
@@ -379,17 +379,19 @@ class DocumentProcessor:
         self.embedding_service = embedding_service
         self.db_service = db_service
         self.stats = stats
-        # Load SciSpaCy model for NER
-        self.nlp = spacy.load("en_ner_bc5cdr_md")
+        # Commented out spacy model loading
+        # self.nlp = spacy.load("en_ner_bc5cdr_md")
     
     def extract_keywords(self, text: str) -> str:
-        """Extract medical entities using SciSpaCy NER"""
-        doc = self.nlp(text)
-        # Extract entities (diseases and chemicals)
-        entities = [ent.text.lower() for ent in doc.ents if ent.label_ in ["DISEASE", "CHEMICAL"]]
-        # Remove duplicates and limit to 10 entities
-        entities = list(dict.fromkeys(entities))[:10]
-        return ", ".join(entities) if entities else "no entities"
+        """Extract medical entities using simple keyword matching instead of spacy"""
+        # Simplified keyword extraction without spacy
+        text = text.lower()
+        keywords = []
+        common_medical_terms = ["disease", "pain", "infection", "syndrome", "disorder", "treatment", "medication"]
+        for term in common_medical_terms:
+            if term in text:
+                keywords.append(term)
+        return ", ".join(keywords) if keywords else "no entities"
     
     def process_document(self, doc_data: Dict) -> List[Dict]:
         """Process a single document and return embeddings to be inserted"""

@@ -6,7 +6,7 @@ from typing import List, Dict, Optional
 from supabase import create_client, Client
 from openai import OpenAI
 from dotenv import load_dotenv
-import spacy
+# import spacy  # Commented out spacy import
 
 # Set up logging
 logging.basicConfig(
@@ -18,8 +18,8 @@ logging.basicConfig(
     ]
 )
 
-# Load SciSpaCy model for entity extraction
-nlp = spacy.load("en_ner_bc5cdr_md")
+# Commented out spacy model loading
+# nlp = spacy.load("en_ner_bc5cdr_md")
 
 # ----- Configuration Module -----
 
@@ -116,13 +116,14 @@ class SearchService:
         self.embedding_service = embedding_service
     
     def extract_keywords(self, text: str) -> str:
-        """Extract medical entities from text using SciSpaCy."""
-        doc = nlp(text)
-        entities = []
-        for ent in doc.ents:
-            if ent.label_ in ["DISEASE", "CHEMICAL"] and ent.text.lower() not in ["disease", "symptom"]:
-                entities.append(ent.text.lower())
-        return ", ".join(entities) if entities else ""
+        """Extract medical entities using simple keyword matching."""
+        text = text.lower()
+        keywords = []
+        common_medical_terms = ["disease", "pain", "infection", "syndrome", "disorder", "treatment", "medication"]
+        for term in common_medical_terms:
+            if term in text:
+                keywords.append(term)
+        return ", ".join(keywords) if keywords else ""
     
     def find_similar_documents(self, query_text: str, limit: int = 5, keywords_filter: str = "") -> List[Dict]:
         """Query the vector store for similar embeddings using Supabase RPC"""
@@ -217,7 +218,7 @@ class RetrievalTester:
         """Run test search queries"""
         test_queries = [
             {"query": "I have a bad stomach ache and feel like throwing up", "keywords_filter": "stomach ache, nausea"},
-            {"query": "I’ve been having chest pain and shortness of breath", "keywords_filter": "chest pain, shortness of breath"},
+            {"query": "I've been having chest pain and shortness of breath", "keywords_filter": "chest pain, shortness of breath"},
             {"query": "What is Von Willebrand disease?", "keywords_filter": "von willebrand disease"},
             {"query": "I have a rash and fever, what could it be?", "keywords_filter": "rash, fever"}
         ]

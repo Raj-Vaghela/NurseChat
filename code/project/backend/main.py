@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.scrape_endpoints.routes import scrape_router
 from api.chat_endpoints.routes import chat_router
 from api.admin_endpoints.routes import admin_router
+from api.voice_endpoints.routes import voice_router
 import logging
 import os
 from dotenv import load_dotenv
@@ -49,18 +50,19 @@ app = FastAPI(
 # Initialize Supabase client
 supabase = create_client(supabase_url, supabase_key)
 
-# Add CORS middleware
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins
+    allow_origins=["http://localhost:3000"],  # Frontend URL
     allow_credentials=True,
-    allow_methods=["*"],  # Allows all methods
-    allow_headers=["*"],  # Allows all headers
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
-app.include_router(scrape_router, prefix=f"/get-factsheets")
-app.include_router(chat_router, prefix=f"/ai")
-app.include_router(admin_router, prefix=f"/admin")
+app.include_router(scrape_router, prefix="/scrape", tags=["scrape"])
+app.include_router(chat_router, prefix="/chat", tags=["chat"])
+app.include_router(admin_router, prefix="/admin", tags=["admin"])
+app.include_router(voice_router, prefix="/voice", tags=["voice"])
 
 # Background task to check for scheduled hospital info activations
 async def check_scheduled_activations():
