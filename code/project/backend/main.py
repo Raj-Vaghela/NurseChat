@@ -1,9 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from api.scrape_endpoints.routes import scrape_router
 from api.chat_endpoints.routes import chat_router
 from api.admin_endpoints.routes import admin_router
-from api.voice_endpoints.routes import voice_router
+from api.voice_endpoints.routes import router as voice_router, cleanup_old_sessions
 import logging
 import os
 from dotenv import load_dotenv
@@ -13,6 +13,7 @@ import asyncio
 from datetime import datetime
 import uvicorn
 from supabase import create_client
+from fastapi.background import BackgroundTasks
 
 # from api.chat_endpoints.chat import cache_document
 # from contextlib import asynccontextmanager
@@ -38,7 +39,7 @@ supabase_key = os.getenv("SUPABASE_API_KEY")
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("main")
+logger = logging.getLogger(__name__)
 
 version = "1.0.0"
 app = FastAPI(
@@ -47,21 +48,31 @@ app = FastAPI(
     version=version
 )
 
-# Initialize Supabase client
-supabase = create_client(supabase_url, supabase_key)
-
 # Configure CORS
+origins = [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:3002",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
+    "http://127.0.0.1:3002",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Frontend URL
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"]
 )
 
-app.include_router(scrape_router, prefix="/scrape", tags=["scrape"])
-app.include_router(chat_router, prefix="/chat", tags=["chat"])
-app.include_router(admin_router, prefix="/admin", tags=["admin"])
+# Initialize Supabase client
+supabase = create_client(supabase_url, supabase_key)
+
+app.include_router(scrape_router, prefix="/scrape")
+app.include_router(chat_router, prefix="/ai")
+app.include_router(admin_router, prefix="/admin")
 app.include_router(voice_router, prefix="/voice", tags=["voice"])
 
 # Background task to check for scheduled hospital info activations
@@ -71,6 +82,10 @@ async def check_scheduled_activations():
         try:
             logger.info("Checking for scheduled hospital info activations...")
             
+            if not supabase:
+                logger.warning("Supabase client not initialized - skipping scheduled activations check")
+                continue
+                
             # Get currently active file for reference
             active_response = supabase.table("hospital_info_files") \
                 .select("*") \
@@ -144,11 +159,18 @@ async def check_scheduled_activations():
         # Wait for 60 seconds before checking again
         await asyncio.sleep(60)
 
-# Start background task
 @app.on_event("startup")
 async def startup_event():
+    logger.info("Starting up the application...")
     asyncio.create_task(check_scheduled_activations())
     logger.info("Started background task for checking scheduled hospital info activations")
+    # Launch the session cleanup task
+    asyncio.create_task(cleanup_old_sessions())
+    logger.info("Started session cleanup background task")
+
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to the Medical Screening Assistant API", "version": version}
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
