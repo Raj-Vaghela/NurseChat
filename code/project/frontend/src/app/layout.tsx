@@ -49,8 +49,8 @@ export default function RootLayout({
                             <Link href="/voice-test-ai" className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-600 hover:text-gray-800 dark:text-gray-300 dark:hover:text-white">
                               Voice Test (AI)
                             </Link>
-                            <Link href="/voice-test-deepgram" className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-600 hover:text-gray-800 dark:text-gray-300 dark:hover:text-white">
-                              Live Transcription
+                            <Link href="/voice-interface" className="inline-flex items-center px-1 pt-1 text-sm font-medium text-gray-600 hover:text-gray-800 dark:text-gray-300 dark:hover:text-white">
+                              Voice Interface
                             </Link>
                           </div>
                         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,447 +9,337 @@ import { Label } from '@/components/ui/label';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
 
-const VoiceTestAI = () => {
-  const [inputText, setInputText] = useState('');
-  const [transcript, setTranscript] = useState('');
+export default function VoiceTestAI() {
   const [isRecording, setIsRecording] = useState(false);
-  const [isProcessingAudio, setIsProcessingAudio] = useState(false);
-  const [isProcessingTTS, setIsProcessingTTS] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [useSSML, setUseSSML] = useState(false);
-  const [selectedTemplate, setSelectedTemplate] = useState<string>('');
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [transcript, setTranscript] = useState('');
+  const [inputText, setInputText] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const streamRef = useRef<MediaStream | null>(null);
-  const eventSourceRef = useRef<EventSource | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   // Example templates for medical scenarios with a nurse's tone
-  const ssmlTemplates = [
+  const medicalTemplates = [
     { 
-      name: "Vital Signs Check", 
-      ssml: "Hi there, I'm going to check your vital signs now. Could you please sit comfortably while I take your blood pressure and temperature? This will only take a moment." 
+      label: "Vital Signs Check", 
+      text: "Hi there, I'm going to check your vital signs now. Could you please sit comfortably while I take your blood pressure and temperature? This will only take a moment." 
     },
     { 
-      name: "Medication Instructions", 
-      ssml: "I want to make sure you understand your medication schedule. Please take one tablet with food, twice daily - once in the morning and once in the evening. If you notice any unusual side effects, please don't hesitate to call us." 
+      label: "Medication Instructions", 
+      text: "I want to make sure you understand your medication schedule. Please take one tablet with food, twice daily - once in the morning and once in the evening. If you notice any unusual side effects, please don't hesitate to call us." 
     },
     { 
-      name: "Pre-procedure Preparation", 
-      ssml: "For your procedure tomorrow, remember that you'll need to fast after midnight tonight. No food or drinks, not even water. And please make sure you have someone to drive you home afterward, as you won't be able to drive yourself." 
+      label: "Pre-procedure Preparation", 
+      text: "For your procedure tomorrow, remember that you'll need to fast after midnight tonight. No food or drinks, not even water. And please make sure you have someone to drive you home afterward, as you won't be able to drive yourself." 
     },
     { 
-      name: "Pain Assessment", 
-      ssml: "I'd like to understand your pain better. On a scale from 0 to 10, where 0 means no pain and 10 is the worst pain imaginable, how would you rate your pain right now? Can you also describe when it started and if anything makes it better or worse?" 
+      label: "Pain Assessment", 
+      text: "I'd like to understand your pain better. On a scale from 0 to 10, where 0 means no pain and 10 is the worst pain imaginable, how would you rate your pain right now? Can you also describe when it started and if anything makes it better or worse?" 
     },
     {
-      name: "Discharge Instructions",
-      ssml: "Before you head home today, I want to go over your discharge instructions. Change your dressing once a day and keep the area clean and dry. If you notice increased redness, swelling, or any discharge, please contact us immediately. Do you have any questions about your care at home?"
+      label: "Discharge Instructions",
+      text: "Before you head home today, I want to go over your discharge instructions. Change your dressing once a day and keep the area clean and dry. If you notice increased redness, swelling, or any discharge, please contact us immediately. Do you have any questions about your care at home?"
     },
     {
-      name: "Reassurance",
-      ssml: "I understand this can feel overwhelming, but we're going to take good care of you. The doctor will be in shortly to discuss your treatment plan, and I'll be checking on you regularly. Is there anything I can do to make you more comfortable right now?"
+      label: "Reassurance",
+      text: "I understand this can feel overwhelming, but we're going to take good care of you. The doctor will be in shortly to discuss your treatment plan, and I'll be checking on you regularly. Is there anything I can do to make you more comfortable right now?"
     }
   ];
 
-  // Clean up any existing recording when the component unmounts
-  useEffect(() => {
-    return () => {
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        mediaRecorderRef.current.stop();
-      }
-      
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach(track => track.stop());
-      }
-      
-      if (eventSourceRef.current) {
-        eventSourceRef.current.close();
-      }
-    };
-  }, []);
-
-  // Start streaming STT connection
-  const startStreamingSTT = async () => {
-    try {
-      // Create a new EventSource connection
-      const sessionId = Date.now().toString();
-      const evtSource = new EventSource(`${BACKEND_URL}/voice/ai/stt-stream?session_id=${sessionId}`);
-      eventSourceRef.current = evtSource;
-      
-      // Handle incoming SSE events
-      evtSource.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          
-          if (data.type === 'transcription') {
-            // Update transcript with latest results
-            setTranscript(data.text);
-          } else if (data.type === 'error') {
-            console.error('SSE Error:', data.message);
-            setError(`Transcription error: ${data.message}`);
-          }
-        } catch (error) {
-          console.error('Error parsing SSE data:', error);
-        }
-      };
-      
-      evtSource.onerror = (error) => {
-        console.error('SSE connection error:', error);
-        setError('Error with SSE connection. Please try again.');
-        
-        // Close connection on error
-        if (eventSourceRef.current) {
-          eventSourceRef.current.close();
-          eventSourceRef.current = null;
-        }
-        
-        // Stop recording if we were recording
-        if (isRecording) {
-          stopRecording();
-        }
-      };
-      
-      console.log('SSE connection established');
-      
-    } catch (error) {
-      console.error('Error setting up SSE:', error);
-      setError(`Error setting up streaming: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  };
-
-  // Start recording audio
   const startRecording = async () => {
     try {
       setError(null);
-      setTranscript('');
-      
-      // Get microphone access with specific constraints for better audio quality
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true
-        } 
-      });
-      
-      streamRef.current = stream;
-      
-      // Determine the best audio format to use
-      let mimeType = 'audio/webm';
-      
-      // Try to find a better supported audio format
-      const preferredTypes = [
-        'audio/webm',
-        'audio/mp3',
-        'audio/mpeg',
-        'audio/wav',
-        'audio/ogg'
-      ];
-      
-      // If browser supports one of our preferred formats, use it
-      for (const type of preferredTypes) {
-        if (MediaRecorder.isTypeSupported(type)) {
-          mimeType = type;
-          console.log(`Using audio format: ${mimeType}`);
-          break;
-        }
-      }
-      
-      // Configure MediaRecorder with optimal settings
-      const mediaRecorderOptions: MediaRecorderOptions = {
-        audioBitsPerSecond: 128000 // 128 kbps is good quality for speech
-      };
-      
-      // Only set mimeType if we found a supported one
-      if (mimeType) {
-        mediaRecorderOptions.mimeType = mimeType;
-      }
-      
-      // Start SSE connection
-      await startStreamingSTT();
-      
-      // Create the MediaRecorder
-      const mediaRecorder = new MediaRecorder(stream, mediaRecorderOptions);
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mediaRecorder = new MediaRecorder(stream);
       mediaRecorderRef.current = mediaRecorder;
-      
-      // Clear previous chunks
-      chunksRef.current = [];
-      
-      // Set up event handlers
-      mediaRecorder.ondataavailable = async (event) => {
+      audioChunksRef.current = [];
+
+      mediaRecorder.ondataavailable = (event) => {
         if (event.data.size > 0) {
-          chunksRef.current.push(event.data);
-          
-          // Send audio chunk to backend
-          await sendAudioChunk(event.data);
+          audioChunksRef.current.push(event.data);
         }
       };
-      
-      // Start recording
-      mediaRecorder.start(500); // Capture in 500ms chunks for real-time processing
+
+      mediaRecorder.onstop = async () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+        await processAudio(audioBlob);
+        
+        // Release microphone access
+        stream.getTracks().forEach(track => track.stop());
+      };
+
+      mediaRecorder.start();
       setIsRecording(true);
-      
     } catch (error) {
-      console.error('Error starting recording:', error);
-      setError(`Error starting recording: ${error instanceof Error ? error.message : String(error)}`);
+      console.error('Error accessing microphone:', error);
+      setError('Unable to access microphone. Please check permissions.');
     }
   };
 
-  // Stop recording
   const stopRecording = () => {
-    // Stop the media recorder if it exists
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+    if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
-      
-      // Clean up the media recorder
-      mediaRecorderRef.current = null;
-    }
-    
-    // Stop all audio tracks
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(track => track.stop());
-      streamRef.current = null;
-    }
-    
-    // Close SSE connection
-    if (eventSourceRef.current) {
-      eventSourceRef.current.close();
-      eventSourceRef.current = null;
-    }
-    
-    setIsRecording(false);
-    setIsProcessingAudio(false);
-    
-    // Copy transcript to input text for TTS if we have a transcript
-    if (transcript.trim()) {
-      setInputText(transcript);
+      setIsRecording(false);
     }
   };
 
-  // Send audio chunk to backend
-  const sendAudioChunk = async (audioChunk: Blob) => {
+  const processAudio = async (audioBlob: Blob) => {
+    setIsLoading(true);
     try {
-      // Skip tiny audio chunks which might not contain speech
-      if (audioChunk.size < 1000) {
-        console.log(`Skipping tiny audio chunk (${audioChunk.size} bytes)`);
-        return;
-      }
-
-      const response = await fetch(`${BACKEND_URL}/voice/ai/stt-stream-chunk`, {
-        method: 'POST',
-        body: audioChunk,
-        headers: {
-          'Content-Type': audioChunk.type || 'audio/webm'
-        }
-      });
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error(`Error sending audio chunk: ${response.status} - ${errorText}`);
-      }
-    } catch (error) {
-      console.error('Error sending audio chunk:', error);
-    }
-  };
-
-  // Process the recorded audio and get transcription - kept for non-streaming fallback
-  const processAudio = async () => {
-    if (chunksRef.current.length === 0) {
-      console.log('No audio recorded');
-      return;
-    }
-    
-    try {
-      setIsProcessingAudio(true);
-      
-      // Combine audio chunks into a single blob
-      const audioBlob = new Blob(chunksRef.current, { type: chunksRef.current[0].type });
-      console.log(`Processing audio: ${audioBlob.size} bytes, type: ${audioBlob.type}`);
-      
-      // Send to backend
       const response = await fetch(`${BACKEND_URL}/voice/ai/stt`, {
         method: 'POST',
         body: audioBlob,
-        headers: {
-          'Content-Type': audioBlob.type || 'audio/webm'
-        }
       });
-      
+
       if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`Server error: ${response.status} - ${errorText}`);
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
-      const result = await response.json();
-      console.log('Transcription result:', result);
-      
-      if (result.text) {
-        setTranscript(result.text);
-        setInputText(result.text); // Automatically set the input text to the transcription
-      } else {
-        setTranscript('(No speech detected)');
-      }
+
+      const data = await response.json();
+      setTranscript(data.text);
+      setInputText(data.text); // Set the TTS input to the transcribed text
     } catch (error) {
       console.error('Error processing audio:', error);
-      setError(`Error getting transcription: ${error instanceof Error ? error.message : String(error)}`);
+      setError(String(error));
     } finally {
-      setIsProcessingAudio(false);
+      setIsLoading(false);
     }
   };
 
-  // Generate TTS from input text
   const playTTS = async () => {
+    if (!inputText.trim()) {
+      setError('Please enter some text to convert to speech.');
+      return;
+    }
+
+    setIsLoading(true);
     try {
       setError(null);
-      setIsProcessingTTS(true);
+      console.log("Calling ElevenLabs TTS API with streaming...");
       
-      const textToProcess = inputText.trim();
-      if (!textToProcess) {
-        setError("Please enter some text to convert to speech");
-        return;
+      // Clean up previous audio URL if it exists
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+        setAudioUrl(null);
       }
       
-      console.log(`Sending text to TTS: ${textToProcess.substring(0, 50)}${textToProcess.length > 50 ? '...' : ''}`);
-      
-      const response = await fetch(`${BACKEND_URL}/voice/ai/tts`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          text: textToProcess,
-          use_ssml: useSSML
-        })
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.text();
-        throw new Error(`TTS error: ${response.status} - ${errorData}`);
-      }
-      
-      // Get audio data as blob
-      const audioBlob = await response.blob();
-      
-      // Create URL for the audio blob
-      const audioUrl = URL.createObjectURL(audioBlob);
-      
-      // Set the audio source
+      // Stop any currently playing audio
       if (audioRef.current) {
-        audioRef.current.src = audioUrl;
-        audioRef.current.play();
+        audioRef.current.pause();
+        audioRef.current.src = '';
       }
+
+      // Create MediaSource with appropriate MIME types
+      const mediaSource = new MediaSource();
+      const url = URL.createObjectURL(mediaSource);
+      setAudioUrl(url);
+
+      if (audioRef.current) {
+        audioRef.current.src = url;
+      }
+
+      // Set up SourceBuffer when MediaSource is opened
+      mediaSource.addEventListener('sourceopen', async () => {
+        try {
+          console.log("MediaSource opened, setting up SourceBuffer");
+          
+          // Create SourceBuffer with MP3 MIME type
+          const sourceBuffer = mediaSource.addSourceBuffer('audio/mpeg');
+          
+          // Queue to handle sourceBuffer updates in sequence
+          const bufferQueue: ArrayBuffer[] = [];
+          let updating = false;
+          
+          const processQueue = () => {
+            if (bufferQueue.length > 0 && !updating && mediaSource.readyState !== 'ended') {
+              updating = true;
+              const buffer = bufferQueue.shift();
+              if (buffer) {
+                try {
+                  sourceBuffer.appendBuffer(buffer);
+                } catch (e) {
+                  console.error("Error appending buffer:", e);
+                }
+              }
+            }
+          };
+          
+          sourceBuffer.addEventListener('updateend', () => {
+            updating = false;
+            processQueue();
+          });
+
+          // Make the API request with streaming response
+          const response = await fetch(`${BACKEND_URL}/voice/ai/tts`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              text: inputText,
+            }),
+          });
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            console.error('TTS API Error:', response.status, errorText);
+            throw new Error(`HTTP error! status: ${response.status}. ${errorText}`);
+          }
+
+          // Get a reader for the stream
+          const reader = response.body?.getReader();
+          if (!reader) {
+            throw new Error("Response body is not readable");
+          }
+
+          let receivedLength = 0;
+          let segments = 0;
+          let firstSegment = true;
+
+          // Start playing automatically when we get the first segment
+          const startPlayback = () => {
+            if (audioRef.current && firstSegment) {
+              console.log("Starting playback of streaming audio");
+              audioRef.current.play().catch(e => {
+                console.error("Error playing audio:", e);
+                setError(`Error playing audio: ${e.message}`);
+              });
+              firstSegment = false;
+            }
+          };
+
+          // Process the audio stream
+          while (true) {
+            const { done, value } = await reader.read();
+            
+            if (done) {
+              console.log(`Stream complete. Received ${receivedLength} bytes in ${segments} segments.`);
+              mediaSource.endOfStream();
+              break;
+            }
+            
+            if (value) {
+              segments++;
+              receivedLength += value.length;
+              console.log(`Received segment ${segments}: ${value.length} bytes (total: ${receivedLength})`);
+              
+              // Add the chunk to the queue
+              bufferQueue.push(value.buffer);
+              processQueue();
+              
+              // Start playback after receiving the first segment
+              startPlayback();
+            }
+          }
+        } catch (error) {
+          console.error("MediaSource processing error:", error);
+          setError(String(error));
+        }
+      });
+
     } catch (error) {
-      console.error('Error playing TTS:', error);
-      setError(`Error generating speech: ${error instanceof Error ? error.message : String(error)}`);
+      console.error('Error generating speech:', error);
+      setError(String(error));
     } finally {
-      setIsProcessingTTS(false);
+      setIsLoading(false);
     }
   };
 
-  // Handle template selection
-  const handleTemplateChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const template = event.target.value;
-    setSelectedTemplate(template);
-    
-    // Find the selected template and update the input text
-    if (template) {
-      const selectedTemplate = ssmlTemplates.find(t => t.name === template);
-      if (selectedTemplate) {
-        setInputText(selectedTemplate.ssml);
-        setUseSSML(true);
-      }
+  const handleTemplateChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selectedTemplate = medicalTemplates.find(template => template.label === e.target.value);
+    if (selectedTemplate) {
+      setInputText(selectedTemplate.text);
     }
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Voice Test - AI Components</h1>
-      
-      <div className="mb-6">
-        <h2 className="text-xl font-semibold mb-2">Speech to Text</h2>
-        <div className="flex space-x-4 mb-4">
-          <Button 
-            variant={isRecording ? "destructive" : "default"}
-            onClick={isRecording ? stopRecording : startRecording}
-            disabled={isProcessingAudio}
-          >
-            {isRecording ? 'Stop Recording' : 'Start Recording'}
-          </Button>
-        </div>
-        
-        <div className="space-y-2">
-          <Label htmlFor="transcript">Transcription Result</Label>
-          <Textarea
-            id="transcript"
-            value={transcript}
-            readOnly
-            placeholder="Transcription will appear here..."
-            className="min-h-[100px]"
-          />
-        </div>
-      </div>
-      
-      <div className="mb-6">
-        <h2 className="text-xl font-semibold mb-2">Text to Speech</h2>
-        
-        <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <Switch 
-              id="use-ssml"
-              checked={useSSML}
-              onCheckedChange={setUseSSML}
-            />
-            <Label htmlFor="use-ssml">Use SSML</Label>
-          </div>
-          
-          {useSSML && (
-            <div className="space-y-2">
-              <Label>SSML Templates</Label>
-              <select
-                className="w-full p-2 border rounded-md bg-background"
-                value={selectedTemplate}
-                onChange={handleTemplateChange}
-              >
-                <option value="">Select a template</option>
-                {ssmlTemplates.map(template => (
-                  <option key={template.name} value={template.name}>{template.name}</option>
-                ))}
-              </select>
-            </div>
-          )}
-          
-          <div className="space-y-2">
-            <Label htmlFor="inputText">{useSSML ? 'SSML Text' : 'Input Text'}</Label>
-            <Textarea
-              id="inputText"
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder={useSSML ? "Enter SSML..." : "Enter text to convert to speech..."}
-              className="min-h-[100px]"
-            />
-          </div>
-          
-          <Button 
-            onClick={playTTS}
-            disabled={isProcessingTTS || !inputText.trim()}
-          >
-            Generate Speech
-          </Button>
-          
-          <audio ref={audioRef} controls className="w-full mt-4" />
-        </div>
-      </div>
+    <div className="container mx-auto p-4">
+      <h1 className="text-2xl font-bold mb-6">Voice Test - AI Options</h1>
+      <p className="mb-4 text-gray-600">
+        Test OpenAI Whisper for Speech-to-Text and ElevenLabs for Text-to-Speech APIs.
+      </p>
       
       {error && (
-        <Card className="border-red-200 bg-red-50">
-          <CardContent className="p-4">
-            <p className="text-red-500">{error}</p>
+        <div className="mb-4 p-4 bg-red-100 text-red-700 rounded-md">
+          {error}
+        </div>
+      )}
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* STT Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Speech-to-Text with OpenAI Whisper</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <Button 
+                onClick={isRecording ? stopRecording : startRecording}
+                className="w-full"
+                variant={isRecording ? "destructive" : "default"}
+                disabled={isLoading}
+              >
+                {isLoading ? 'Processing...' : (isRecording ? 'Stop Recording' : 'Start Recording')}
+              </Button>
+              <Textarea
+                value={transcript}
+                readOnly
+                placeholder="Transcribed text will appear here..."
+                className="min-h-[100px]"
+              />
+            </div>
           </CardContent>
         </Card>
-      )}
+
+        {/* TTS Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Text-to-Speech with Nurse Voice</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label>Select a template (optional):</Label>
+                <select 
+                  className="w-full p-2 border rounded-md bg-background" 
+                  onChange={handleTemplateChange}
+                >
+                  <option value="">Choose a template</option>
+                  {medicalTemplates.map((template, index) => (
+                    <option key={index} value={template.label}>
+                      {template.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <Textarea 
+                value={inputText} 
+                onChange={(e) => setInputText(e.target.value)} 
+                placeholder="Enter text to convert to speech..."
+                className="min-h-[100px]"
+              />
+              
+              <Button 
+                onClick={playTTS}
+                className="w-full"
+                variant="default"
+                disabled={isLoading || !inputText.trim()}
+              >
+                {isLoading ? 'Generating...' : 'Generate & Play Speech'}
+              </Button>
+              
+              {audioUrl && (
+                <div className="mt-4">
+                  <audio ref={audioRef} controls src={audioUrl} className="w-full" />
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
-};
-
-export default VoiceTestAI; 
+} 

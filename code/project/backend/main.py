@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.scrape_endpoints.routes import scrape_router
 from api.chat_endpoints.routes import chat_router
 from api.admin_endpoints.routes import admin_router
-from api.voice_endpoints.routes import router as voice_router, cleanup_old_sessions
+from api.voice_endpoints.routes import router as voice_router
 import logging
 import os
 from dotenv import load_dotenv
@@ -164,9 +164,6 @@ async def startup_event():
     logger.info("Starting up the application...")
     asyncio.create_task(check_scheduled_activations())
     logger.info("Started background task for checking scheduled hospital info activations")
-    # Launch the session cleanup task
-    asyncio.create_task(cleanup_old_sessions())
-    logger.info("Started session cleanup background task")
 
 @app.get("/")
 def read_root():
