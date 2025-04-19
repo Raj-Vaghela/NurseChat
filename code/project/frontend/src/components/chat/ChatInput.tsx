@@ -62,7 +62,7 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
           placeholder={isLoading ? "Processing your question..." : "Type your medical question..."}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className={`pr-10 frosted-input focus:border-green-300 focus:ring-green-200 dark:focus:border-green-700 dark:focus:ring-green-800 dark:placeholder-gray-400 ${isLoading ? 'text-gray-500 dark:text-gray-400' : ''}`}
+          className={`pr-10 frosted-input focus:border-green-300/50 focus:ring-green-200/50 dark:focus:border-green-500/30 dark:focus:ring-green-500/20 ${isLoading ? 'text-gray-500 dark:text-gray-400' : ''}`}
           disabled={isLoading}
           autoFocus
           ref={inputRef}

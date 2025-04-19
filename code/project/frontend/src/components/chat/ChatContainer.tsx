@@ -20,6 +20,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import dynamic from 'next/dynamic';
+
+// Dynamically import VoiceInterface with no SSR to avoid hydration issues
+const VoiceInterface = dynamic(
+  () => import('@/app/voice-interface/page'),
+  { ssr: false }
+);
 
 interface Message {
   id: string;
@@ -61,6 +68,7 @@ export function ChatContainer() {
   const [showQuickActions, setShowQuickActions] = useState(true);
   const [draftMessage, setDraftMessage] = useState('');
   const [showSignOutDialog, setShowSignOutDialog] = useState(false);
+  const [interfaceType, setInterfaceType] = useState<"chat" | "voice">("chat");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme } = useTheme();
   const { signOut, user, isAdmin, profile } = useAuth();
@@ -150,34 +158,41 @@ export function ChatContainer() {
 
   return (
     <div className="w-full max-w-3xl relative">
-      <div className="absolute inset-0 bg-gradient-to-br from-green-500/30 via-amber-500/30 to-blue-500/30 dark:from-green-500/20 dark:via-amber-500/10 dark:to-blue-500/20 blur-xl opacity-70 rounded-2xl glow-pulse"></div>
-      <Card className="w-full relative shadow-lg h-[calc(100vh-180px)] flex flex-col overflow-hidden bg-white/20 dark:bg-gray-900/20 backdrop-blur-md border-2 border-white/30 dark:border-gray-700/30 rounded-2xl chat-container-glow">
-        <CardHeader className="py-2 px-4 bg-white/15 dark:bg-gray-800/15">
+      <div className="absolute inset-0 bg-gradient-to-br from-green-500/20 via-amber-500/20 to-blue-500/20 dark:from-green-500/10 dark:via-amber-500/5 dark:to-blue-500/10 blur-xl opacity-70 rounded-2xl glow-pulse"></div>
+      <Card className="w-full relative shadow-lg h-[calc(100vh-180px)] flex flex-col overflow-hidden bg-white/60 dark:bg-gray-900/60 backdrop-blur-lg border border-white/20 dark:border-gray-800/30 rounded-2xl chat-container-glow">
+        <CardHeader className="py-2 px-4 bg-white/30 dark:bg-gray-900/40 backdrop-blur-md">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/40 flex items-center justify-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none" 
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-5 h-5 text-green-500 dark:text-green-400"
-                >
-                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-                  <circle cx="20" cy="10" r="2" />
+            <div />
+            
+            <div className="flex items-center bg-white/20 dark:bg-gray-800/30 rounded-full p-1 shadow-sm">
+              <button
+                onClick={() => setInterfaceType("chat")}
+                className={`px-4 py-1 rounded-full flex items-center gap-2 transition-all ${
+                  interfaceType === "chat" 
+                    ? "bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 shadow-sm" 
+                    : "text-gray-700 dark:text-gray-300 hover:bg-white/30 dark:hover:bg-gray-700/30"
+                }`}
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 9h8m-8 4h4m-8.2 7h16.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20z" 
+                    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-              </div>
-              <div>
-                <h3 className="font-bold text-gray-800 dark:text-gray-100">NurseChat{profile && ` - Hi, ${profile.firstName || profile.fullName.split(' ')[0]}!`}</h3>
-                <div className="flex items-center gap-1">
-                  <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`}></span>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{isConnected ? 'Connected' : 'NurseChat apologizes 😓'}</p>
-                </div>
-              </div>
+                <span className="font-medium text-sm">Chat</span>
+              </button>
+              <button
+                onClick={() => setInterfaceType("voice")}
+                className={`px-4 py-1 rounded-full flex items-center gap-2 transition-all ${
+                  interfaceType === "voice" 
+                    ? "bg-white dark:bg-gray-900 text-green-600 dark:text-green-400 shadow-sm" 
+                    : "text-gray-700 dark:text-gray-300 hover:bg-white/30 dark:hover:bg-gray-700/30"
+                }`}
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 18.5a3 3 0 0 1 3 3v.5H9v-.5a3 3 0 0 1 3-3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <span className="font-medium text-sm">Voice</span>
+              </button>
             </div>
             
             <div className="flex items-center gap-2">
@@ -234,21 +249,57 @@ export function ChatContainer() {
           variant="destructive"
         />
         
-        <CardContent className="px-4 py-2 overflow-y-auto flex-grow">
-          <div className="flex flex-col gap-2">
-            {messages.map((message) => (
-              <ChatMessage
-                key={message.id}
-                message={message.content}
-                isBot={message.isBot}
-                timestamp={message.timestamp}
-              />
-            ))}
-            {isLoading && (
-              <div className="flex w-full justify-start">
-                <div className="flex-shrink-0 mr-3">
-                  <div className="w-8 h-8 rounded-full bg-green-100/70 dark:bg-green-900/40 flex items-center justify-center">
-                    <svg
+        {interfaceType === "chat" ? (
+          <>
+            <CardContent className="px-4 py-2 overflow-y-auto flex-grow">
+              <div className="flex flex-col gap-2">
+                {messages.map((message) => (
+                  <ChatMessage
+                    key={message.id}
+                    message={message.content}
+                    isBot={message.isBot}
+                    timestamp={message.timestamp}
+                  />
+                ))}
+                {isLoading && (
+                  <div className="flex w-full justify-start">
+                    <div className="flex-shrink-0 mr-3">
+                      <div className="w-8 h-8 rounded-full bg-green-100/70 dark:bg-green-900/30 flex items-center justify-center">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="w-5 h-5 text-green-500 dark:text-green-400"
+                        >
+                          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                          <circle cx="20" cy="10" r="2" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-start max-w-[75%]">
+                      <div className="frosted-bubble-green dark:frosted-bubble-green-dark shadow-sm flex items-center space-x-2 py-2">
+                        <div className="typing-animation">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+            </CardContent>
+            {showQuickActions && (
+              <div className="flex gap-3 overflow-x-auto px-3 py-2 border-t border-white/10 dark:border-gray-800/30 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-700 scrollbar-track-transparent pb-3 bg-white/10 dark:bg-gray-900/30">
+                <QuickAction
+                  icon={
+                    <svg 
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
                       fill="none"
@@ -256,97 +307,69 @@ export function ChatContainer() {
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="w-5 h-5 text-green-500 dark:text-green-400"
+                      className="w-4 h-4"
                     >
-                      <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-                      <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-                      <circle cx="20" cy="10" r="2" />
+                      <path d="M21 10H3M21 6H3M21 14H3M21 18H3" />
                     </svg>
-                  </div>
-                </div>
-                <div className="flex flex-col items-start max-w-[75%]">
-                  <div className="frosted-bubble-green dark:frosted-bubble-green-dark shadow-sm flex items-center space-x-2 py-2">
-                    <div className="typing-animation">
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </div>
-                  </div>
-                </div>
+                  }
+                  text="In the hospital, give me the information about ..."
+                  onClick={() => handleQuickAction("In the hospital, give me the information about ")}
+                />
+                <QuickAction
+                  icon={
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-4 h-4"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="8" x2="12" y2="12" />
+                      <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                  }
+                  text="Help me! I think I have ..."
+                  onClick={() => handleQuickAction("Help me! I think I have ")}
+                />
+                <QuickAction
+                  icon={
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-4 h-4"
+                    >
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  }
+                  text="What should I do if I ..."
+                  onClick={() => handleQuickAction("What should I do if I ")}
+                />
               </div>
             )}
-            <div ref={messagesEndRef} />
-          </div>
-        </CardContent>
-        {showQuickActions && (
-          <div className="flex gap-3 overflow-x-auto px-3 py-2 border-t border-white/10 dark:border-gray-700/10 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent pb-3">
-            <QuickAction
-              icon={
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-4 h-4"
-                >
-                  <path d="M21 10H3M21 6H3M21 14H3M21 18H3" />
-                </svg>
-              }
-              text="In the hospital, give me the information about ..."
-              onClick={() => handleQuickAction("In the hospital, give me the information about ")}
-            />
-            <QuickAction
-              icon={
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-4 h-4"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="12" y1="8" x2="12" y2="12" />
-                  <line x1="12" y1="16" x2="12.01" y2="16" />
-                </svg>
-              }
-              text="Help me! I think I have ..."
-              onClick={() => handleQuickAction("Help me! I think I have ")}
-            />
-            <QuickAction
-              icon={
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-4 h-4"
-                >
-                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="12" y1="17" x2="12.01" y2="17" />
-                </svg>
-              }
-              text="What should I do if I ..."
-              onClick={() => handleQuickAction("What should I do if I ")}
-            />
+            <CardFooter className="p-2 border-t border-white/10 dark:border-gray-800/30 bg-white/20 dark:bg-gray-900/40">
+              <ChatInput 
+                onSendMessage={handleSendMessage} 
+                isLoading={isLoading} 
+                draftMessage={draftMessage}
+              />
+            </CardFooter>
+          </>
+        ) : (
+          <div className="flex-1 overflow-hidden flex flex-col">
+            <VoiceInterface embedded={true} />
           </div>
         )}
-        <CardFooter className="p-2 border-t border-white/10 dark:border-gray-700/10">
-          <ChatInput 
-            onSendMessage={handleSendMessage} 
-            isLoading={isLoading} 
-            draftMessage={draftMessage}
-          />
-        </CardFooter>
       </Card>
     </div>
   );

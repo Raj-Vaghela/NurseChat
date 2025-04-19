@@ -34,7 +34,7 @@ export function ChatMessage({ message, isBot, timestamp }: ChatMessageProps) {
       )}
       <div className={`flex flex-col ${isBot ? 'items-start' : 'items-end'} max-w-[75%]`}>
         <div className={`${isBot ? 'frosted-bubble-green dark:frosted-bubble-green-dark' : 'frosted-bubble-blue dark:frosted-bubble-blue-dark'} shadow-sm`}>
-          <p className="text-sm text-gray-800 dark:text-gray-200">{message}</p>
+          <p className="text-sm">{message}</p>
         </div>
         {timestamp && (
           <span className="text-xs text-gray-500 dark:text-gray-400 mt-1 px-1">

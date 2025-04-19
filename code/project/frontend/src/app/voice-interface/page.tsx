@@ -9,12 +9,19 @@ import { v4 as uuidv4 } from 'uuid';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
 
-export default function VoiceInterface() {
+interface VoiceInterfaceProps {
+  embedded?: boolean;
+}
+
+export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps) {
   // Recording state
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  // Microphone permission state
+  const [micPermission, setMicPermission] = useState<"prompt" | "granted" | "denied">("prompt");
   
   // Audio processing
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -36,6 +43,29 @@ export default function VoiceInterface() {
   
   // Session management
   const sessionIdRef = useRef<string>(uuidv4());
+  
+  // Request microphone permission when component mounts
+  useEffect(() => {
+    const checkMicrophonePermission = async () => {
+      try {
+        // This will trigger the browser permission prompt
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        
+        // If we get here, permission is granted
+        setMicPermission("granted");
+        
+        // Clean up the stream since we're not using it yet
+        stream.getTracks().forEach(track => track.stop());
+      } catch (err) {
+        console.error("Microphone permission error:", err);
+        setMicPermission("denied");
+        setError("Microphone access is required for voice interaction. Please allow microphone access and reload the page.");
+      }
+    };
+    
+    // Check for permission when the component loads
+    checkMicrophonePermission();
+  }, []);
   
   // Initialize with welcome message
   useEffect(() => {
@@ -220,9 +250,24 @@ export default function VoiceInterface() {
     }
   };
   
+  // Set error with auto-clear timer
+  const setErrorWithTimeout = (errorMessage: string) => {
+    setError(errorMessage);
+    // Clear error after 5 seconds
+    setTimeout(() => {
+      setError(null);
+    }, 5000);
+  };
+  
   // Start recording
   const startRecording = async () => {
     try {
+      // Check if microphone permission is denied
+      if (micPermission === "denied") {
+        setError("Microphone access is required. Please allow microphone access in your browser settings and reload the page.");
+        return;
+      }
+      
       setError(null);
       setTranscript('');
       setResponseText('');
@@ -235,9 +280,15 @@ export default function VoiceInterface() {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       
+      // If we get here, permission is granted
+      setMicPermission("granted");
+      
       const mediaRecorder = new MediaRecorder(stream);
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
+      
+      // Track recording duration to detect too-short recordings
+      const recordingStartTime = Date.now();
       
       mediaRecorder.ondataavailable = (event) => {
         if (event.data.size > 0) {
@@ -252,9 +303,22 @@ export default function VoiceInterface() {
         // Process recorded audio
         const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
         
+        // Calculate recording duration
+        const recordingDuration = Date.now() - recordingStartTime;
+        
+        // Check if recording was extremely short (likely an accidental click)
+        if (recordingDuration < 300) {
+          setErrorWithTimeout("Your recording was too short. Please record for a longer duration.");
+          // Release microphone access
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        
         // Only process if there's actual audio data
         if (audioBlob.size > 0) {
           await processAudio(audioBlob);
+        } else {
+          setErrorWithTimeout("No audio was recorded. Please make sure your microphone is working and try again.");
         }
         
         // Release microphone access
@@ -296,6 +360,12 @@ export default function VoiceInterface() {
   const processAudio = async (audioBlob: Blob) => {
     setIsProcessing(true);
     try {
+      // Check if the audio is too short (less than 0.1 seconds)
+      if (audioBlob.size < 1000) {
+        setErrorWithTimeout("Audio recording is too short. Please record for longer.");
+        return;
+      }
+      
       // Send to OpenAI Whisper for transcription
       const response = await fetch(`${BACKEND_URL}/voice/ai/stt`, {
         method: 'POST',
@@ -303,7 +373,14 @@ export default function VoiceInterface() {
       });
       
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorData = await response.json().catch(() => null);
+        // Check for specific error types
+        if (response.status === 400 && errorData?.error?.code === 'audio_too_short') {
+          setErrorWithTimeout("Your recording was too short. Please record for longer and speak clearly.");
+          return;
+        } else {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
       }
       
       const data = await response.json();
@@ -564,204 +641,272 @@ export default function VoiceInterface() {
   }, [handleScroll]);
   
   return (
-    <div className="flex flex-col justify-center items-center min-h-screen overflow-auto text-gray-800 dark:text-white">
-      {/* Main frosted glass container - similar to chat interface */}
-      <div className="w-full max-w-6xl mx-auto my-8 rounded-2xl overflow-hidden backdrop-blur-lg bg-white/60 dark:bg-gray-900/60 border border-white/20 dark:border-gray-800/30 shadow-xl">
-        {/* Centered content with frosted glass effect */}
-        <div 
-          className="w-full mx-auto flex flex-col items-center justify-center relative p-8"
-          style={{
-            minHeight: "80vh"
-          }}
-        >
-          {error && (
-            <motion.div 
-              initial={{ opacity: 0, y: -10 }}
+    <div className={`flex flex-col justify-center items-center ${embedded ? 'h-full pt-2' : 'min-h-screen'} overflow-auto text-gray-800 dark:text-white`}>
+      {/* Main container when not embedded - provides backdrop and styling */}
+      {!embedded ? (
+        <div className="w-full max-w-6xl mx-auto my-8 rounded-2xl overflow-hidden backdrop-blur-lg bg-white/60 dark:bg-gray-900/60 border border-white/20 dark:border-gray-800/30 shadow-xl">
+          {/* Centered content with frosted glass effect */}
+          <div 
+            className="w-full mx-auto flex flex-col items-center justify-center relative p-8"
+            style={{
+              minHeight: "80vh"
+            }}
+          >
+            {error && (
+              <motion.div 
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="absolute top-8 left-0 right-0 mx-auto w-full max-w-md p-3 bg-red-100/80 backdrop-blur-sm border border-red-400 text-red-700 rounded-md dark:bg-red-900/30 dark:text-red-400 dark:border-red-800"
+              >
+                {error}
+              </motion.div>
+            )}
+            
+            {/* Logo and Title */}
+            <motion.div
+              className="flex items-center gap-2 mb-10"
+              initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute top-8 left-0 right-0 mx-auto w-full max-w-md p-3 bg-red-100/80 backdrop-blur-sm border border-red-400 text-red-700 rounded-md dark:bg-red-900/30 dark:text-red-400 dark:border-red-800"
+              transition={{ duration: 0.5 }}
             >
-              {error}
+              <div className="text-[#00c853]">
+                <Stethoscope className="h-9 w-9" strokeWidth={2} />
+              </div>
+              <h1 className="text-4xl font-bold text-black dark:text-white">
+                NurseChat
+              </h1>
+            </motion.div>
+            
+            {/* Voice interface content */}
+            {renderVoiceInterfaceContent()}
+          </div>
+        </div>
+      ) : (
+        /* Direct content when embedded */
+        renderVoiceInterfaceContent()
+      )}
+      
+      {/* Hidden Audio Element */}
+      <audio ref={audioRef} className="hidden" />
+    </div>
+  );
+  
+  // Helper function to render the voice interface content
+  function renderVoiceInterfaceContent() {
+    // Show microphone permission prompt if needed
+    if (micPermission === "prompt") {
+      return (
+        <div className="flex flex-col items-center justify-center flex-1 w-full max-w-2xl">
+          <div className="text-center p-4 bg-blue-100/80 dark:bg-blue-900/30 backdrop-blur-sm border border-blue-400 dark:border-blue-800 rounded-lg shadow-lg">
+            <svg className="mx-auto w-16 h-16 text-blue-500 mb-4 animate-pulse" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 18.5a3 3 0 0 1 3 3v.5H9v-.5a3 3 0 0 1 3-3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <h3 className="text-xl font-semibold text-blue-700 dark:text-blue-400 mb-2">Requesting Microphone Access</h3>
+            <p className="text-gray-700 dark:text-gray-300 mb-4">
+              Please allow microphone access when prompted by your browser to use the voice interface.
+            </p>
+            <div className="flex space-x-2 justify-center">
+              <div className="h-2 w-2 bg-blue-500 rounded-full animate-bounce"></div>
+              <div className="h-2 w-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+              <div className="h-2 w-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    if (micPermission === "denied") {
+      return (
+        <div className="flex flex-col items-center justify-center flex-1 w-full max-w-2xl">
+          <div className="text-center p-4 bg-red-100/80 dark:bg-red-900/30 backdrop-blur-sm border border-red-400 dark:border-red-800 rounded-lg shadow-lg">
+            <svg className="mx-auto w-16 h-16 text-red-500 mb-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 18.5a3 3 0 0 1 3 3v.5H9v-.5a3 3 0 0 1 3-3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M2 2L22 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <h3 className="text-xl font-semibold text-red-700 dark:text-red-400 mb-2">Microphone Access Required</h3>
+            <p className="text-gray-700 dark:text-gray-300 mb-4">
+              Voice interface requires microphone access to function. Please allow access in your browser settings and reload the page.
+            </p>
+            <div className="flex justify-center gap-4">
+              <button
+                onClick={() => window.location.reload()}
+                className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-md transition-colors"
+              >
+                Reload Page
+              </button>
+              <a
+                href="https://support.google.com/chrome/answer/2693767?hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-md transition-colors"
+              >
+                Help
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    return (
+      <div className="flex flex-col items-center justify-center flex-1 w-full max-w-2xl">
+        {error && embedded && (
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="w-full max-w-md p-3 mb-4 bg-red-100/80 backdrop-blur-sm border border-red-400 text-red-700 rounded-md dark:bg-red-900/30 dark:text-red-400 dark:border-red-800"
+          >
+            {error}
+          </motion.div>
+        )}
+        
+        {/* Messages display with focused scrolling */}
+        <div 
+          ref={chatContainerRef}
+          className={`w-full mb-auto overflow-hidden ${embedded ? 'px-6' : 'px-10'} relative cursor-ns-resize`}
+          style={{ height: embedded ? '360px' : '480px' }}
+        >
+          <div 
+            ref={messageListRef}
+            className="absolute left-0 right-0 transition-transform duration-500 ease-out px-8 overflow-y-auto overflow-x-hidden h-full"
+            style={{ width: 'calc(100% - 16px)', margin: '0 auto' }}
+          >
+            {/* Placeholder message when loading (before welcome message is added) */}
+            {messages.length === 0 && (
+              <div className="text-center text-gray-500 mt-20 mb-4">
+                <p>Loading...</p>
+              </div>
+            )}
+            
+            {/* Map through messages and display them */}
+            {messages.map((message, index) => (
+              <motion.div
+                key={index}
+                ref={el => messageRefs.current[index] = el}
+                className="flex my-3"
+                style={{ justifyContent: message.isUser ? 'flex-end' : 'flex-start' }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ 
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 20,
+                  duration: 0.3
+                }}
+              >
+                <div 
+                  className={`${isFocused ? 'z-10' : 'z-0'}`}
+                  style={{
+                    transform: `scale(${scale})`,
+                    transformOrigin: message.isUser ? 'right bottom' : 'left bottom',
+                    opacity: index === messages.length - 1 && isPlaying ? 0.7 : 1
+                  }}
+                >
+                  <div 
+                    className={`max-w-[85%] frosted-bubble-${message.isUser ? 'blue' : 'green'} ${
+                      darkMode ? `frosted-bubble-${message.isUser ? 'blue' : 'green'}-dark` : ''
+                    } relative inline-block px-4 py-2 rounded-2xl text-sm md:text-base`}
+                  >
+                    {message.message}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+            <div ref={messagesEndRef} className="h-0" />
+          </div>
+        </div>
+        
+        {/* Visual separator */}
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-teal-500/50 dark:via-teal-400/40 to-transparent my-2 shadow-sm"></div>
+        
+        {/* Center section with mic button */}
+        <div className={`flex flex-col items-center justify-center ${embedded ? 'mb-2 py-2' : 'mb-4 py-3'}`}>
+          {/* Subtitle when not recording */}
+          {!isRecording && !isProcessing && !isPlaying && (
+            <motion.h2 
+              className={`${embedded ? 'text-base' : 'text-lg'} text-gray-600 dark:text-blue-200 mb-2 drop-shadow text-center`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              Click to start recording
+            </motion.h2>
+          )}
+          
+          {/* Status text when recording/processing */}
+          {(isRecording || isProcessing || isPlaying) && (
+            <motion.div 
+              className={`${embedded ? 'text-sm' : 'text-base'} text-teal-600 dark:text-teal-300 mb-2 flex items-center justify-center drop-shadow`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              {isRecording && (
+                <>
+                  <Circle className="h-2 w-2 fill-red-500 text-red-500 mr-2 animate-pulse" />
+                  Recording... Click to stop
+                </>
+              )}
+              {isProcessing && "Processing..."}
+              {isPlaying && (
+                <>
+                  <Volume2 className="h-3 w-3 mr-2 text-teal-500 animate-pulse" />
+                  Speaking...
+                </>
+              )}
             </motion.div>
           )}
           
-          {/* Logo and Title */}
-          <motion.div
-            className="flex items-center gap-2 mb-10"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="text-[#00c853]">
-              <Stethoscope className="h-9 w-9" strokeWidth={2} />
-            </div>
-            <h1 className="text-4xl font-bold text-black dark:text-white">
-              NurseChat
-            </h1>
-          </motion.div>
-          
-          <div className="flex flex-col items-center justify-center flex-1 w-full max-w-2xl">
-            {/* Messages display with focused scrolling */}
-            <div 
-              ref={chatContainerRef}
-              className="w-full mb-auto overflow-hidden px-4 relative cursor-ns-resize"
-              style={{ height: '300px' }}
+          {/* Recording guidance notification when error contains specific message */}
+          {error && error.includes("too short") && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className={`absolute ${embedded ? 'bottom-16' : 'bottom-24'} left-0 right-0 mx-auto w-80 p-3 bg-amber-100 dark:bg-amber-900/80 backdrop-blur-sm text-amber-800 dark:text-amber-200 rounded-lg border border-amber-300 dark:border-amber-800 text-center font-medium shadow-lg`}
             >
-              <div 
-                ref={messageListRef}
-                className="absolute left-0 w-full transition-transform duration-700 ease-out"
-                style={{ transform: `translateY(${listTranslateY}px)` }}
-              >
-                {/* Placeholder message when loading (before welcome message is added) */}
-                {messages.length === 0 && (
-                  <div className="flex justify-center py-10">
-                    <div className="animate-pulse flex space-x-4">
-                      <div className="rounded-full bg-teal-200/30 dark:bg-teal-900/30 h-10 w-10"></div>
-                      <div className="flex-1 space-y-2 py-1 max-w-[70%]">
-                        <div className="h-2 bg-teal-200/30 dark:bg-teal-900/30 rounded"></div>
-                        <div className="h-2 bg-teal-200/30 dark:bg-teal-900/30 rounded w-3/4"></div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                
-                {/* All conversation messages with focused effect */}
-                {messages.length > 0 && messages.map((message, index) => {
-                  const isFocused = index === currentFocusIndex;
-                  const scale = isFocused ? 1 : 0.85;
-                  const opacity = isFocused ? 1 : 0.4;
-                  
-                  // Calculate distance from focus to adjust blur and opacity
-                  const distance = Math.abs(index - currentFocusIndex);
-                  const blurAmount = distance * 1; // px of blur per message away from focus
-                  const extraOpacity = Math.max(0, 1 - (distance * 0.25)); // More fade for farther messages
-                  
-                  return (
-                    <div
-                      key={index}
-                      ref={el => messageRefs.current[index] = el}
-                      className="my-4"
-                    >
-                      <div 
-                        className={`flex ${message.isUser ? 'justify-end' : 'justify-start'} ${isFocused ? 'z-10' : 'z-0'}`}
-                        style={{
-                          transform: `scale(${scale})`,
-                          opacity: isFocused ? 1 : (opacity * extraOpacity),
-                          transition: 'transform 700ms ease-out, opacity 700ms ease-out, filter 700ms ease-out',
-                          transformOrigin: message.isUser ? 'right center' : 'left center',
-                          filter: isFocused ? 'none' : `blur(${blurAmount}px)`
-                        }}
-                      >
-                        {!message.isUser && (
-                          <div className={`
-                            max-w-[80%] rounded-xl py-3 px-5 shadow-md
-                            ${isFocused ? 
-                              'bg-white/90 dark:bg-gray-800/90 border-2 border-teal-200/50 dark:border-teal-900/50' : 
-                              'bg-white/60 dark:bg-gray-800/60 border border-gray-200/30 dark:border-gray-700/30'}
-                            backdrop-blur-sm
-                          `}>
-                            <div className="flex items-center gap-3 mb-1">
-                              <div className="flex-shrink-0 h-6 w-6 bg-teal-100 dark:bg-teal-900 rounded-full flex items-center justify-center">
-                                <MessageSquare size={12} className="text-teal-600 dark:text-teal-400" />
-                              </div>
-                              <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                NurseChat
-                              </p>
-                            </div>
-                            <p className={`text-sm ${isFocused ? 'text-gray-900 dark:text-white' : 'text-gray-700 dark:text-gray-300'}`}>
-                              {message.text}
-                            </p>
-                          </div>
-                        )}
-                        
-                        {message.isUser && (
-                          <div className={`
-                            max-w-[80%] rounded-xl py-3 px-5 shadow-md
-                            ${isFocused ? 
-                              'bg-blue-500/90 dark:bg-blue-600/90 border-2 border-blue-300/50 dark:border-blue-900/50' : 
-                              'bg-blue-500/70 dark:bg-blue-600/70 border border-blue-400/30 dark:border-blue-700/30'}
-                            backdrop-blur-sm
-                          `}>
-                            <div className="flex items-center gap-3 mb-1 justify-end">
-                              <p className="text-xs font-medium text-blue-100">
-                                You
-                              </p>
-                              <div className="flex-shrink-0 h-6 w-6 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-                                <User size={12} className="text-blue-600 dark:text-blue-400" />
-                              </div>
-                            </div>
-                            <p className="text-sm text-white">
-                              {message.text}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-                <div ref={messagesEndRef} className="h-0" />
+              <div className="flex items-center justify-center mb-1">
+                <Circle className="h-3 w-3 mr-2 text-amber-500" />
+                <span className="font-semibold">Recording Too Short</span>
               </div>
-            </div>
-            
-            {/* Visual separator */}
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-teal-500/50 dark:via-teal-400/40 to-transparent my-8 shadow-sm"></div>
-            
-            {/* Center section with mic button */}
-            <div className="flex-1 flex flex-col items-center justify-center mt-auto">
-              {/* Subtitle when not recording */}
-              {!isRecording && !isProcessing && !isPlaying && (
-                <motion.h2 
-                  className="text-2xl text-gray-600 dark:text-blue-200 mb-16 drop-shadow"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  Press and hold to speak
-                </motion.h2>
+              <p className="text-xs">
+                Please record for at least a second to ensure your message is captured.
+              </p>
+            </motion.div>
+          )}
+          
+          {/* Frosted glass background for button with concentric circles */}
+          <div className="flex items-center justify-center mt-0">
+            <div className="relative">
+              {/* Concentric circles - only visible when recording */}
+              {isRecording && (
+                <>
+                  <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ${embedded ? 'w-[90px] h-[90px]' : 'w-[110px] h-[110px]'} bg-red-500/20 dark:bg-red-500/15 animate-pulse-fast`}></div>
+                  <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ${embedded ? 'w-[70px] h-[70px]' : 'w-[90px] h-[90px]'} bg-red-500/30 dark:bg-red-500/25 animate-spin-slow`}></div>
+                </>
               )}
-              
-              {/* Status text when recording/processing */}
-              {(isRecording || isProcessing || isPlaying) && (
-                <motion.div 
-                  className="text-xl text-teal-600 dark:text-teal-300 mb-16 flex items-center drop-shadow"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                >
-                  {isRecording && (
-                    <>
-                      <Circle className="h-3 w-3 fill-red-500 text-red-500 mr-2 animate-pulse" />
-                      Recording...
-                    </>
-                  )}
-                  {isProcessing && "Processing..."}
-                  {isPlaying && (
-                    <>
-                      <Volume2 className="h-4 w-4 mr-2 text-teal-500 animate-pulse" />
-                      Speaking...
-                    </>
-                  )}
-                </motion.div>
-              )}
-              
-              {/* Frosted glass background for button */}
-              <div className="rounded-full p-1 bg-white/30 dark:bg-gray-900/30 backdrop-blur-md">
+              <div className="rounded-full p-1 bg-white/30 dark:bg-gray-900/30 backdrop-blur-md relative z-10">
                 {/* Large centered microphone button */}
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onMouseDown={!isProcessing ? startRecording : undefined}
-                    onMouseUp={!isProcessing ? stopRecording : undefined}
-                    onMouseLeave={isRecording ? stopRecording : undefined}
-                    onTouchStart={!isProcessing ? startRecording : undefined}
-                    onTouchEnd={!isProcessing ? stopRecording : undefined}
+                    onClick={() => {
+                      if (isRecording) {
+                        stopRecording();
+                      } else if (!isProcessing) {
+                        startRecording();
+                      }
+                    }}
                     disabled={isProcessing}
-                    className={`rounded-full p-12 ${
+                    className={`rounded-full p-3 ${
                       isRecording 
-                        ? 'bg-red-500/90 hover:bg-red-600/90' 
-                        : 'bg-teal-500/90 hover:bg-teal-600/90 dark:bg-teal-600/90 dark:hover:bg-teal-700/90'
-                    } shadow-lg shadow-teal-500/30 flex items-center justify-center backdrop-blur-sm select-none touch-none`}
-                    style={{ width: '120px', height: '120px' }}
+                        ? 'bg-red-500 hover:bg-red-600 text-white' 
+                        : 'bg-teal-500 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 text-white'
+                    } shadow-lg flex items-center justify-center border-0 select-none touch-none`}
+                    style={{ width: embedded ? '60px' : '70px', height: embedded ? '60px' : '70px' }}
                   >
                     <AnimatePresence mode="wait">
                       {isRecording ? (
@@ -772,7 +917,7 @@ export default function VoiceInterface() {
                           exit={{ scale: 0, rotate: 360 }}
                           transition={{ duration: 0.2 }}
                         >
-                          <Mic className="animate-pulse" size={40} />
+                          <Mic className="animate-pulse" size={embedded ? 30 : 36} />
                         </motion.div>
                       ) : (
                         <motion.div
@@ -782,41 +927,38 @@ export default function VoiceInterface() {
                           exit={{ scale: 0, rotate: -360 }}
                           transition={{ duration: 0.2 }}
                         >
-                          <Mic size={40} />
+                          <Mic size={embedded ? 30 : 36} />
                         </motion.div>
                       )}
                     </AnimatePresence>
                   </Button>
                 </motion.div>
               </div>
-              
-              {/* Audio visualizer (only visible when recording) */}
-              {isRecording && (
-                <motion.div 
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="w-80 h-80 absolute -z-10"
-                  style={{ 
-                    top: '50%', 
-                    left: '50%', 
-                    transform: 'translate(-50%, -50%)' 
-                  }}
-                >
-                  <canvas 
-                    ref={canvasRef} 
-                    className="w-full h-full" 
-                    width={400} 
-                    height={400}
-                  />
-                </motion.div>
-              )}
             </div>
           </div>
+          
+          {/* Audio visualizer (only visible when recording) */}
+          {isRecording && (
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className={`${embedded ? 'w-64 h-64' : 'w-80 h-80'} absolute -z-10`}
+              style={{ 
+                top: '50%', 
+                left: '50%', 
+                transform: 'translate(-50%, -50%)' 
+              }}
+            >
+              <canvas 
+                ref={canvasRef} 
+                className="w-full h-full" 
+                width={400} 
+                height={400}
+              />
+            </motion.div>
+          )}
         </div>
       </div>
-      
-      {/* Hidden Audio Element */}
-      <audio ref={audioRef} className="hidden" />
-    </div>
-  );
+    );
+  }
 } 
