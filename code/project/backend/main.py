@@ -4,6 +4,7 @@ from api.scrape_endpoints.routes import scrape_router
 from api.chat_endpoints.routes import chat_router
 from api.admin_endpoints.routes import admin_router
 from api.voice_endpoints.routes import router as voice_router
+from api.ocr_endpoints.mistral_ocr import router as ocr_router
 import logging
 import os
 from dotenv import load_dotenv
@@ -74,6 +75,7 @@ app.include_router(scrape_router, prefix="/scrape")
 app.include_router(chat_router, prefix="/ai")
 app.include_router(admin_router, prefix="/admin")
 app.include_router(voice_router, prefix="/voice", tags=["voice"])
+app.include_router(ocr_router, prefix="/ocr", tags=["ocr"])
 
 # Background task to check for scheduled hospital info activations
 async def check_scheduled_activations():
