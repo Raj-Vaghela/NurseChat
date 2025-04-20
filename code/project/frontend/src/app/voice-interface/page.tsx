@@ -13,12 +13,101 @@ interface VoiceInterfaceProps {
   embedded?: boolean;
 }
 
+// Function to format timestamp for display
+const formatTime = (timestamp: string) => {
+  const date = new Date(timestamp);
+  // Format as hour:minute AM/PM
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+};
+
 export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps) {
   // Recording state
   const [isRecording, setIsRecording] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  // Transcript and response
+  const [transcript, setTranscript] = useState('');
+  const [responseText, setResponseText] = useState('');
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [messages, setMessages] = useState<Array<{message: string, isUser: boolean, timestamp: string}>>([]);
+  const [pendingResponse, setPendingResponse] = useState<string | null>(null);
+  
+  // Error handling
+  const [hasError, setHasError] = useState(false);
+  
+  // Set error with auto-clear timer
+  const setErrorWithTimeout = (errorMessage: string) => {
+    setError(errorMessage);
+    // Clear error after 5 seconds
+    setTimeout(() => {
+      setError(null);
+    }, 5000);
+  };
+  
+  // Global error handler to catch unhandled errors
+  useEffect(() => {
+    const handleGlobalError = (event: ErrorEvent) => {
+      console.error("Global error caught:", event.error);
+      
+      // Handle specific MediaSource errors
+      if (event.error?.message?.includes("SourceBuffer") || 
+          event.error?.message?.includes("MediaSource") ||
+          event.error?.name === "InvalidStateError") {
+        event.preventDefault();
+        
+        // Only setError for media errors if we're currently playing audio
+        if (isPlaying) {
+          setHasError(true);
+          // Don't show technical errors to users - use friendly message
+          setErrorWithTimeout("There was an issue with audio playback. The message will still be displayed.");
+          
+          // If there's a pending response, still show it
+          if (pendingResponse) {
+            setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+            setPendingResponse(null);
+          }
+          
+          // Stop playing state
+          setIsPlaying(false);
+        }
+      }
+      
+      return false;
+    };
+    
+    window.addEventListener('error', handleGlobalError);
+    
+    return () => {
+      window.removeEventListener('error', handleGlobalError);
+    };
+  }, [isPlaying, pendingResponse]);
+  
+  // Dark mode detection
+  const [darkMode, setDarkMode] = useState(false);
+  
+  // Check for dark mode on mount and when theme changes
+  useEffect(() => {
+    const isDarkMode = document.documentElement.classList.contains('dark');
+    setDarkMode(isDarkMode);
+    
+    // Setup observer for theme changes
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.attributeName === 'class') {
+          const isDarkMode = document.documentElement.classList.contains('dark');
+          setDarkMode(isDarkMode);
+        }
+      });
+    });
+    
+    observer.observe(document.documentElement, { attributes: true });
+    
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
   
   // Microphone permission state
   const [micPermission, setMicPermission] = useState<"prompt" | "granted" | "denied">("prompt");
@@ -27,13 +116,6 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  
-  // Transcript and response
-  const [transcript, setTranscript] = useState('');
-  const [responseText, setResponseText] = useState('');
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
-  const [messages, setMessages] = useState<Array<{text: string, isUser: boolean}>>([]);
-  const [pendingResponse, setPendingResponse] = useState<string | null>(null);
   
   // Focus scrolling state
   const [currentFocusIndex, setCurrentFocusIndex] = useState(0);
@@ -71,8 +153,9 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
   useEffect(() => {
     if (messages.length === 0) {
       setMessages([{
-        text: "Hello! I'm NurseChat. How are you feeling today?",
-        isUser: false
+        message: "Hello! I'm NurseChat. How are you feeling today?",
+        isUser: false,
+        timestamp: new Date().toISOString()
       }]);
     }
   }, []);
@@ -108,43 +191,107 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
     };
   }, [audioUrl]);
   
-  // Scroll to the bottom of messages
+  // Scroll to the bottom of messages when they update
   useEffect(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-    
     // Set focus to the newest message when messages are updated
     if (messages.length > 0) {
-      setCurrentFocusIndex(messages.length - 1);
+      // Short delay to allow for element creation
+      setTimeout(() => {
+        setCurrentFocusIndex(messages.length - 1);
+      }, 100);
     }
-  }, [messages]);
+  }, [messages.length]);
+  
+  // Handle keyboard navigation through messages
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setCurrentFocusIndex(prev => Math.max(prev - 1, 0));
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setCurrentFocusIndex(prev => Math.min(prev + 1, messages.length - 1));
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [messages.length]);
   
   // Update playing state when audio ends
   useEffect(() => {
     const audioElement = audioRef.current;
+    let playTimeout: NodeJS.Timeout | null = null;
     
     const handleEnded = () => {
+      console.log("Audio playback ended");
       setIsPlaying(false);
-    };
-    
-    const handlePlay = () => {
-      setIsPlaying(true);
-      // When audio starts playing, show the response text
-      if (pendingResponse) {
-        setMessages(prev => [...prev, { text: pendingResponse, isUser: false }]);
-        setPendingResponse(null);
+      // Auto-focus on the newest message when speaking ends
+      if (messages.length > 0) {
+        setCurrentFocusIndex(messages.length - 1);
+      }
+      if (playTimeout) {
+        clearTimeout(playTimeout);
+        playTimeout = null;
       }
     };
     
+    const handlePlay = () => {
+      console.log("Audio playback started");
+      // Ensure playback rate is set to slow down speech
+      if (audioRef.current) {
+        audioRef.current.playbackRate = 0.97;
+      }
+      
+      setIsPlaying(true);
+      // When audio starts playing, show the response text
+      if (pendingResponse) {
+        setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+        setPendingResponse(null);
+      }
+      
+      // Set a safety timeout - if audio is playing for more than 30 seconds,
+      // assume something went wrong and reset the state
+      if (playTimeout) clearTimeout(playTimeout);
+      playTimeout = setTimeout(() => {
+        console.warn("Audio playback timeout reached - forcing reset");
+        setIsPlaying(false);
+        // Ensure the message is displayed
+        if (pendingResponse) {
+          setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+          setPendingResponse(null);
+        }
+      }, 30000);
+    };
+    
     const handlePause = () => {
+      console.log("Audio playback paused");
       setIsPlaying(false);
+      if (playTimeout) {
+        clearTimeout(playTimeout);
+        playTimeout = null;
+      }
+    };
+    
+    const handleError = () => {
+      console.error("Audio playback error");
+      setIsPlaying(false);
+      if (playTimeout) {
+        clearTimeout(playTimeout);
+        playTimeout = null;
+      }
+      // Ensure the message is displayed
+      if (pendingResponse) {
+        setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+        setPendingResponse(null);
+      }
     };
     
     if (audioElement) {
       audioElement.addEventListener('ended', handleEnded);
       audioElement.addEventListener('play', handlePlay);
       audioElement.addEventListener('pause', handlePause);
+      audioElement.addEventListener('error', handleError);
     }
     
     return () => {
@@ -152,9 +299,13 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
         audioElement.removeEventListener('ended', handleEnded);
         audioElement.removeEventListener('play', handlePlay);
         audioElement.removeEventListener('pause', handlePause);
+        audioElement.removeEventListener('error', handleError);
+      }
+      if (playTimeout) {
+        clearTimeout(playTimeout);
       }
     };
-  }, [audioRef.current, pendingResponse]);
+  }, [messages, pendingResponse]);
   
   // Set up audio visualizer
   const setupVisualizer = (stream: MediaStream) => {
@@ -250,14 +401,18 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
     }
   };
   
-  // Set error with auto-clear timer
-  const setErrorWithTimeout = (errorMessage: string) => {
-    setError(errorMessage);
-    // Clear error after 5 seconds
-    setTimeout(() => {
-      setError(null);
-    }, 5000);
-  };
+  // Reset isPlaying after audio finishes or on any error
+  useEffect(() => {
+    if (!isProcessing && !pendingResponse) {
+      // If processing completed and no pending response, ensure isPlaying is reset
+      if (isPlaying) {
+        setTimeout(() => {
+          console.log("Safety reset of isPlaying after processing");
+          setIsPlaying(false);
+        }, 500);
+      }
+    }
+  }, [isProcessing, pendingResponse, isPlaying]);
   
   // Start recording
   const startRecording = async () => {
@@ -388,7 +543,7 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
       setTranscript(transcriptText);
       
       // Add user message to chat
-      setMessages(prev => [...prev, { text: transcriptText, isUser: true }]);
+      setMessages(prev => [...prev, { message: transcriptText, isUser: true, timestamp: new Date().toISOString() }]);
       
       // Send the transcribed text to the AI chat endpoint
       const aiResponse = await getAIResponse(transcriptText);
@@ -402,10 +557,11 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
       await generateSpeech(aiResponse);
     } catch (error) {
       console.error('Error processing audio:', error);
-      setError(String(error));
+      setErrorWithTimeout(String(error));
+      setIsPlaying(false);
       // If there's an error, still show the message
       if (pendingResponse) {
-        setMessages(prev => [...prev, { text: pendingResponse, isUser: false }]);
+        setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
         setPendingResponse(null);
       }
     } finally {
@@ -454,7 +610,11 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ 
+          text,
+          // Slow down the speech rate by 3%
+          speech_rate: 0.97
+        }),
       });
       
       if (!response.ok) {
@@ -470,8 +630,21 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
         audioRef.current.src = url;
       }
       
+      // Set a timeout to handle cases where sourceopen never fires
+      const sourceOpenTimeout = setTimeout(() => {
+        // Display message even if audio fails
+        if (pendingResponse) {
+          setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+          setPendingResponse(null);
+        }
+        throw new Error("MediaSource took too long to open");
+      }, 5000);
+      
       // Set up MediaSource buffer when opened
       mediaSource.addEventListener('sourceopen', async () => {
+        // Clear timeout since sourceopen fired
+        clearTimeout(sourceOpenTimeout);
+        
         try {
           // Create SourceBuffer with MP3 MIME type
           const sourceBuffer = mediaSource.addSourceBuffer('audio/mpeg');
@@ -489,6 +662,9 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
                   sourceBuffer.appendBuffer(buffer);
                 } catch (e) {
                   console.error("Error appending buffer:", e);
+                  // Continue processing queue despite error
+                  updating = false;
+                  processQueue();
                 }
               }
             }
@@ -502,6 +678,7 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
           // Get reader for streaming
           const reader = response.body?.getReader();
           if (!reader) {
+            setIsPlaying(false);
             throw new Error("Response body is not readable");
           }
           
@@ -512,12 +689,20 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
           // Auto-play first segment
           const startPlayback = () => {
             if (audioRef.current && firstSegment) {
+              // Slow down speech by setting the playback rate
+              audioRef.current.playbackRate = 0.97;
+              
               audioRef.current.play().catch(e => {
                 console.error("Error playing audio:", e);
-                setError(`Error playing audio: ${e.message}`);
-                // If audio fails to play, still show the message
+                // Show a friendly error message
+                setErrorWithTimeout("Unable to play audio. Displaying the response as text instead.");
+                
+                // Reset playing state
+                setIsPlaying(false);
+                
+                // Always show the message if playback fails
                 if (pendingResponse) {
-                  setMessages(prev => [...prev, { text: pendingResponse, isUser: false }]);
+                  setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
                   setPendingResponse(null);
                 }
               });
@@ -526,51 +711,102 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
           };
           
           // Process the stream
-          while (true) {
-            const { done, value } = await reader.read();
-            
-            if (done) {
-              // Ensure sourceBuffer is not updating before ending the stream
-              if (sourceBuffer.updating) {
-                sourceBuffer.addEventListener('updateend', () => {
-                  if (mediaSource.readyState !== 'ended') {
-                    mediaSource.endOfStream();
+          let retryCount = 0;
+          const MAX_RETRIES = 3;
+          
+          try {
+            while (true) {
+              const { done, value } = await reader.read();
+              
+              if (done) {
+                // Create a function to end the stream safely
+                const endStreamSafely = () => {
+                  try {
+                    if (mediaSource.readyState !== 'ended' && !sourceBuffer.updating) {
+                      mediaSource.endOfStream();
+                      // Ensure playing state is reset
+                      setTimeout(() => {
+                        if (isPlaying) {
+                          console.log("Force resetting isPlaying after endOfStream");
+                          setIsPlaying(false);
+                        }
+                      }, 300);
+                    }
+                  } catch (error) {
+                    console.warn("Error ending media stream:", error);
+                    // If we can't end the stream, make sure the message is still displayed
+                    if (pendingResponse) {
+                      setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+                      setPendingResponse(null);
+                    }
+                    // Reset playing state
+                    setIsPlaying(false);
                   }
-                }, { once: true });
-              } else {
-                mediaSource.endOfStream();
+                };
+
+                // If sourceBuffer is updating, wait for it to finish
+                if (sourceBuffer.updating) {
+                  sourceBuffer.addEventListener('updateend', endStreamSafely, { once: true });
+                } else {
+                  endStreamSafely();
+                }
+                break;
               }
-              break;
+              
+              if (value) {
+                segments++;
+                receivedLength += value.length;
+                
+                try {
+                  // Add chunk to buffer queue
+                  bufferQueue.push(value.buffer);
+                  processQueue();
+                } catch (error) {
+                  console.warn("Error processing audio chunk:", error);
+                  // If we encounter an error with this chunk, try to continue
+                  // But increment retry count
+                  retryCount++;
+                  
+                  if (retryCount >= MAX_RETRIES) {
+                    // Too many errors, abandon audio playback but still show message
+                    if (pendingResponse) {
+                      setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+                      setPendingResponse(null);
+                    }
+                    throw new Error("Too many errors during audio processing");
+                  }
+                }
+                
+                // Start playback when first segment arrives
+                startPlayback();
+              }
             }
-            
-            if (value) {
-              segments++;
-              receivedLength += value.length;
-              
-              // Add chunk to buffer queue
-              bufferQueue.push(value.buffer);
-              processQueue();
-              
-              // Start playback when first segment arrives
-              startPlayback();
+          } catch (error) {
+            console.error("Error in audio streaming:", error);
+            // Ensure message is displayed even if streaming fails
+            if (pendingResponse) {
+              setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
+              setPendingResponse(null);
             }
           }
         } catch (error) {
           console.error("MediaSource error:", error);
-          setError(String(error));
+          setErrorWithTimeout(`There was an issue with audio playback. The message will still be displayed.`);
+          setIsPlaying(false);
           // If there's an error, still show the message
           if (pendingResponse) {
-            setMessages(prev => [...prev, { text: pendingResponse, isUser: false }]);
+            setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
             setPendingResponse(null);
           }
         }
       });
     } catch (error) {
       console.error('Error generating speech:', error);
-      setError(String(error));
+      setErrorWithTimeout(`Unable to generate speech. Displaying the response as text.`);
+      setIsPlaying(false);
       // If there's an error, still show the message
       if (pendingResponse) {
-        setMessages(prev => [...prev, { text: pendingResponse, isUser: false }]);
+        setMessages(prev => [...prev, { message: pendingResponse, isUser: false, timestamp: new Date().toISOString() }]);
         setPendingResponse(null);
       }
     }
@@ -599,7 +835,11 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
       const messageListRect = messageListRef.current.getBoundingClientRect();
       const focusedElementCenterY_relative = (focusedElementRect.top - messageListRect.top) + (focusedElementRect.height / 2);
       const targetTranslateY = containerCenterY - focusedElementCenterY_relative;
-      setListTranslateY(targetTranslateY);
+      
+      // Set the translateY directly on the element for smoother transitions
+      if (messageListRef.current) {
+        setListTranslateY(targetTranslateY);
+      }
     }
   }, [currentFocusIndex, messages.length]);
 
@@ -627,18 +867,61 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
     });
   }, [messages.length]);
 
-  // Attach scroll listener for focused scrolling
+  // Attach scroll and touch listeners for focused scrolling
   useEffect(() => {
     const container = chatContainerRef.current;
     if (container) {
+      // Mouse wheel events
       container.addEventListener('wheel', handleScroll, { passive: false });
-    }
-    return () => {
-      if (container) {
+      
+      // Touch events for mobile
+      let touchStartY = 0;
+      
+      const handleTouchStart = (e) => {
+        touchStartY = e.touches[0].clientY;
+      };
+      
+      const handleTouchMove = (e) => {
+        if (isThrottled.current) return;
+        
+        const touchY = e.touches[0].clientY;
+        const diff = touchStartY - touchY;
+        
+        if (Math.abs(diff) > 5) {  // Small threshold to prevent accidental scrolls
+          e.preventDefault();
+          
+          isThrottled.current = true;
+          setTimeout(() => {
+            isThrottled.current = false;
+          }, throttleDelay);
+          
+          // Determine scroll direction (up or down)
+          const direction = diff > 0 ? 1 : -1;
+          
+          setCurrentFocusIndex(prevIndex => {
+            let nextIndex = prevIndex;
+            if (direction > 0) {
+              nextIndex = Math.min(prevIndex + 1, messages.length - 1);
+            } else {
+              nextIndex = Math.max(prevIndex - 1, 0);
+            }
+            return nextIndex;
+          });
+          
+          touchStartY = touchY;
+        }
+      };
+      
+      container.addEventListener('touchstart', handleTouchStart);
+      container.addEventListener('touchmove', handleTouchMove, { passive: false });
+      
+      return () => {
         container.removeEventListener('wheel', handleScroll);
-      }
-    };
-  }, [handleScroll]);
+        container.removeEventListener('touchstart', handleTouchStart);
+        container.removeEventListener('touchmove', handleTouchMove);
+      };
+    }
+  }, [handleScroll, messages.length]);
   
   return (
     <div className={`flex flex-col justify-center items-center ${embedded ? 'h-full pt-2' : 'min-h-screen'} overflow-auto text-gray-800 dark:text-white`}>
@@ -770,8 +1053,12 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
         >
           <div 
             ref={messageListRef}
-            className="absolute left-0 right-0 transition-transform duration-500 ease-out px-8 overflow-y-auto overflow-x-hidden h-full"
-            style={{ width: 'calc(100% - 16px)', margin: '0 auto' }}
+            className="absolute left-0 right-0 transition-transform duration-700 ease-out px-8"
+            style={{ 
+              transform: `translateY(${listTranslateY}px)`,
+              width: 'calc(100% - 16px)', 
+              margin: '0 auto' 
+            }}
           >
             {/* Placeholder message when loading (before welcome message is added) */}
             {messages.length === 0 && (
@@ -797,19 +1084,52 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
                 }}
               >
                 <div 
-                  className={`${isFocused ? 'z-10' : 'z-0'}`}
+                  className={`${index === currentFocusIndex ? 'z-10' : 'z-0'} relative`}
                   style={{
-                    transform: `scale(${scale})`,
-                    transformOrigin: message.isUser ? 'right bottom' : 'left bottom',
-                    opacity: index === messages.length - 1 && isPlaying ? 0.7 : 1
+                    transform: `scale(${index === currentFocusIndex ? 1 : 0.85})`,
+                    transformOrigin: message.isUser ? 'right center' : 'left center',
+                    opacity: index === currentFocusIndex ? 1 : 0.7,
+                    transition: 'transform 0.7s ease, opacity 0.7s ease'
                   }}
                 >
+                  {index !== currentFocusIndex && (
+                    <div 
+                      className={`absolute inset-0 rounded-2xl pointer-events-none ${
+                        Math.abs(index - currentFocusIndex) === 1 
+                          ? 'bg-white/20 dark:bg-gray-900/20 backdrop-blur-[1px]'
+                          : 'bg-white/30 dark:bg-gray-900/30 backdrop-blur-[2px]'
+                      }`}
+                      style={{
+                        opacity: Math.min(0.6, 0.2 + (Math.abs(index - currentFocusIndex) * 0.1))
+                      }}
+                    />
+                  )}
                   <div 
                     className={`max-w-[85%] frosted-bubble-${message.isUser ? 'blue' : 'green'} ${
                       darkMode ? `frosted-bubble-${message.isUser ? 'blue' : 'green'}-dark` : ''
-                    } relative inline-block px-4 py-2 rounded-2xl text-sm md:text-base`}
+                    } relative inline-block px-4 py-2 rounded-2xl text-sm md:text-base ${
+                      index === messages.length - 1 && isPlaying && !message.isUser ? 'animate-pulse-subtle' : ''
+                    }`}
                   >
-                    {message.message}
+                    {/* Icon for sender */}
+                    <div className="flex items-start mb-1">
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center mr-2 ${
+                        message.isUser ? 'bg-blue-600 dark:bg-blue-700' : 'bg-green-600 dark:bg-green-700'
+                      }`}>
+                        {message.isUser ? (
+                          <User size={12} className="text-white" />
+                        ) : (
+                          <Stethoscope size={12} className="text-white" />
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        {message.message}
+                      </div>
+                    </div>
+                    
+                    <div className={`text-[10px] mt-1 ${message.isUser ? 'text-right text-blue-100/70 dark:text-blue-200/50' : 'text-left text-green-900/50 dark:text-green-100/50'}`}>
+                      {formatTime(message.timestamp)}
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -852,10 +1172,17 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
               {isPlaying && (
                 <>
                   <Volume2 className="h-3 w-3 mr-2 text-teal-500 animate-pulse" />
-                  Speaking...
+                  AI is speaking... Please wait
                 </>
               )}
             </motion.div>
+          )}
+          
+          {/* Button state indicator */}
+          {process.env.NODE_ENV === 'development' && (
+            <div className="absolute bottom-1 right-1 text-xs text-gray-500">
+              {isPlaying ? 'Playing' : isProcessing ? 'Processing' : isRecording ? 'Recording' : 'Ready'}
+            </div>
           )}
           
           {/* Recording guidance notification when error contains specific message */}
@@ -896,15 +1223,17 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
                     onClick={() => {
                       if (isRecording) {
                         stopRecording();
-                      } else if (!isProcessing) {
+                      } else if (!isProcessing && !isPlaying) {
                         startRecording();
                       }
                     }}
-                    disabled={isProcessing}
+                    disabled={isProcessing || isPlaying}
                     className={`rounded-full p-3 ${
                       isRecording 
                         ? 'bg-red-500 hover:bg-red-600 text-white' 
-                        : 'bg-teal-500 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 text-white'
+                        : isPlaying || isProcessing
+                          ? 'bg-gray-400 dark:bg-gray-600 text-white cursor-not-allowed opacity-70'
+                          : 'bg-teal-500 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 text-white'
                     } shadow-lg flex items-center justify-center border-0 select-none touch-none`}
                     style={{ width: embedded ? '60px' : '70px', height: embedded ? '60px' : '70px' }}
                   >
@@ -918,6 +1247,16 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
                           transition={{ duration: 0.2 }}
                         >
                           <Mic className="animate-pulse" size={embedded ? 30 : 36} />
+                        </motion.div>
+                      ) : isPlaying ? (
+                        <motion.div
+                          key="speaking"
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1, rotate: 0 }}
+                          exit={{ scale: 0, rotate: -360 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <Mic className="opacity-60" size={embedded ? 30 : 36} />
                         </motion.div>
                       ) : (
                         <motion.div
