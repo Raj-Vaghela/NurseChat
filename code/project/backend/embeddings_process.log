@@ -45399,3 +45399,1322 @@ AttributeError: 'str' object has no attribute 'before_request'
 2025-04-21 03:58:42,358 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T03%3A58%3A42.309601&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
 2025-04-21 03:58:42,407 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
 2025-04-21 03:58:42,408 - INFO - No files scheduled for activation at this time
+2025-04-21 03:59:42,412 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 03:59:42,839 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 03:59:42,841 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 03:59:42,959 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T03%3A59%3A42.842594&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 03:59:43,091 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 03:59:43,092 - INFO - No files scheduled for activation at this time
+2025-04-21 04:00:43,107 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:00:43,200 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:00:43,204 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:00:43,264 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A00%3A43.204987&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:00:43,308 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:00:43,309 - INFO - No files scheduled for activation at this time
+2025-04-21 04:01:43,325 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:01:43,583 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:01:43,587 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:01:43,637 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A01%3A43.588483&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:01:43,689 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:01:43,691 - INFO - No files scheduled for activation at this time
+2025-04-21 04:02:43,711 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:02:43,819 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:02:43,823 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:02:43,875 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A02%3A43.824524&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:02:43,921 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:02:43,924 - INFO - No files scheduled for activation at this time
+2025-04-21 04:03:43,916 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:03:44,171 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:03:44,174 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:03:44,252 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A03%3A44.175960&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:03:44,319 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:03:44,321 - INFO - No files scheduled for activation at this time
+2025-04-21 04:04:44,336 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:04:44,491 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:04:44,493 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:04:44,537 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A04%3A44.494478&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:04:44,582 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:04:44,584 - INFO - No files scheduled for activation at this time
+2025-04-21 04:05:44,584 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:05:44,828 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:05:44,831 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:05:44,873 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A05%3A44.831786&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:05:44,922 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:05:44,924 - INFO - No files scheduled for activation at this time
+2025-04-21 04:06:44,933 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:06:45,065 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:06:45,067 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:06:45,118 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A06%3A45.068498&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:06:45,170 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:06:45,171 - INFO - No files scheduled for activation at this time
+2025-04-21 04:15:31,254 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:15:31,350 - ERROR - Error checking for scheduled activations: [Errno 11001] getaddrinfo failed
+2025-04-21 04:16:14,927 - INFO - Processing audio with OpenAI Whisper
+2025-04-21 04:16:18,657 - INFO - HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-04-21 04:16:31,355 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:16:31,618 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:16:31,640 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:16:31,687 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A16%3A31.641112&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:16:31,726 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:16:31,728 - INFO - No files scheduled for activation at this time
+2025-04-21 04:16:50,388 - INFO - Processing audio with OpenAI Whisper
+2025-04-21 04:16:52,622 - INFO - HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-04-21 04:17:31,743 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:17:31,851 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:17:31,856 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:17:31,913 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A17%3A31.857595&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:17:31,962 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:17:31,964 - INFO - No files scheduled for activation at this time
+2025-04-21 04:18:31,969 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:18:32,204 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:18:32,208 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:18:32,242 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A18%3A32.208727&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:18:32,285 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:18:32,287 - INFO - No files scheduled for activation at this time
+2025-04-21 04:19:32,288 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:19:32,432 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:19:32,437 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:19:32,476 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A19%3A32.438731&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:19:32,529 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:19:32,532 - INFO - No files scheduled for activation at this time
+2025-04-21 04:20:32,547 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:20:32,788 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:20:32,791 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:20:32,831 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A20%3A32.791656&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:20:32,904 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:20:32,906 - INFO - No files scheduled for activation at this time
+2025-04-21 04:21:32,894 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:21:33,032 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:21:33,039 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:21:33,095 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A21%3A33.040849&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:21:33,155 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:21:33,160 - INFO - No files scheduled for activation at this time
+2025-04-21 04:22:33,171 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:22:33,429 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:22:33,433 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:22:33,484 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A22%3A33.433971&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:22:33,539 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:22:33,541 - INFO - No files scheduled for activation at this time
+2025-04-21 04:23:33,554 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:23:33,668 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:23:33,673 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:23:33,728 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A23%3A33.675416&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:23:33,785 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:23:33,788 - INFO - No files scheduled for activation at this time
+2025-04-21 04:23:43,592 - INFO - Processing audio with OpenAI Whisper
+2025-04-21 04:23:48,692 - INFO - HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-04-21 04:23:49,127 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 04:23:49,584 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 04:23:49,651 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 04:23:49,652 - INFO - Cache expired, refreshing hospital document
+2025-04-21 04:23:49,654 - INFO - Fetching hospital info from Supabase...
+2025-04-21 04:23:49,712 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 04:23:49,725 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 04:23:49,735 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 04:23:50,986 - INFO - Generating speech with ElevenLabs (streaming) - Nurse Voice
+2025-04-21 04:23:50,987 - INFO - Streaming request to ElevenLabs API with text: I understand you need someone ...
+2025-04-21 04:23:56,870 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/oWAxZDx7w5VEj9dCyTzz/stream "HTTP/1.1 200 OK"
+2025-04-21 04:23:56,872 - INFO - Started receiving audio stream from ElevenLabs
+2025-04-21 04:23:56,945 - INFO - Completed streaming 145 chunks from ElevenLabs
+2025-04-21 04:24:33,809 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:24:34,072 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:24:34,075 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:24:34,116 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A24%3A34.076110&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:24:34,149 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:24:34,151 - INFO - No files scheduled for activation at this time
+2025-04-21 04:24:45,832 - INFO - Processing audio with OpenAI Whisper
+2025-04-21 04:24:47,950 - INFO - HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-04-21 04:24:48,509 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 04:24:48,735 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 04:24:48,744 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 04:24:49,716 - INFO - Generating speech with ElevenLabs (streaming) - Nurse Voice
+2025-04-21 04:24:49,718 - INFO - Streaming request to ElevenLabs API with text: I can hear you and I'm ready t...
+2025-04-21 04:24:51,127 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/oWAxZDx7w5VEj9dCyTzz/stream "HTTP/1.1 401 Unauthorized"
+2025-04-21 04:24:51,133 - ERROR - ElevenLabs API error 401: {"detail":{"status":"detected_unusual_activity","message":"Unusual activity detected. Free Tier usage disabled. If you are using a proxy/VPN you might need to purchase a Paid Plan to not trigger our abuse detectors. Free Tier only works if users do not abuse it, for example by creating multiple free accounts. If we notice that many people try to abuse it, we will need to reconsider Free Tier altogether. \nPlease play fair and purchase any Paid Subscription to continue."}}
+2025-04-21 04:25:34,157 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:25:34,252 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:25:34,256 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:25:34,293 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A25%3A34.256701&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:25:34,343 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:25:34,345 - INFO - No files scheduled for activation at this time
+2025-04-21 04:25:51,359 - INFO - Processing audio with OpenAI Whisper
+2025-04-21 04:25:53,570 - INFO - HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-04-21 04:25:53,844 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 04:25:54,005 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 04:25:54,010 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 04:25:55,054 - INFO - Generating speech with ElevenLabs (streaming) - Nurse Voice
+2025-04-21 04:25:55,055 - INFO - Streaming request to ElevenLabs API with text: I'm here to assist with your h...
+2025-04-21 04:25:57,262 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/oWAxZDx7w5VEj9dCyTzz/stream "HTTP/1.1 200 OK"
+2025-04-21 04:25:57,263 - INFO - Started receiving audio stream from ElevenLabs
+2025-04-21 04:25:57,375 - INFO - Completed streaming 285 chunks from ElevenLabs
+2025-04-21 04:26:34,347 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:26:34,614 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:26:34,626 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:26:34,674 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A26%3A34.627168&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:26:34,723 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:26:34,725 - INFO - No files scheduled for activation at this time
+2025-04-21 04:27:34,743 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:27:34,868 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:27:34,873 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:27:34,926 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A27%3A34.874869&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:27:34,971 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:27:34,974 - INFO - No files scheduled for activation at this time
+2025-04-21 04:28:34,983 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:28:35,240 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:28:35,246 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:28:35,302 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A28%3A35.247101&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:28:35,348 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:28:35,350 - INFO - No files scheduled for activation at this time
+2025-04-21 04:29:35,350 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:29:35,463 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:29:35,467 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:29:35,502 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A29%3A35.467904&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:29:35,554 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:29:35,556 - INFO - No files scheduled for activation at this time
+2025-04-21 04:30:35,547 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:30:35,784 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:30:35,787 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:30:35,832 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A30%3A35.788139&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:30:35,875 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:30:35,877 - INFO - No files scheduled for activation at this time
+2025-04-21 04:31:35,898 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:31:36,030 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:31:36,034 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:31:36,084 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A31%3A36.035222&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:31:36,128 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:31:36,131 - INFO - No files scheduled for activation at this time
+2025-04-21 04:32:36,130 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:32:36,395 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:32:36,398 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:32:36,437 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A32%3A36.398896&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:32:36,482 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:32:36,484 - INFO - No files scheduled for activation at this time
+2025-04-21 04:33:36,485 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:33:36,611 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:33:36,613 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:33:36,664 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A33%3A36.613817&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:33:36,719 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:33:36,721 - INFO - No files scheduled for activation at this time
+2025-04-21 04:34:36,748 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:34:37,039 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:34:37,042 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:34:37,087 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A34%3A37.043461&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:34:37,129 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:34:37,131 - INFO - No files scheduled for activation at this time
+2025-04-21 04:35:37,139 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:35:37,254 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:35:37,257 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:35:37,308 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A35%3A37.257599&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:35:37,361 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:35:37,363 - INFO - No files scheduled for activation at this time
+2025-04-21 04:36:37,380 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:36:37,643 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:36:37,645 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:36:37,678 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A36%3A37.647017&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:36:37,723 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:36:37,725 - INFO - No files scheduled for activation at this time
+2025-04-21 04:37:37,741 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:37:37,853 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:37:37,856 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:37:37,909 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A37%3A37.857375&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:37:37,994 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:37:37,996 - INFO - No files scheduled for activation at this time
+2025-04-21 04:38:37,992 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:38:38,216 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:38:38,219 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:38:38,264 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A38%3A38.220617&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:38:38,310 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:38:38,312 - INFO - No files scheduled for activation at this time
+2025-04-21 04:39:38,302 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:39:38,525 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:39:38,529 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:39:38,583 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A39%3A38.531643&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:39:38,644 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:39:38,648 - INFO - No files scheduled for activation at this time
+2025-04-21 04:40:38,664 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:40:38,925 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:40:38,928 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:40:38,978 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A40%3A38.929145&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:40:39,027 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:40:39,029 - INFO - No files scheduled for activation at this time
+2025-04-21 04:41:39,047 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:41:39,203 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:41:39,206 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:41:39,270 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A41%3A39.207405&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:41:39,321 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:41:39,323 - INFO - No files scheduled for activation at this time
+2025-04-21 04:42:39,331 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:42:39,589 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:42:39,591 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:42:39,639 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A42%3A39.592585&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:42:39,690 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:42:39,692 - INFO - No files scheduled for activation at this time
+2025-04-21 04:43:39,715 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:43:39,838 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:43:39,841 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:43:39,881 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A43%3A39.842082&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:43:39,930 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:43:39,932 - INFO - No files scheduled for activation at this time
+2025-04-21 04:44:39,955 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:44:40,262 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:44:40,273 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:44:40,334 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A44%3A40.274296&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:44:40,370 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:44:40,372 - INFO - No files scheduled for activation at this time
+2025-04-21 04:45:40,384 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:45:40,585 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:45:40,590 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:45:40,651 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A45%3A40.591046&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:45:40,720 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:45:40,723 - INFO - No files scheduled for activation at this time
+2025-04-21 04:46:40,739 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:46:41,010 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:46:41,013 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:46:41,060 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A46%3A41.014912&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:46:41,095 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:46:41,096 - INFO - No files scheduled for activation at this time
+2025-04-21 04:47:41,124 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:47:41,261 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:47:41,267 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:47:41,326 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A47%3A41.268124&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:47:41,379 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:47:41,383 - INFO - No files scheduled for activation at this time
+2025-04-21 04:48:41,391 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:48:41,678 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:48:41,681 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:48:41,728 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A48%3A41.682589&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:48:41,790 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:48:41,793 - INFO - No files scheduled for activation at this time
+2025-04-21 04:49:41,798 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:49:41,924 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:49:41,927 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:49:41,982 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A49%3A41.927926&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:49:42,037 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:49:42,039 - INFO - No files scheduled for activation at this time
+2025-04-21 04:50:42,055 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:50:42,300 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:50:42,303 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:50:42,355 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A50%3A42.303856&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:50:42,396 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:50:42,399 - INFO - No files scheduled for activation at this time
+2025-04-21 04:51:42,422 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:51:42,543 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:51:42,546 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:51:42,597 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A51%3A42.547355&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:51:42,659 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:51:42,661 - INFO - No files scheduled for activation at this time
+2025-04-21 04:52:42,675 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:52:42,937 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:52:42,941 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:52:42,992 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A52%3A42.942796&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:52:43,043 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:52:43,046 - INFO - No files scheduled for activation at this time
+2025-04-21 04:53:43,050 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:53:43,166 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:53:43,171 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:53:43,240 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A53%3A43.172484&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:53:43,289 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:53:43,291 - INFO - No files scheduled for activation at this time
+2025-04-21 04:54:43,295 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:54:43,536 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:54:43,539 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:54:43,582 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A54%3A43.540074&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:54:43,627 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:54:43,629 - INFO - No files scheduled for activation at this time
+2025-04-21 04:55:43,643 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:55:43,738 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:55:43,742 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:55:43,790 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A55%3A43.743888&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:55:43,830 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:55:43,833 - INFO - No files scheduled for activation at this time
+2025-04-21 04:56:43,853 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:56:44,217 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:56:44,221 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:56:44,297 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A56%3A44.223043&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:56:44,388 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:56:44,391 - INFO - No files scheduled for activation at this time
+2025-04-21 04:57:44,396 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:57:44,496 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:57:44,499 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:57:44,533 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A57%3A44.500142&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:57:44,580 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:57:44,582 - INFO - No files scheduled for activation at this time
+2025-04-21 04:58:44,605 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:58:44,858 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:58:44,861 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:58:44,910 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A58%3A44.861882&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:58:44,944 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:58:44,945 - INFO - No files scheduled for activation at this time
+2025-04-21 04:59:44,967 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 04:59:45,111 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 04:59:45,113 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 04:59:45,167 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T04%3A59%3A45.114683&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 04:59:45,226 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 04:59:45,227 - INFO - No files scheduled for activation at this time
+2025-04-21 05:00:45,242 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:00:45,496 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:00:45,499 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:00:45,549 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A00%3A45.500451&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:00:45,590 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:00:45,593 - INFO - No files scheduled for activation at this time
+2025-04-21 05:01:01,838 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 05:01:02,012 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 05:01:02,059 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 05:01:02,060 - INFO - Cache expired, refreshing hospital document
+2025-04-21 05:01:02,061 - INFO - Fetching hospital info from Supabase...
+2025-04-21 05:01:02,126 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 05:01:02,132 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 05:01:02,137 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 05:01:45,599 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:01:45,725 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:01:45,729 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:01:45,787 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A01%3A45.730352&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:01:45,844 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:01:45,846 - INFO - No files scheduled for activation at this time
+2025-04-21 05:02:45,870 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:02:46,174 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:02:46,179 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:02:46,230 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A02%3A46.180112&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:02:46,272 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:02:46,274 - INFO - No files scheduled for activation at this time
+2025-04-21 05:03:46,282 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:03:46,410 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:03:46,416 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:03:46,473 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A03%3A46.417521&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:03:46,542 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:03:46,544 - INFO - No files scheduled for activation at this time
+2025-04-21 05:04:46,559 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:04:46,807 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:04:46,810 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:04:46,867 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A04%3A46.813257&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:04:46,930 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:04:46,933 - INFO - No files scheduled for activation at this time
+2025-04-21 05:05:46,950 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:05:47,160 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:05:47,165 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:05:47,246 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A05%3A47.166880&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:05:47,298 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:05:47,301 - INFO - No files scheduled for activation at this time
+2025-04-21 05:06:47,321 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:06:47,567 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:06:47,572 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:06:47,617 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A06%3A47.574405&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:06:47,667 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:06:47,669 - INFO - No files scheduled for activation at this time
+2025-04-21 05:07:47,666 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:07:47,766 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:07:47,771 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:07:47,814 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A07%3A47.772525&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:07:47,863 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:07:47,866 - INFO - No files scheduled for activation at this time
+2025-04-21 05:08:47,884 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:08:48,146 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:08:48,159 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:08:48,212 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A08%3A48.160184&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:08:48,260 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:08:48,263 - INFO - No files scheduled for activation at this time
+2025-04-21 05:09:48,270 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:09:48,380 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:09:48,383 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:09:48,430 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A09%3A48.384597&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:09:48,466 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:09:48,468 - INFO - No files scheduled for activation at this time
+2025-04-21 05:10:48,486 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:10:48,740 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:10:48,743 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:10:48,787 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A10%3A48.744474&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:10:48,837 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:10:48,838 - INFO - No files scheduled for activation at this time
+2025-04-21 05:11:48,843 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:11:48,969 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:11:48,972 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:11:49,029 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A11%3A48.973451&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:11:49,082 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:11:49,084 - INFO - No files scheduled for activation at this time
+2025-04-21 05:12:49,105 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:12:49,691 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:12:49,693 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:12:49,740 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A12%3A49.694889&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:12:49,828 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:12:49,830 - INFO - No files scheduled for activation at this time
+2025-04-21 05:13:49,861 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:13:49,977 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:13:49,985 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:13:50,036 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A13%3A49.986238&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:13:50,102 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:13:50,105 - INFO - No files scheduled for activation at this time
+2025-04-21 05:14:50,114 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:14:50,383 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:14:50,387 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:14:50,436 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A14%3A50.388063&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:14:50,471 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:14:50,475 - INFO - No files scheduled for activation at this time
+2025-04-21 05:15:50,481 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:15:50,579 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:15:50,582 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:15:50,629 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A15%3A50.583845&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:15:50,679 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:15:50,682 - INFO - No files scheduled for activation at this time
+2025-04-21 05:16:50,696 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:16:51,129 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:16:51,131 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:16:51,242 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A16%3A51.132467&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:16:51,335 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:16:51,337 - INFO - No files scheduled for activation at this time
+2025-04-21 05:17:51,347 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:17:51,473 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:17:51,476 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:17:51,518 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A17%3A51.476932&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:17:51,567 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:17:51,569 - INFO - No files scheduled for activation at this time
+2025-04-21 05:18:51,581 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:18:51,826 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:18:51,829 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:18:51,883 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A18%3A51.830740&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:18:51,926 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:18:51,927 - INFO - No files scheduled for activation at this time
+2025-04-21 05:19:51,952 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:19:52,075 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:19:52,079 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:19:52,127 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A19%3A52.080986&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:19:52,181 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:19:52,183 - INFO - No files scheduled for activation at this time
+2025-04-21 05:20:52,168 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:20:52,450 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:20:52,454 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:20:52,515 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A20%3A52.455559&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:20:52,569 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:20:52,573 - INFO - No files scheduled for activation at this time
+2025-04-21 05:21:52,591 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:21:52,734 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:21:52,738 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:21:52,792 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A21%3A52.740578&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:21:52,836 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:21:52,838 - INFO - No files scheduled for activation at this time
+2025-04-21 05:22:52,840 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:22:53,079 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:22:53,081 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:22:53,127 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A22%3A53.082262&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:22:53,169 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:22:53,172 - INFO - No files scheduled for activation at this time
+2025-04-21 05:23:53,186 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:23:53,298 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:23:53,301 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:23:53,352 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A23%3A53.302069&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:23:53,408 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:23:53,409 - INFO - No files scheduled for activation at this time
+2025-04-21 05:24:53,419 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:24:53,672 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:24:53,676 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:24:53,718 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A24%3A53.676820&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:24:53,764 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:24:53,766 - INFO - No files scheduled for activation at this time
+2025-04-21 05:25:53,767 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:25:53,887 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:25:53,891 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:25:53,938 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A25%3A53.891998&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:25:53,985 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:25:53,988 - INFO - No files scheduled for activation at this time
+2025-04-21 05:26:53,988 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:26:54,251 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:26:54,253 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:26:54,296 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A26%3A54.254278&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:26:54,329 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:26:54,330 - INFO - No files scheduled for activation at this time
+2025-04-21 05:27:54,336 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:27:54,431 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:27:54,434 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:27:54,471 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A27%3A54.434815&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:27:54,510 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:27:54,512 - INFO - No files scheduled for activation at this time
+2025-04-21 05:28:54,510 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:28:54,753 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:28:54,755 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:28:54,804 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A28%3A54.756405&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:28:54,839 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:28:54,841 - INFO - No files scheduled for activation at this time
+2025-04-21 05:29:54,846 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:29:54,971 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:29:54,974 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:29:55,031 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A29%3A54.975148&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:29:55,088 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:29:55,090 - INFO - No files scheduled for activation at this time
+2025-04-21 05:30:55,106 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:30:55,321 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:30:55,324 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:30:55,382 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A30%3A55.325115&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:30:55,432 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:30:55,434 - INFO - No files scheduled for activation at this time
+2025-04-21 05:31:55,443 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:31:55,589 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:31:55,594 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:31:55,641 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A31%3A55.596265&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:31:55,698 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:31:55,700 - INFO - No files scheduled for activation at this time
+2025-04-21 05:32:55,705 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:32:55,937 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:32:55,939 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:32:55,986 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A32%3A55.939939&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:32:56,020 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:32:56,021 - INFO - No files scheduled for activation at this time
+2025-04-21 05:33:56,037 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:33:56,159 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:33:56,162 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:33:56,220 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A33%3A56.162847&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:33:56,264 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:33:56,266 - INFO - No files scheduled for activation at this time
+2025-04-21 05:34:56,255 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:34:56,505 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:34:56,506 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:34:56,552 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A34%3A56.508165&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:34:56,597 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:34:56,599 - INFO - No files scheduled for activation at this time
+2025-04-21 05:35:56,621 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:35:56,755 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:35:56,760 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:35:56,816 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A35%3A56.762096&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:35:56,857 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:35:56,860 - INFO - No files scheduled for activation at this time
+2025-04-21 05:36:56,865 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:36:57,134 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:36:57,137 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:36:57,189 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A36%3A57.138409&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:36:57,234 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:36:57,236 - INFO - No files scheduled for activation at this time
+2025-04-21 05:37:57,246 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:37:57,362 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:37:57,367 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:37:57,423 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A37%3A57.368445&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:37:57,484 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:37:57,486 - INFO - No files scheduled for activation at this time
+2025-04-21 05:38:57,500 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:38:57,743 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:38:57,748 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:38:57,802 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A38%3A57.749068&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:38:57,850 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:38:57,852 - INFO - No files scheduled for activation at this time
+2025-04-21 05:39:57,863 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:39:57,977 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:39:57,980 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:39:58,032 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A39%3A57.980957&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:39:58,079 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:39:58,080 - INFO - No files scheduled for activation at this time
+2025-04-21 05:40:58,071 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:40:58,340 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:40:58,342 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:40:58,388 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A40%3A58.342933&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:40:58,438 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:40:58,440 - INFO - No files scheduled for activation at this time
+2025-04-21 05:41:58,459 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:41:58,630 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:41:58,633 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:41:58,678 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A41%3A58.634577&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:41:58,723 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:41:58,725 - INFO - No files scheduled for activation at this time
+2025-04-21 05:42:58,719 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:42:58,987 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:42:58,995 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:42:59,038 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A42%3A58.997342&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:42:59,096 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:42:59,100 - INFO - No files scheduled for activation at this time
+2025-04-21 05:43:59,107 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:43:59,212 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:43:59,217 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:43:59,271 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A43%3A59.221028&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:43:59,321 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:43:59,324 - INFO - No files scheduled for activation at this time
+2025-04-21 05:44:59,328 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:44:59,728 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:44:59,736 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:44:59,786 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A44%3A59.738440&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:44:59,833 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:44:59,837 - INFO - No files scheduled for activation at this time
+2025-04-21 05:45:59,851 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:45:59,987 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:45:59,989 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:46:00,081 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A46%3A00.010356&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:46:00,177 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:46:00,181 - INFO - No files scheduled for activation at this time
+2025-04-21 05:47:00,169 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:47:00,433 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:47:00,437 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:47:00,495 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A47%3A00.439093&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:47:00,549 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:47:00,551 - INFO - No files scheduled for activation at this time
+2025-04-21 05:48:00,570 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:48:00,688 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:48:00,693 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:48:00,750 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A48%3A00.694676&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:48:00,804 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:48:00,806 - INFO - No files scheduled for activation at this time
+2025-04-21 05:49:00,828 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:49:01,124 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:49:01,129 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:49:01,184 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A49%3A01.130503&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:49:01,240 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:49:01,243 - INFO - No files scheduled for activation at this time
+2025-04-21 05:50:01,249 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:50:01,366 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:50:01,371 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:50:01,414 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A50%3A01.371741&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:50:01,471 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:50:01,473 - INFO - No files scheduled for activation at this time
+2025-04-21 05:51:01,493 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:51:01,762 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:51:01,764 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:51:01,816 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A51%3A01.765012&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:51:01,864 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:51:01,866 - INFO - No files scheduled for activation at this time
+2025-04-21 05:52:01,866 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:52:01,991 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:52:01,994 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:52:02,041 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A52%3A01.995343&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:52:02,079 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:52:02,081 - INFO - No files scheduled for activation at this time
+2025-04-21 05:53:02,099 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:53:02,390 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:53:02,396 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:53:02,452 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A53%3A02.397443&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:53:02,495 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:53:02,497 - INFO - No files scheduled for activation at this time
+2025-04-21 05:54:02,515 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:54:02,632 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:54:02,637 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:54:02,690 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A54%3A02.638692&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:54:02,728 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:54:02,729 - INFO - No files scheduled for activation at this time
+2025-04-21 05:55:02,710 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:55:02,942 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:55:02,947 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:55:02,994 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A55%3A02.948159&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:55:03,039 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:55:03,041 - INFO - No files scheduled for activation at this time
+2025-04-21 05:56:03,051 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:56:03,165 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:56:03,170 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:56:03,217 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A56%3A03.171972&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:56:03,268 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:56:03,270 - INFO - No files scheduled for activation at this time
+2025-04-21 05:57:03,289 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:57:03,528 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:57:03,530 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:57:03,577 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A57%3A03.531344&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:57:03,628 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:57:03,630 - INFO - No files scheduled for activation at this time
+2025-04-21 05:58:03,657 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:58:03,751 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:58:03,753 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:58:03,798 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A58%3A03.754269&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:58:03,846 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:58:03,848 - INFO - No files scheduled for activation at this time
+2025-04-21 05:59:03,854 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 05:59:04,102 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 05:59:04,106 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 05:59:04,160 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T05%3A59%3A04.107697&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 05:59:04,215 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 05:59:04,217 - INFO - No files scheduled for activation at this time
+2025-04-21 06:00:04,234 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:00:04,331 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:00:04,333 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:00:04,380 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A00%3A04.334764&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:00:04,431 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:00:04,433 - INFO - No files scheduled for activation at this time
+2025-04-21 06:01:04,443 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:01:04,691 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:01:04,696 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:01:04,740 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A01%3A04.696923&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:01:04,780 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:01:04,782 - INFO - No files scheduled for activation at this time
+2025-04-21 06:02:04,787 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:02:04,956 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:02:04,959 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:02:04,995 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A02%3A04.959756&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:02:05,039 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:02:05,041 - INFO - No files scheduled for activation at this time
+2025-04-21 06:03:05,038 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:03:05,291 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:03:05,297 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:03:05,353 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A03%3A05.299675&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:03:05,388 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:03:05,391 - INFO - No files scheduled for activation at this time
+2025-04-21 06:04:05,395 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:04:05,521 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:04:05,525 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:04:05,565 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A04%3A05.526624&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:04:05,614 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:04:05,619 - INFO - No files scheduled for activation at this time
+2025-04-21 06:05:05,621 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:05:05,876 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:05:05,878 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:05:05,927 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A05%3A05.879296&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:05:05,981 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:05:05,983 - INFO - No files scheduled for activation at this time
+2025-04-21 06:06:05,988 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:06:06,102 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:06:06,106 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:06:06,161 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A06%3A06.107884&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:06:06,225 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:06:06,227 - INFO - No files scheduled for activation at this time
+2025-04-21 06:07:06,238 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:07:06,498 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:07:06,502 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:07:06,558 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A07%3A06.502676&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:07:06,608 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:07:06,611 - INFO - No files scheduled for activation at this time
+2025-04-21 06:08:06,638 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:08:06,736 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:08:06,739 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:08:06,790 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A08%3A06.740550&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:08:06,841 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:08:06,843 - INFO - No files scheduled for activation at this time
+2025-04-21 06:09:06,858 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:09:07,177 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:09:07,189 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:09:07,265 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A09%3A07.190892&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:09:07,311 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:09:07,313 - INFO - No files scheduled for activation at this time
+2025-04-21 06:10:07,318 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:10:07,417 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:10:07,420 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:10:07,475 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A10%3A07.421588&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:10:07,532 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:10:07,533 - INFO - No files scheduled for activation at this time
+2025-04-21 06:11:07,552 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:11:07,801 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:11:07,804 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:11:07,855 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A11%3A07.804861&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:11:07,888 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:11:07,890 - INFO - No files scheduled for activation at this time
+2025-04-21 06:12:07,889 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:12:08,043 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:12:08,050 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:12:08,100 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A12%3A08.052210&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:12:08,151 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:12:08,155 - INFO - No files scheduled for activation at this time
+2025-04-21 06:13:08,156 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:13:08,387 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:13:08,390 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:13:08,425 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A13%3A08.392067&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:13:08,461 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:13:08,463 - INFO - No files scheduled for activation at this time
+2025-04-21 06:14:08,456 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:14:08,586 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:14:08,588 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:14:08,643 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A14%3A08.589952&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:14:08,698 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:14:08,699 - INFO - No files scheduled for activation at this time
+2025-04-21 06:15:08,717 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:15:08,979 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:15:08,984 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:15:09,025 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A15%3A08.985352&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:15:09,061 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:15:09,063 - INFO - No files scheduled for activation at this time
+2025-04-21 06:16:09,038 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:16:09,138 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:16:09,141 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:16:09,189 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A16%3A09.141962&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:16:09,243 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:16:09,245 - INFO - No files scheduled for activation at this time
+2025-04-21 06:17:09,244 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:17:09,547 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:17:09,551 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:17:09,600 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A17%3A09.552403&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:17:09,642 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:17:09,646 - INFO - No files scheduled for activation at this time
+2025-04-21 06:18:09,659 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:18:09,761 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:18:09,764 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:18:09,824 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A18%3A09.765941&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:18:09,860 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:18:09,862 - INFO - No files scheduled for activation at this time
+2025-04-21 06:19:09,872 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:19:10,125 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:19:10,129 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:19:10,187 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A19%3A10.129549&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:19:10,242 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:19:10,244 - INFO - No files scheduled for activation at this time
+2025-04-21 06:20:10,260 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:20:10,389 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:20:10,393 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:20:10,446 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A20%3A10.394643&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:20:10,504 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:20:10,507 - INFO - No files scheduled for activation at this time
+2025-04-21 06:21:10,521 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:21:10,770 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:21:10,777 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:21:10,817 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A21%3A10.780483&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:21:10,857 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:21:10,861 - INFO - No files scheduled for activation at this time
+2025-04-21 06:22:10,883 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:22:11,128 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:22:11,132 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:22:11,288 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A22%3A11.134175&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:22:11,344 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:22:11,347 - INFO - No files scheduled for activation at this time
+2025-04-21 06:23:11,355 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:23:11,597 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:23:11,603 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:23:11,650 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A23%3A11.605812&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:23:11,706 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:23:11,710 - INFO - No files scheduled for activation at this time
+2025-04-21 06:24:11,714 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:24:11,847 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:24:11,854 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:24:11,915 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A24%3A11.858482&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:24:11,974 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:24:11,977 - INFO - No files scheduled for activation at this time
+2025-04-21 06:25:12,000 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:25:12,265 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:25:12,268 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:25:12,318 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A25%3A12.268799&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:25:12,363 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:25:12,365 - INFO - No files scheduled for activation at this time
+2025-04-21 06:26:12,370 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:26:12,489 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:26:12,495 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:26:12,552 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A26%3A12.496937&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:26:12,619 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:26:12,622 - INFO - No files scheduled for activation at this time
+2025-04-21 06:27:12,628 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:27:12,943 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:27:12,947 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:27:13,003 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A27%3A12.948434&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:27:13,052 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:27:13,056 - INFO - No files scheduled for activation at this time
+2025-04-21 06:28:13,069 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:28:13,175 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:28:13,181 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:28:13,226 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A28%3A13.182000&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:28:13,268 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:28:13,270 - INFO - No files scheduled for activation at this time
+2025-04-21 06:29:13,284 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:29:13,534 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:29:13,537 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:29:13,569 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A29%3A13.537632&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:29:13,613 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:29:13,615 - INFO - No files scheduled for activation at this time
+2025-04-21 06:30:01,005 - INFO - Processing audio with OpenAI Whisper
+2025-04-21 06:30:03,501 - INFO - HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-04-21 06:30:04,108 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 06:30:04,294 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 06:30:04,367 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 06:30:04,370 - INFO - Cache expired, refreshing hospital document
+2025-04-21 06:30:04,371 - INFO - Fetching hospital info from Supabase...
+2025-04-21 06:30:04,432 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 06:30:04,439 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 06:30:04,448 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 06:30:05,465 - INFO - Generating speech with ElevenLabs (streaming) - Nurse Voice
+2025-04-21 06:30:05,466 - INFO - Streaming request to ElevenLabs API with text: How can I assist you today? 
+...
+2025-04-21 06:30:07,227 - INFO - HTTP Request: POST https://api.elevenlabs.io/v1/text-to-speech/oWAxZDx7w5VEj9dCyTzz/stream "HTTP/1.1 200 OK"
+2025-04-21 06:30:07,228 - INFO - Started receiving audio stream from ElevenLabs
+2025-04-21 06:30:07,277 - INFO - Completed streaming 106 chunks from ElevenLabs
+2025-04-21 06:30:13,630 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:30:13,720 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:30:13,723 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:30:13,771 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A30%3A13.724501&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:30:13,817 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:30:13,818 - INFO - No files scheduled for activation at this time
+2025-04-21 06:31:13,828 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:31:14,096 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:31:14,099 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:31:14,148 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A31%3A14.100025&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:31:14,194 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:31:14,196 - INFO - No files scheduled for activation at this time
+2025-04-21 06:32:14,200 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:32:14,326 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:32:14,330 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:32:14,384 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A32%3A14.331723&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:32:14,437 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:32:14,440 - INFO - No files scheduled for activation at this time
+2025-04-21 06:33:14,469 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:33:14,699 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:33:14,702 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:33:14,737 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A33%3A14.703110&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:33:14,771 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:33:14,772 - INFO - No files scheduled for activation at this time
+2025-04-21 06:34:14,795 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:34:14,934 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:34:14,938 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:34:14,993 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A34%3A14.939145&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:34:15,048 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:34:15,050 - INFO - No files scheduled for activation at this time
+2025-04-21 06:35:15,069 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:35:15,352 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:35:15,355 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:35:15,403 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A35%3A15.356019&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:35:15,449 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:35:15,451 - INFO - No files scheduled for activation at this time
+2025-04-21 06:36:15,458 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:36:15,556 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:36:15,565 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:36:15,614 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A36%3A15.565998&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:36:15,668 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:36:15,670 - INFO - No files scheduled for activation at this time
+2025-04-21 06:37:15,666 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:37:15,942 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:37:15,944 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:37:15,981 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A37%3A15.945517&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:37:16,031 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:37:16,033 - INFO - No files scheduled for activation at this time
+2025-04-21 06:38:16,043 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:38:16,149 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:38:16,151 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:38:16,192 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A38%3A16.151659&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:38:16,241 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:38:16,243 - INFO - No files scheduled for activation at this time
+2025-04-21 06:39:16,255 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:39:16,503 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:39:16,506 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:39:16,558 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A39%3A16.507341&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:39:16,607 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:39:16,609 - INFO - No files scheduled for activation at this time
+2025-04-21 06:40:16,583 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:40:16,742 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:40:16,744 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:40:16,787 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A40%3A16.745685&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:40:16,833 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:40:16,834 - INFO - No files scheduled for activation at this time
+2025-04-21 06:41:16,835 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:41:17,076 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:41:17,079 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:41:17,127 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A41%3A17.080116&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:41:17,178 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:41:17,180 - INFO - No files scheduled for activation at this time
+2025-04-21 06:42:17,189 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:42:17,291 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:42:17,294 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:42:17,348 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A42%3A17.295566&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:42:17,398 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:42:17,401 - INFO - No files scheduled for activation at this time
+2025-04-21 06:43:17,420 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:43:17,647 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:43:17,650 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:43:17,688 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A43%3A17.651382&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:43:17,738 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:43:17,740 - INFO - No files scheduled for activation at this time
+2025-04-21 06:44:17,767 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:44:17,872 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:44:17,875 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:44:17,927 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A44%3A17.877001&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:44:17,975 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:44:17,978 - INFO - No files scheduled for activation at this time
+2025-04-21 06:45:17,972 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:45:18,236 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:45:18,240 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:45:18,281 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A45%3A18.241170&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:45:18,329 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:45:18,332 - INFO - No files scheduled for activation at this time
+2025-04-21 06:46:18,355 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:46:18,465 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:46:18,468 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:46:18,515 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A46%3A18.468792&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:46:18,568 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:46:18,570 - INFO - No files scheduled for activation at this time
+2025-04-21 06:47:18,594 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:47:18,859 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:47:18,861 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:47:18,912 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A47%3A18.862274&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:47:18,963 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:47:18,965 - INFO - No files scheduled for activation at this time
+2025-04-21 06:48:18,966 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:48:19,085 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:48:19,088 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:48:19,124 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A48%3A19.088978&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:48:19,169 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:48:19,171 - INFO - No files scheduled for activation at this time
+2025-04-21 06:49:19,184 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:49:19,540 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:49:19,542 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:49:19,586 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A49%3A19.543103&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:49:19,628 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:49:19,630 - INFO - No files scheduled for activation at this time
+2025-04-21 06:50:19,650 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:50:19,761 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:50:19,763 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:50:19,816 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A50%3A19.765147&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:50:19,876 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:50:19,878 - INFO - No files scheduled for activation at this time
+2025-04-21 06:51:19,882 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:51:20,148 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:51:20,150 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:51:20,216 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A51%3A20.150795&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:51:20,278 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:51:20,280 - INFO - No files scheduled for activation at this time
+2025-04-21 06:52:20,299 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:52:20,431 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:52:20,434 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:52:20,487 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A52%3A20.435357&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:52:20,535 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:52:20,537 - INFO - No files scheduled for activation at this time
+2025-04-21 06:53:20,560 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:53:20,806 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:53:20,809 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:53:20,854 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A53%3A20.809556&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:53:20,898 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:53:20,900 - INFO - No files scheduled for activation at this time
+2025-04-21 06:54:20,907 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:54:21,059 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:54:21,066 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:54:21,118 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A54%3A21.066918&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:54:21,169 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:54:21,170 - INFO - No files scheduled for activation at this time
+2025-04-21 06:55:21,184 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:55:21,438 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:55:21,447 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:55:21,483 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A55%3A21.448272&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:55:21,530 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:55:21,533 - INFO - No files scheduled for activation at this time
+2025-04-21 06:56:21,527 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:56:21,656 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:56:21,662 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:56:21,709 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A56%3A21.663363&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:56:21,766 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:56:21,768 - INFO - No files scheduled for activation at this time
+2025-04-21 06:57:21,791 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:57:22,058 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:57:22,062 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:57:22,102 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A57%3A22.062917&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:57:22,144 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:57:22,146 - INFO - No files scheduled for activation at this time
+2025-04-21 06:58:22,149 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:58:22,273 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:58:22,350 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:58:22,401 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A58%3A22.350782&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:58:22,465 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:58:22,467 - INFO - No files scheduled for activation at this time
+2025-04-21 06:59:22,457 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 06:59:22,691 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 06:59:22,694 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 06:59:22,738 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T06%3A59%3A22.696010&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 06:59:22,782 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 06:59:22,785 - INFO - No files scheduled for activation at this time
+2025-04-21 07:00:22,797 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:00:22,911 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:00:22,918 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:00:22,965 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A00%3A22.919582&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:00:23,023 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:00:23,025 - INFO - No files scheduled for activation at this time
+2025-04-21 07:01:23,026 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:01:23,313 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:01:23,337 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:01:23,380 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A01%3A23.338479&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:01:23,428 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:01:23,431 - INFO - No files scheduled for activation at this time
+2025-04-21 07:02:23,448 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:02:23,562 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:02:23,568 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:02:23,622 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A02%3A23.569482&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:02:23,719 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:02:23,722 - INFO - No files scheduled for activation at this time
+2025-04-21 07:03:23,720 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:03:23,994 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:03:23,997 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:03:24,035 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A03%3A23.997651&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:03:24,123 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:03:24,126 - INFO - No files scheduled for activation at this time
+2025-04-21 07:04:24,139 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:04:24,268 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:04:24,276 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:04:24,338 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A04%3A24.277097&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:04:24,397 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:04:24,400 - INFO - No files scheduled for activation at this time
+2025-04-21 07:05:24,405 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:05:24,659 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:05:24,662 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:05:24,701 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A05%3A24.663307&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:05:24,750 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:05:24,752 - INFO - No files scheduled for activation at this time
+2025-04-21 07:06:24,779 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:06:24,920 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:06:24,924 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:06:24,978 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A06%3A24.925569&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:06:25,024 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:06:25,027 - INFO - No files scheduled for activation at this time
+2025-04-21 07:07:25,035 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:07:25,302 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:07:25,309 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:07:25,358 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A07%3A25.312994&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:07:25,405 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:07:25,409 - INFO - No files scheduled for activation at this time
+2025-04-21 07:08:25,428 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:08:25,546 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:08:25,552 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:08:25,617 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A08%3A25.553981&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:08:25,689 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:08:25,692 - INFO - No files scheduled for activation at this time
+2025-04-21 07:09:25,692 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:09:25,960 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:09:25,965 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:09:26,013 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A09%3A25.966322&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:09:26,053 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:09:26,055 - INFO - No files scheduled for activation at this time
+2025-04-21 07:10:26,066 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:10:26,167 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:10:26,169 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:10:26,239 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A10%3A26.170549&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:10:26,288 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:10:26,291 - INFO - No files scheduled for activation at this time
+2025-04-21 07:11:26,298 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:11:26,536 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:11:26,539 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:11:26,587 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A11%3A26.539529&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:11:26,630 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:11:26,632 - INFO - No files scheduled for activation at this time
+2025-04-21 07:12:26,647 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:12:26,774 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:12:26,776 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:12:26,815 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A12%3A26.777367&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:12:26,871 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:12:26,873 - INFO - No files scheduled for activation at this time
+2025-04-21 07:13:26,881 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:13:27,123 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:13:27,126 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:13:27,183 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A13%3A27.128068&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:13:27,228 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:13:27,232 - INFO - No files scheduled for activation at this time
+2025-04-21 07:14:18,174 - INFO - HTTP Request: POST https://api.mistral.ai/v1/ocr "HTTP/1.1 200 OK"
+2025-04-21 07:14:21,831 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 07:14:22,047 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 07:14:22,065 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 07:14:22,067 - INFO - Cache expired, refreshing hospital document
+2025-04-21 07:14:22,068 - INFO - Fetching hospital info from Supabase...
+2025-04-21 07:14:22,111 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 07:14:22,116 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 07:14:22,119 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 07:14:22,121 - INFO - Processing request with uploaded document content of length: 1285
+2025-04-21 07:14:27,217 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:14:27,309 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:14:27,312 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:14:27,360 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A14%3A27.313246&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:14:27,418 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:14:27,420 - INFO - No files scheduled for activation at this time
+2025-04-21 07:15:27,436 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:15:27,730 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:15:27,732 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:15:27,823 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A15%3A27.733206&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:15:27,967 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:15:27,968 - INFO - No files scheduled for activation at this time
+2025-04-21 07:15:59,635 - INFO - Fetching hospital info from Supabase...
+2025-04-21 07:16:00,463 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 07:16:00,472 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 07:16:00,473 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 07:16:01,699 - INFO - Google Cloud clients initialized successfully
+2025-04-21 07:16:03,291 - INFO - Starting up the application...
+2025-04-21 07:16:03,293 - INFO - Started background task for checking scheduled hospital info activations
+2025-04-21 07:16:03,293 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:16:04,054 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:16:04,062 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:16:04,111 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A16%3A04.063407&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:16:04,158 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:16:04,159 - INFO - No files scheduled for activation at this time
+2025-04-21 07:16:11,679 - INFO - Fetching hospital info from Supabase...
+2025-04-21 07:16:12,450 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 07:16:12,456 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 07:16:12,457 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 07:16:13,457 - INFO - Google Cloud clients initialized successfully
+2025-04-21 07:16:14,736 - INFO - Starting up the application...
+2025-04-21 07:16:14,737 - INFO - Started background task for checking scheduled hospital info activations
+2025-04-21 07:16:14,738 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:16:15,488 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:16:15,494 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:16:15,533 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A16%3A15.494765&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:16:15,593 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:16:15,595 - INFO - No files scheduled for activation at this time
+2025-04-21 07:16:49,677 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 07:16:49,865 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 07:16:49,877 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 07:17:02,550 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 07:17:02,684 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 07:17:02,686 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 07:17:15,593 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:17:15,838 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:17:15,842 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:17:15,909 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A17%3A15.844087&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:17:15,954 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:17:15,957 - INFO - No files scheduled for activation at this time
+2025-04-21 07:17:29,985 - INFO - HTTP Request: POST https://api.mistral.ai/v1/ocr "HTTP/1.1 200 OK"
+2025-04-21 07:17:31,882 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-04-21 07:17:32,019 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-04-21 07:17:32,022 - INFO - Retrieved 3 relevant chunks from vector store
+2025-04-21 07:17:32,023 - INFO - Processing request with uploaded document content of length: 1285
+2025-04-21 07:18:15,978 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:18:16,073 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:18:16,075 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:18:16,131 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A18%3A16.077071&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:18:16,169 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:18:16,171 - INFO - No files scheduled for activation at this time
+2025-04-21 07:19:16,172 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:19:16,410 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:19:16,413 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:19:16,469 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A19%3A16.413844&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:19:16,527 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:19:16,528 - INFO - No files scheduled for activation at this time
+2025-04-21 07:20:16,538 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:20:16,647 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:20:16,650 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:20:16,686 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A20%3A16.651616&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:20:16,733 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:20:16,735 - INFO - No files scheduled for activation at this time
+2025-04-21 07:21:16,727 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:21:16,995 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:21:17,005 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:21:17,047 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A21%3A17.005870&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:21:17,102 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:21:17,104 - INFO - No files scheduled for activation at this time
+2025-04-21 07:22:17,117 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:22:17,237 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:22:17,241 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:22:17,292 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A22%3A17.242301&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:22:17,344 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:22:17,345 - INFO - No files scheduled for activation at this time
+2025-04-21 07:23:17,358 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:23:17,646 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:23:17,649 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:23:17,694 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A23%3A17.649591&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:23:17,745 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:23:17,747 - INFO - No files scheduled for activation at this time
+2025-04-21 07:24:17,757 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:24:17,894 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:24:17,896 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:24:17,950 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A24%3A17.897532&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:24:18,021 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:24:18,023 - INFO - No files scheduled for activation at this time
+2025-04-21 07:25:18,036 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:25:18,297 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:25:18,300 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:25:18,357 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A25%3A18.300747&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:25:18,393 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:25:18,394 - INFO - No files scheduled for activation at this time
+2025-04-21 07:26:15,235 - INFO - Fetching hospital info from Supabase...
+2025-04-21 07:26:16,037 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 07:26:16,044 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 07:26:16,045 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 07:26:17,206 - INFO - Google Cloud clients initialized successfully
+2025-04-21 07:26:18,596 - INFO - Starting up the application...
+2025-04-21 07:26:18,597 - INFO - Started background task for checking scheduled hospital info activations
+2025-04-21 07:26:18,597 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:26:19,409 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:26:19,417 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:26:19,466 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A26%3A19.417717&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:26:19,521 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:26:19,523 - INFO - No files scheduled for activation at this time
+2025-04-21 07:26:46,120 - INFO - Fetching hospital info from Supabase...
+2025-04-21 07:26:46,876 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-04-21 07:26:46,884 - INFO - Retrieved hospital info from Supabase - ID: 46ef3824-48af-4356-84c1-600ecc055d02, Version: 8, File: hospital_info.txt
+2025-04-21 07:26:46,885 - INFO - Document too small for caching: 1144 tokens, using directly
+2025-04-21 07:26:47,908 - INFO - Google Cloud clients initialized successfully
+2025-04-21 07:26:49,219 - INFO - Starting up the application...
+2025-04-21 07:26:49,219 - INFO - Started background task for checking scheduled hospital info activations
+2025-04-21 07:26:49,220 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:26:49,976 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:26:49,983 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:26:50,030 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A26%3A49.984186&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:26:50,072 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:26:50,075 - INFO - No files scheduled for activation at this time
+2025-04-21 07:27:50,083 - INFO - Checking for scheduled hospital info activations...
+2025-04-21 07:27:50,301 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-04-21 07:27:50,304 - INFO - Current active file: ID: 46ef3824-48af-4356-84c1-600ecc055d02, Name: hospital_info.txt, Version: 8
+2025-04-21 07:27:50,341 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-04-21T07%3A27%3A50.305376&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-04-21 07:27:50,382 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-04-21 07:27:50,390 - INFO - No files scheduled for activation at this time

@@ -3,7 +3,7 @@
 import React, { FormEvent, useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { PaperclipIcon, Mic, Loader2 } from "lucide-react";
+import { PaperclipIcon, XIcon, FileIcon, FileTextIcon, ImageIcon, MaximizeIcon, MinimizeIcon } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -12,10 +12,8 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
-
 interface ChatInputProps {
-  onSendMessage: (message: string, documentData?: { fileName: string, fileType: string, fileContent: string, markdownContent?: string }) => void;
+  onSendMessage: (message: string, documentData?: { fileName: string, fileType: string, fileContent: string }) => void;
   isLoading?: boolean;
   draftMessage?: string;
 }
@@ -29,13 +27,11 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
   const [filePreview, setFilePreview] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [fileError, setFileError] = useState<string | null>(null);
-  const [isDictating, setIsDictating] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const prevLoadingState = useRef(isLoading);
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const audioChunksRef = useRef<Blob[]>([]);
 
   // Update message when draftMessage changes and focus the input
   useEffect(() => {
@@ -68,13 +64,6 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
     // Update ref for next render
     prevLoadingState.current = isLoading;
   }, [isLoading]);
-
-  // Cleanup resources when component unmounts
-  useEffect(() => {
-    return () => {
-      stopDictation();
-    };
-  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -147,89 +136,6 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
     }
   };
 
-  const startDictation = async () => {
-    if (isDictating || isLoading) return;
-    
-    try {
-      setIsDictating(true);
-      
-      // Request microphone access
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      
-      // Create media recorder
-      const mediaRecorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = mediaRecorder;
-      audioChunksRef.current = [];
-      
-      // Setup event handlers
-      mediaRecorder.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          audioChunksRef.current.push(event.data);
-        }
-      };
-      
-      mediaRecorder.onstop = async () => {
-        // Process recorded audio
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-        
-        try {
-          // Send to OpenAI Whisper for transcription
-          const response = await fetch(`${BACKEND_URL}/voice/ai/stt`, {
-            method: 'POST',
-            body: audioBlob,
-          });
-          
-          if (!response.ok) {
-            throw new Error(`Speech-to-text request failed with status: ${response.status}`);
-          }
-          
-          const data = await response.json();
-          const transcriptText = data.text || '';
-          
-          // Append the transcript to the current message
-          setMessage(prev => {
-            const newMessage = prev.trim() ? `${prev} ${transcriptText}` : transcriptText;
-            return newMessage;
-          });
-          
-          // Focus the input field
-          setTimeout(() => {
-            if (inputRef.current) {
-              inputRef.current.focus();
-            }
-          }, 100);
-          
-        } catch (error) {
-          console.error('Error processing speech:', error);
-        } finally {
-          // Release microphone access
-          stream.getTracks().forEach(track => track.stop());
-          setIsDictating(false);
-        }
-      };
-      
-      // Start recording - limit to 10 seconds max
-      mediaRecorder.start();
-      
-      // Automatically stop after 10 seconds
-      setTimeout(() => {
-        if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
-          stopDictation();
-        }
-      }, 10000);
-      
-    } catch (error) {
-      console.error('Error accessing microphone:', error);
-      setIsDictating(false);
-    }
-  };
-  
-  const stopDictation = () => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
-      mediaRecorderRef.current.stop();
-    }
-  };
-
   const handleFileSelect = (file: File) => {
     setFileError(null);
     if (file) {
@@ -247,15 +153,22 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
       
       setUploadedFile(file);
       
-      // Create preview for images
+      // Create preview for images and PDFs
       if (file.type.startsWith('image/')) {
         const reader = new FileReader();
         reader.onloadend = () => {
           setFilePreview(reader.result as string);
         };
         reader.readAsDataURL(file);
+      } else if (file.type === 'application/pdf') {
+        // For PDFs, create a data URL to use in the PDF viewer
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setFilePreview(reader.result as string);
+        };
+        reader.readAsDataURL(file);
       } else {
-        // For PDFs, just show the file name
+        // For other files, just show the file name
         setFilePreview(null);
       }
     }
@@ -289,52 +202,51 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
     }
   };
 
+  // Get appropriate icon for file type
+  const getFileIcon = () => {
+    if (!uploadedFile) return null;
+    
+    if (uploadedFile.type.startsWith('image/')) {
+      return <ImageIcon className="h-3 w-3 text-blue-500 flex-shrink-0" />;
+    } else if (uploadedFile.type === 'application/pdf') {
+      return <FileTextIcon className="h-3 w-3 text-red-500 flex-shrink-0" />;
+    } else {
+      return <FileIcon className="h-3 w-3 text-gray-500 flex-shrink-0" />;
+    }
+  };
+  
+  // Get truncated filename
+  const getTruncatedFileName = () => {
+    if (!uploadedFile) return '';
+    
+    const maxLength = 15;
+    const fileName = uploadedFile.name;
+    
+    if (fileName.length <= maxLength) return fileName;
+    
+    const extension = fileName.split('.').pop() || '';
+    const nameWithoutExt = fileName.substring(0, fileName.length - extension.length - 1);
+    
+    if (nameWithoutExt.length <= maxLength - 3 - extension.length) {
+      return fileName;
+    }
+    
+    const truncatedName = nameWithoutExt.substring(0, maxLength - 3 - extension.length) + '...';
+    return truncatedName + '.' + extension;
+  };
+
   return (
     <>
       <form onSubmit={handleSubmit} className="flex items-center w-full gap-2">
         <div className="relative flex-1">
-          <Input
-            placeholder={isLoading ? "Processing your question..." : uploadedFile ? `Message with attached ${uploadedFile.name}` : isDictating ? "Listening..." : "Type your medical question..."}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className={`pr-24 frosted-input focus:border-green-300/50 focus:ring-green-200/50 dark:focus:border-green-500/30 dark:focus:ring-green-500/20 ${isLoading ? 'text-gray-500 dark:text-gray-400' : ''} ${isDictating ? 'animate-pulse' : ''}`}
-            disabled={isLoading || isUploading}
-            autoFocus
-            ref={inputRef}
-          />
-          
-          {/* Dictation button */}
-          <Button
-            type="button"
-            size="icon"
-            variant={isDictating ? "default" : "ghost"}
-            onClick={isDictating ? stopDictation : startDictation}
-            className={`absolute right-16 top-1/2 transform -translate-y-1/2 h-8 w-8 ${
-              isDictating 
-                ? "text-white bg-green-500 hover:bg-green-600"
-                : "text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-            }`}
-            disabled={isLoading || isUploading}
-            title={isDictating ? "Stop dictating" : "Start dictation"}
-          >
-            {isDictating ? (
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-              </span>
-            ) : (
-              <Mic className="h-5 w-5" />
-            )}
-          </Button>
-          
-          {/* Attachment button */}
+          {/* Attachment button - moved to left */}
           <Button
             type="button"
             size="icon"
             variant="ghost"
             onClick={() => setShowUploadModal(true)}
-            className="absolute right-8 top-1/2 transform -translate-y-1/2 h-8 w-8 text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-            disabled={isLoading || isUploading || isDictating}
+            className="absolute left-2 top-1/2 transform -translate-y-1/2 h-8 w-8 text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 z-10"
+            disabled={isLoading || isUploading}
           >
             <PaperclipIcon className="h-5 w-5" />
             {uploadedFile && (
@@ -342,16 +254,72 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
             )}
           </Button>
           
+          <div className="relative">
+            {/* Inline file indicator - moved above input */}
+            {uploadedFile && (
+              <div 
+                className="absolute left-0 -top-9 flex items-center max-w-[200px] bg-blue-100/80 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full py-1 px-2.5 text-xs border border-blue-200 dark:border-blue-800 z-20 shadow-sm cursor-pointer hover:bg-blue-200/80 dark:hover:bg-blue-800/40 transition-colors"
+                onClick={() => setShowUploadModal(true)}
+              >
+                <div className="flex items-center gap-1.5 truncate">
+                  {getFileIcon()}
+                  <span className="truncate">{getTruncatedFileName()}</span>
+                </div>
+                <button 
+                  type="button"
+                  className="ml-1.5 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setUploadedFile(null);
+                    setFilePreview(null);
+                  }}
+                >
+                  <XIcon className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+            
+            <Input
+              placeholder={isLoading ? "Processing your question..." : "Type your medical question..."}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className={`pl-10 pr-10 frosted-input focus:border-green-300/50 focus:ring-green-200/50 dark:focus:border-green-500/30 dark:focus:ring-green-500/20 ${isLoading ? 'text-gray-500 dark:text-gray-400' : ''}`}
+              disabled={isLoading || isUploading}
+              autoFocus
+              ref={inputRef}
+            />
+          </div>
+          
           {/* Send button */}
           <Button
             type="submit"
             size="icon"
             variant="ghost"
-            className="absolute right-0 top-1/2 transform -translate-y-1/2 h-8 w-8 text-gray-400 dark:text-gray-500"
+            className="absolute right-2 top-1/2 transform -translate-y-1/2 h-8 w-8 text-gray-400 dark:text-gray-500"
             disabled={!message.trim() || isLoading || isUploading}
           >
             {isLoading || isUploading ? (
-              <Loader2 className="h-5 w-5 animate-spin text-green-500 dark:text-green-400" />
+              <svg 
+                className="animate-spin w-5 h-5 text-green-500 dark:text-green-400" 
+                xmlns="http://www.w3.org/2000/svg" 
+                fill="none" 
+                viewBox="0 0 24 24"
+              >
+                <circle 
+                  className="opacity-25" 
+                  cx="12" 
+                  cy="12" 
+                  r="10" 
+                  stroke="currentColor" 
+                  strokeWidth="4"
+                ></circle>
+                <path 
+                  className="opacity-75" 
+                  fill="currentColor" 
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
+              </svg>
             ) : (
               <svg 
                 xmlns="http://www.w3.org/2000/svg"
@@ -374,14 +342,25 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
       {/* File Upload Dialog */}
       <Dialog open={showUploadModal} onOpenChange={(open) => {
         if (!isUploading) {
+          if (!open && isFullScreen) {
+            // If closing when in fullscreen, just exit fullscreen instead
+            setIsFullScreen(false);
+            return;
+          }
+          
           setShowUploadModal(open);
           if (!open) {
+            // Always clear file and preview when dialog is closed in small screen mode
+            // This includes clicking the X/close button
             setFileError(null);
+            setIsFullScreen(false);
+            setUploadedFile(null);
+            setFilePreview(null);
           }
         }
       }}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
+        <DialogContent className={isFullScreen ? "sm:max-w-[95vw] h-[90vh] max-h-[90vh]" : "sm:max-w-md"}>
+          <DialogHeader className="flex flex-row justify-between items-center">
             <DialogTitle>Upload Document</DialogTitle>
           </DialogHeader>
           
@@ -402,7 +381,7 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
             </div>
           ) : (
             <div 
-              className={`flex flex-col items-center justify-center border-2 border-dashed ${dragActive ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : fileError ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'} rounded-lg p-6 transition-colors`}
+              className={`flex flex-col items-center justify-center border-2 border-dashed ${dragActive ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : fileError ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'} rounded-lg p-6 transition-colors ${isFullScreen ? 'h-full overflow-y-auto' : ''}`}
               onDragEnter={handleDrag}
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
@@ -415,9 +394,46 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
               )}
               
               {filePreview ? (
-                <div className="flex flex-col items-center">
+                <div className={`flex flex-col items-center ${isFullScreen ? 'h-full w-full' : ''}`}>
                   {uploadedFile?.type.startsWith('image/') ? (
-                    <img src={filePreview} alt="Preview" className="max-h-40 max-w-full mb-4 rounded-lg shadow-md" />
+                    <div className="relative w-full">
+                      <img src={filePreview} alt="Preview" className={`${isFullScreen ? 'max-h-[65vh] max-w-full object-contain' : 'max-h-40 max-w-full'} mb-4 rounded-lg shadow-md mx-auto`} />
+                      {(uploadedFile?.type.startsWith('image/') || uploadedFile?.type === 'application/pdf') && (
+                        <Button 
+                          variant="secondary" 
+                          size="icon"
+                          onClick={() => setIsFullScreen(!isFullScreen)}
+                          className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
+                        >
+                          {isFullScreen ? <MinimizeIcon className="h-3.5 w-3.5" /> : <MaximizeIcon className="h-3.5 w-3.5" />}
+                        </Button>
+                      )}
+                    </div>
+                  ) : uploadedFile?.type === 'application/pdf' ? (
+                    <div className={`relative mb-4 rounded-lg shadow-md overflow-hidden ${isFullScreen ? 'h-[65vh] w-full' : 'h-[200px] w-full max-w-[300px]'}`}>
+                      <object 
+                        data={filePreview} 
+                        type="application/pdf" 
+                        className="w-full h-full"
+                      >
+                        <div className="flex items-center justify-center w-full h-full bg-gray-100 dark:bg-gray-800 p-4 text-center">
+                          <div>
+                            <FileTextIcon className="w-10 h-10 text-red-500 mx-auto mb-2" />
+                            <p className="text-sm text-gray-600 dark:text-gray-300">PDF preview not available</p>
+                          </div>
+                        </div>
+                      </object>
+                      {!isFullScreen && (uploadedFile?.type.startsWith('image/') || uploadedFile?.type === 'application/pdf') && (
+                        <Button 
+                          variant="secondary" 
+                          size="icon"
+                          onClick={() => setIsFullScreen(!isFullScreen)}
+                          className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
+                        >
+                          <MaximizeIcon className="h-3.5 w-3.5" />
+                        </Button>
+                      )}
+                    </div>
                   ) : (
                     <div className="flex items-center justify-center w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-lg mb-4">
                       <svg className="w-10 h-10 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
@@ -425,18 +441,22 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                       </svg>
                     </div>
                   )}
-                  <p className="text-sm text-center text-gray-600 dark:text-gray-300 mt-2">{uploadedFile?.name}</p>
-                  <Button 
-                    variant="destructive" 
-                    size="sm" 
-                    className="mt-4"
-                    onClick={() => {
-                      setUploadedFile(null);
-                      setFilePreview(null);
-                    }}
-                  >
-                    Remove
-                  </Button>
+                  {!isFullScreen && (
+                    <>
+                      <p className="text-sm text-center text-gray-600 dark:text-gray-300 mt-2">{uploadedFile?.name}</p>
+                      <Button 
+                        variant="destructive" 
+                        size="sm" 
+                        className="mt-4"
+                        onClick={() => {
+                          setUploadedFile(null);
+                          setFilePreview(null);
+                        }}
+                      >
+                        Remove
+                      </Button>
+                    </>
+                  )}
                 </div>
               ) : (
                 <>
@@ -468,11 +488,16 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
             </div>
           )}
           
-          <DialogFooter className="flex justify-between">
+          <DialogFooter className="flex justify-between items-center gap-2 mt-4 px-2">
             <Button 
               variant="outline" 
-              onClick={() => setShowUploadModal(false)}
+              onClick={() => {
+                setShowUploadModal(false);
+                setUploadedFile(null);
+                setFilePreview(null);
+              }}
               disabled={isUploading}
+              className="flex-1"
             >
               Cancel
             </Button>
@@ -481,6 +506,7 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                 setShowUploadModal(false);
               }}
               disabled={!uploadedFile || isUploading}
+              className="flex-1"
             >
               Use Document
             </Button>

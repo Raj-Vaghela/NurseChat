@@ -562,3 +562,23 @@
     opacity: 0.7;
   }
 }
+
+/* Style the close button in fullscreen mode */
+.sm\:max-w-\[95vw\] [data-radix-dialog-close] {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  background-color: white;
+  border-radius: 9999px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dark .sm\:max-w-\[95vw\] [data-radix-dialog-close] {
+  background-color: #1e293b;
+  color: white;
+}

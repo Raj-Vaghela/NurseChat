@@ -204,7 +204,7 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
   
   // Handle keyboard navigation through messages
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowUp') {
         e.preventDefault();
         setCurrentFocusIndex(prev => Math.max(prev - 1, 0));
@@ -659,7 +659,7 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
               const buffer = bufferQueue.shift();
               if (buffer) {
                 try {
-                  sourceBuffer.appendBuffer(buffer);
+                  sourceBuffer.appendBuffer(buffer as ArrayBuffer);
                 } catch (e) {
                   console.error("Error appending buffer:", e);
                   // Continue processing queue despite error
@@ -759,7 +759,7 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
                 
                 try {
                   // Add chunk to buffer queue
-                  bufferQueue.push(value.buffer);
+                  bufferQueue.push(value.buffer as ArrayBuffer);
                   processQueue();
                 } catch (error) {
                   console.warn("Error processing audio chunk:", error);
@@ -844,7 +844,7 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
   }, [currentFocusIndex, messages.length]);
 
   // Scroll event handler for focused scrolling
-  const handleScroll = useCallback((event) => {
+  const handleScroll = useCallback((event: WheelEvent) => {
     event.preventDefault();
     if (isThrottled.current || messages.length === 0) {
       return;
@@ -877,11 +877,11 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
       // Touch events for mobile
       let touchStartY = 0;
       
-      const handleTouchStart = (e) => {
+      const handleTouchStart = (e: TouchEvent) => {
         touchStartY = e.touches[0].clientY;
       };
       
-      const handleTouchMove = (e) => {
+      const handleTouchMove = (e: TouchEvent) => {
         if (isThrottled.current) return;
         
         const touchY = e.touches[0].clientY;
@@ -1071,38 +1071,36 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
             {messages.map((message, index) => (
               <motion.div
                 key={index}
-                ref={el => messageRefs.current[index] = el}
+                ref={(el) => { messageRefs.current[index] = el; }}
                 className="flex my-3"
                 style={{ justifyContent: message.isUser ? 'flex-end' : 'flex-start' }}
-                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ 
                   type: "spring",
-                  stiffness: 400,
-                  damping: 28,
-                  mass: 0.8,
-                  duration: 0.5,
-                  delay: index === messages.length - 1 ? 0 : 0
+                  stiffness: 260,
+                  damping: 20,
+                  duration: 0.3
                 }}
               >
                 <div 
                   className={`${index === currentFocusIndex ? 'z-10' : 'z-0'} relative`}
                   style={{
-                    transform: `scale(${index === currentFocusIndex ? 1 : 0.85 + Math.max(0, 1 - Math.abs(index - currentFocusIndex) * 0.15)})`,
+                    transform: `scale(${index === currentFocusIndex ? 1 : 0.85})`,
                     transformOrigin: message.isUser ? 'right center' : 'left center',
-                    opacity: index === currentFocusIndex ? 1 : Math.max(0.7, 1 - Math.abs(index - currentFocusIndex) * 0.15),
-                    transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease'
+                    opacity: index === currentFocusIndex ? 1 : 0.7,
+                    transition: 'transform 0.7s ease, opacity 0.7s ease'
                   }}
                 >
                   {index !== currentFocusIndex && (
                     <div 
                       className={`absolute inset-0 rounded-2xl pointer-events-none ${
                         Math.abs(index - currentFocusIndex) === 1 
-                          ? 'bg-white/10 dark:bg-gray-900/10 backdrop-blur-[1px]'
-                          : 'bg-white/20 dark:bg-gray-900/20 backdrop-blur-[2px]'
+                          ? 'bg-white/20 dark:bg-gray-900/20 backdrop-blur-[1px]'
+                          : 'bg-white/30 dark:bg-gray-900/30 backdrop-blur-[2px]'
                       }`}
                       style={{
-                        opacity: Math.min(0.4, 0.15 + (Math.abs(index - currentFocusIndex) * 0.05))
+                        opacity: Math.min(0.6, 0.2 + (Math.abs(index - currentFocusIndex) * 0.1))
                       }}
                     />
                   )}

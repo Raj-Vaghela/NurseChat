@@ -2,7 +2,12 @@
 
 import { useTheme } from '@/components/theme-provider'
 
-export function AdminHeader({ title, user }) {
+interface AdminHeaderProps {
+  title: string;
+  user: { email?: string };
+}
+
+export function AdminHeader({ title, user }: AdminHeaderProps) {
   const { theme, setTheme } = useTheme()
 
   const toggleTheme = () => {
