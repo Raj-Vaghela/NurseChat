@@ -4,12 +4,16 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { FileUp, Upload } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { User, Stethoscope } from 'lucide-react';
 
 const MistralOCRTest = () => {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [currentFocusIndex, setCurrentFocusIndex] = useState<number | null>(null);
+  const messageRefs = React.useRef<HTMLDivElement[]>([]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {

@@ -1074,40 +1074,42 @@ export default function VoiceInterface({ embedded = false }: VoiceInterfaceProps
                 ref={el => messageRefs.current[index] = el}
                 className="flex my-3"
                 style={{ justifyContent: message.isUser ? 'flex-end' : 'flex-start' }}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ 
                   type: "spring",
-                  stiffness: 260,
-                  damping: 20,
-                  duration: 0.3
+                  stiffness: 400,
+                  damping: 28,
+                  mass: 0.8,
+                  duration: 0.5,
+                  delay: index === messages.length - 1 ? 0 : 0
                 }}
               >
                 <div 
                   className={`${index === currentFocusIndex ? 'z-10' : 'z-0'} relative`}
                   style={{
-                    transform: `scale(${index === currentFocusIndex ? 1 : 0.85})`,
+                    transform: `scale(${index === currentFocusIndex ? 1 : 0.85 + Math.max(0, 1 - Math.abs(index - currentFocusIndex) * 0.15)})`,
                     transformOrigin: message.isUser ? 'right center' : 'left center',
-                    opacity: index === currentFocusIndex ? 1 : 0.7,
-                    transition: 'transform 0.7s ease, opacity 0.7s ease'
+                    opacity: index === currentFocusIndex ? 1 : Math.max(0.7, 1 - Math.abs(index - currentFocusIndex) * 0.15),
+                    transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease'
                   }}
                 >
                   {index !== currentFocusIndex && (
                     <div 
                       className={`absolute inset-0 rounded-2xl pointer-events-none ${
                         Math.abs(index - currentFocusIndex) === 1 
-                          ? 'bg-white/20 dark:bg-gray-900/20 backdrop-blur-[1px]'
-                          : 'bg-white/30 dark:bg-gray-900/30 backdrop-blur-[2px]'
+                          ? 'bg-white/10 dark:bg-gray-900/10 backdrop-blur-[1px]'
+                          : 'bg-white/20 dark:bg-gray-900/20 backdrop-blur-[2px]'
                       }`}
                       style={{
-                        opacity: Math.min(0.6, 0.2 + (Math.abs(index - currentFocusIndex) * 0.1))
+                        opacity: Math.min(0.4, 0.15 + (Math.abs(index - currentFocusIndex) * 0.05))
                       }}
                     />
                   )}
                   <div 
-                    className={`max-w-[85%] frosted-bubble-${message.isUser ? 'blue' : 'green'} ${
+                    className={`frosted-bubble-${message.isUser ? 'blue' : 'green'} ${
                       darkMode ? `frosted-bubble-${message.isUser ? 'blue' : 'green'}-dark` : ''
-                    } relative inline-block px-4 py-2 rounded-2xl text-sm md:text-base ${
+                    } relative inline-block px-4 py-2 rounded-2xl max-w-[85%] text-sm md:text-base ${
                       index === messages.length - 1 && isPlaying && !message.isUser ? 'animate-pulse-subtle' : ''
                     }`}
                   >

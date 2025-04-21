@@ -6,7 +6,12 @@ export async function POST(request: Request) {
     // Extract the request body
     const body = await request.json();
     
+    // Log document content for debugging
+    console.log("Chat API received document content:", 
+      body.document_content ? `${body.document_content.substring(0, 200)}...` : "None");
+    
     // Make a direct POST request to the backend
+    // The body already contains the document_content field from ChatContainer
     const response = await axios.post('http://localhost:8000/ai/chat', body, {
       headers: {
         'Content-Type': 'application/json',
