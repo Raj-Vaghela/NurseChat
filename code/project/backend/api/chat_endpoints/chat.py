@@ -86,22 +86,22 @@ class HospitalDocumentCache:
         self.supabase = supabase_client
         self.cached_content = None
         self.document_text = ""
-        self.document_path = config.document_path  # Keep for fallback
         self.last_refresh_time = 0
         self.cache_refresh_interval = 300  # Refresh cache every 5 minutes (changed from 1 hour)
         self.active_file_info = {"source": "none", "id": None, "version": None, "file_name": None}
+        self.hospital_info_available = False
         self.cache_document()
 
     def cache_document(self):
         try:
-            # First try to get from Supabase
+            # Try to get from Supabase
             current_time = time.time()
-            if current_time - self.last_refresh_time < self.cache_refresh_interval and self.document_text:
+            if current_time - self.last_refresh_time < self.cache_refresh_interval and self.document_text and self.hospital_info_available:
                 logger.info(f"Using cached hospital document from {self.active_file_info['source']} " +
                            (f"[ID: {self.active_file_info['id']}, Version: {self.active_file_info['version']}, " +
                             f"File: {self.active_file_info['file_name']}]" 
                             if self.active_file_info['source'] == 'supabase' else 
-                            f"[File: {self.document_path}]"))
+                            f"[Hospital information unavailable]"))
                 return
 
             # Get the active hospital info file from Supabase
@@ -122,25 +122,29 @@ class HospitalDocumentCache:
                     "version": file_data["version"],
                     "file_name": file_data["file_name"]
                 }
+                self.hospital_info_available = True
                 logger.info(f"Retrieved hospital info from Supabase - " +
                            f"ID: {file_data['id']}, Version: {file_data['version']}, " +
                            f"File: {file_data['file_name']}")
                 self.last_refresh_time = current_time
             else:
-                # Fallback to local file if no document in Supabase
-                logger.warning("No active hospital info file found in Supabase, falling back to local file")
-                with open(self.document_path, "r", encoding="utf-8") as f:
-                    self.document_text = f.read()
+                # No active document found in Supabase
+                logger.warning("No active hospital info file found in Supabase")
+                self.document_text = "Hospital information is currently unavailable."
                 self.active_file_info = {
-                    "source": "local_file",
+                    "source": "unavailable",
                     "id": None,
                     "version": None,
-                    "file_name": self.document_path
+                    "file_name": None
                 }
-                logger.info(f"Using local file: {self.document_path}")
+                self.hospital_info_available = False
                 self.last_refresh_time = current_time
             
-            # Cache with Gemini if document is large enough
+            # Cache with Gemini if document is large enough and hospital info is available
+            if not self.hospital_info_available:
+                logger.info("Hospital information unavailable, skipping Gemini caching")
+                return
+                
             token_count = len(self.document_text.split())
             if token_count < 32768:
                 logger.info(f"Document too small for caching: {token_count} tokens, using directly")
@@ -159,36 +163,23 @@ class HospitalDocumentCache:
             logger.info("Hospital document cached with Gemini API")
         except Exception as e:
             logger.error(f"Failed to cache hospital document: {str(e)}")
-            try:
-                # Last resort fallback - try to read from local file if Supabase fails
-                if not self.document_text:
-                    logger.warning("Attempting to read from local file as fallback")
-                    with open(self.document_path, "r", encoding="utf-8") as f:
-                        self.document_text = f.read()
-                    self.active_file_info = {
-                        "source": "local_file_fallback",
-                        "id": None,
-                        "version": None,
-                        "file_name": self.document_path
-                    }
-                    logger.info(f"Using local file fallback: {self.document_path}")
-                    self.last_refresh_time = current_time
-            except Exception as file_error:
-                logger.error(f"Failed to read local file as fallback: {str(file_error)}")
-                self.document_text = "Hospital information is currently unavailable."
-                self.active_file_info = {
-                    "source": "error_fallback",
-                    "id": None,
-                    "version": None,
-                    "file_name": None
-                }
+            self.document_text = "Hospital information is currently unavailable."
+            self.active_file_info = {
+                "source": "error",
+                "id": None,
+                "version": None,
+                "file_name": None
+            }
+            self.hospital_info_available = False
+            self.cached_content = None
+            self.last_refresh_time = current_time
 
-    def get_document_content(self) -> tuple[Optional[any], str]:
+    def get_document_content(self) -> tuple[Optional[any], str, bool]:
         # Check if we need to refresh the cache
         if time.time() - self.last_refresh_time >= self.cache_refresh_interval:
             logger.info("Cache expired, refreshing hospital document")
             self.cache_document()
-        return self.cached_content, self.document_text
+        return self.cached_content, self.document_text, self.hospital_info_available
 
 # ----- Vector Store (Pure RAG) -----
 class VectorStore:
@@ -257,7 +248,21 @@ class NurseAssistantService:
         vector_context, metadata = self.vector_store.retrieve_relevant_context(full_query)
 
         # Get hospital document content
-        cached_content, document_text = self.document_cache.get_document_content()
+        cached_content, document_text, hospital_info_available = self.document_cache.get_document_content()
+
+        # Hospital info status note for the prompt
+        hospital_availability_note = ""
+        if not hospital_info_available:
+            hospital_availability_note = """
+IMPORTANT: Hospital specific information is currently unavailable. You cannot provide any specific details about:
+- Hospital ward locations or names
+- Specific doctor names or schedules
+- Hospital department locations or hours
+- Hospital facilities or their locations
+- Hospital directions or navigation instructions
+
+If the user asks about any hospital-specific information, inform them that you currently don't have access to specific hospital information and cannot provide those details at this time.
+"""
 
         # Build prompt with vector context, hospital document, and uploaded document content
         system_prompt = f"""
@@ -272,6 +277,8 @@ Key Communication Guidelines:
 - Recommend seeing a specialist when appropriate
 - Respond in a caring, nurse-like manner
 - Do not book appointments, instead suggest appropriate timings to visit appropriate departments and personals according to the Hospital Document
+
+{hospital_availability_note}
 
 Response Format:
 - Summarize symptoms quickly
@@ -311,7 +318,7 @@ Medical Context (from vector store):
 {vector_context if vector_context else "No medical context available."}
 
 Hospital Document (for hospital-related questions and directions):
-{document_text if not cached_content else "[Using cached hospital document for hospital-related information and directions.]"}
+{document_text if hospital_info_available and not cached_content else "[Using cached hospital document for hospital-related information and directions.]" if hospital_info_available else "Hospital specific information is currently unavailable."}
 
 Uploaded Document Content:
 {document_content if document_content else "No document was uploaded with this query."}
@@ -336,7 +343,7 @@ Conversation History:
         try:
             model = genai.GenerativeModel("gemini-1.5-pro-001")
            
-            if cached_content:
+            if cached_content and hospital_info_available:
                 response = model.generate_content(
                     contents=[{"role": "user", "parts": [{"text": system_prompt}]}],
                     cached_content=cached_content.name
