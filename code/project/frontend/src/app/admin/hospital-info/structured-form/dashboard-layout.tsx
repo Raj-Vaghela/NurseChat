@@ -13,10 +13,11 @@ interface NavItemProps {
   count: number;
   isActive: boolean;
   isComplete: boolean;
+  isInvalid?: boolean;
   onClick: () => void;
 }
 
-const NavItem = ({ title, count, isActive, isComplete, onClick }: NavItemProps) => (
+const NavItem = ({ title, count, isActive, isComplete, isInvalid, onClick }: NavItemProps) => (
   <div
     className={cn(
       "flex items-center justify-between py-2 px-3 rounded-md cursor-pointer mb-1",
@@ -27,7 +28,9 @@ const NavItem = ({ title, count, isActive, isComplete, onClick }: NavItemProps) 
     onClick={onClick}
   >
     <div className="flex items-center">
-      {isComplete ? (
+      {isInvalid ? (
+        <AlertCircle className="h-4 w-4 mr-2 text-red-500" />
+      ) : isComplete ? (
         <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
       ) : (
         <AlertCircle className="h-4 w-4 mr-2 text-gray-400" />
@@ -58,6 +61,7 @@ interface DashboardLayoutProps {
   onDownload: () => void;
   isSaving?: boolean;
   saveButtonText?: string;
+  invalidSections?: string[];
 }
 
 export function DashboardLayout({
@@ -70,7 +74,8 @@ export function DashboardLayout({
   onPreviewToggle,
   onDownload,
   isSaving = false,
-  saveButtonText = "Save Changes"
+  saveButtonText = "Save Changes",
+  invalidSections = []
 }: DashboardLayoutProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -100,6 +105,7 @@ export function DashboardLayout({
                   count={section.count}
                   isActive={activeSection === section.id}
                   isComplete={section.isComplete}
+                  isInvalid={invalidSections.includes(section.id)}
                   onClick={() => onSectionChange(section.id)}
                 />
               ))
@@ -115,7 +121,9 @@ export function DashboardLayout({
                   )}
                   onClick={() => onSectionChange(section.id)}
                 >
-                  {section.isComplete ? (
+                  {invalidSections.includes(section.id) ? (
+                    <AlertCircle className="h-5 w-5 text-red-500" />
+                  ) : section.isComplete ? (
                     <CheckCircle className="h-5 w-5 text-green-500" />
                   ) : (
                     <AlertCircle className="h-5 w-5 text-gray-400" />

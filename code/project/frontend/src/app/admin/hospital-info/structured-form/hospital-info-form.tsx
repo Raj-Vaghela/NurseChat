@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 // Replace sonner with a simple notification function
 import ReactMarkdown from 'react-markdown';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Trash2, Loader2, AlertCircle, X, Eye, Maximize2, CheckCircle, CalendarClock } from 'lucide-react';
+import { PlusCircle, Trash2, Loader2, AlertCircle, X, Eye, Maximize2, CheckCircle, CalendarClock, Download, RefreshCw } from 'lucide-react';
 import { DashboardLayout } from './dashboard-layout';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth-context';
@@ -21,10 +21,139 @@ declare global {
   }
 }
 
+// Create a toast container if it doesn't exist
+function createToastContainer() {
+  let container = document.getElementById('toast-container');
+  
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    container.className = 'fixed top-4 left-1/2 -translate-x-1/2 flex flex-col gap-2 z-50 pointer-events-none';
+    container.style.transition = 'opacity 0.3s';
+    document.body.appendChild(container);
+  }
+  
+  return container;
+}
+
+// Override console.error to prevent specific messages from being logged
+const originalConsoleError = console.error;
+console.error = function (...args) {
+  // Check if this is one of our toast error messages
+  const suppressedErrors = [
+    'Cannot load current file. File structure does not match the form.',
+    'No active hospital information file found',
+    'No draft found. You can load the active file or start fresh.',
+    'Failed to save draft',
+    'Draft saved successfully',
+    'Your draft has been loaded'
+  ];
+  
+  // If any of our suppressed errors are in the message, don't log to console
+  if (args.length > 0 && typeof args[0] === 'string') {
+    const messageStr = args[0].toString();
+    for (const suppressedError of suppressedErrors) {
+      if (messageStr.includes(suppressedError)) {
+        // Skip logging this error
+        return;
+      }
+    }
+  }
+  
+  // For all other errors, use the original console.error
+  originalConsoleError.apply(console, args);
+};
+
 // Simple toast/notification function to replace sonner
 const toast = {
-  success: (message: string) => console.log('✅ ' + message),
-  error: (message: string) => console.error('❌ ' + message)
+  success: (message: string) => {
+    const toastContainer = createToastContainer();
+    const toast = document.createElement('div');
+    toast.className = 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 backdrop-blur-sm border border-green-100 dark:border-green-800/30 mb-2 pointer-events-auto w-80';
+    toast.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+    </svg>
+    <span class="line-clamp-3">${message}</span>`;
+    toastContainer.appendChild(toast);
+    
+    // Animate the toast
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(10px)';
+    toast.style.transition = 'opacity 0.3s, transform 0.3s';
+    
+    // Force a reflow to ensure the transition works
+    void toast.offsetWidth;
+    
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(-10px)';
+      setTimeout(() => toast.remove(), 300);
+    }, 5000);
+    
+    console.log('✅ ' + message);
+  },
+  error: (message: string) => {
+    const toastContainer = createToastContainer();
+    const toast = document.createElement('div');
+    toast.className = 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 backdrop-blur-sm border border-red-100 dark:border-red-800/30 mb-2 pointer-events-auto w-80';
+    toast.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+    </svg>
+    <span class="line-clamp-3">${message}</span>`;
+    toastContainer.appendChild(toast);
+    
+    // Animate the toast
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(10px)';
+    toast.style.transition = 'opacity 0.3s, transform 0.3s';
+    
+    // Force a reflow to ensure the transition works
+    void toast.offsetWidth;
+    
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(-10px)';
+      setTimeout(() => toast.remove(), 300);
+    }, 5000);
+    
+    // Don't use console.error here to avoid duplicate logs
+    console.log('❌ ' + message);
+  },
+  info: (message: string) => {
+    const toastContainer = createToastContainer();
+    const toast = document.createElement('div');
+    toast.className = 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 backdrop-blur-sm border border-blue-100 dark:border-blue-800/30 mb-2 pointer-events-auto w-80';
+    toast.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zm-1 4a1 1 0 01-1 1h-1a1 1 0 010-2h1a1 1 0 011 1zm3 4a1 1 0 01-1 1h-1a1 1 0 010-2h1a1 1 0 011 1z" clip-rule="evenodd" />
+    </svg>
+    <span class="line-clamp-3">${message}</span>`;
+    toastContainer.appendChild(toast);
+    
+    // Animate the toast
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(10px)';
+    toast.style.transition = 'opacity 0.3s, transform 0.3s';
+    
+    // Force a reflow to ensure the transition works
+    void toast.offsetWidth;
+    
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(-10px)';
+      setTimeout(() => toast.remove(), 300);
+    }, 5000);
+    
+    console.log('ℹ️ ' + message);
+  }
 };
 
 // Alert component for error message display
@@ -362,6 +491,70 @@ const ActivationOptions = ({
   );
 };
 
+// Validation Error Modal Component
+const ValidationErrorModal = ({ isOpen, onClose, invalidSections, allSections, onNavigate }: { 
+  isOpen: boolean;
+  onClose: () => void;
+  invalidSections: string[];
+  allSections: {id: string; title: string}[];
+  onNavigate: (section: string) => void;
+}) => {
+  if (!isOpen) return null;
+
+  // Get section titles from ids
+  const invalidSectionDetails = allSections.filter(section => 
+    invalidSections.includes(section.id)
+  );
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/70 flex justify-center items-center p-4 overflow-hidden">
+      <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col">
+        <div className="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
+          <h2 className="text-xl font-semibold text-red-600 dark:text-red-400 flex items-center">
+            <AlertCircle className="h-5 w-5 mr-2" />
+            Required Fields Missing
+          </h2>
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={onClose} 
+            className="h-8 px-2"
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+        
+        <div className="p-4">
+          <p className="mb-4 text-gray-700 dark:text-gray-300">
+            Please complete all required fields in the following sections before activating:
+          </p>
+          
+          <div className="space-y-2 mb-4">
+            {invalidSectionDetails.map((section) => (
+              <Button 
+                key={section.id} 
+                variant="outline" 
+                onClick={() => {
+                  onNavigate(section.id);
+                  onClose();
+                }}
+                className="w-full justify-start text-left border-red-200 hover:border-red-300 dark:border-red-800 dark:hover:border-red-700"
+              >
+                <AlertCircle className="h-4 w-4 mr-2 text-red-500" />
+                {section.title}
+              </Button>
+            ))}
+          </div>
+          
+          <Button onClick={onClose} className="w-full mt-2">
+            Okay, I'll Fix It
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export default function HospitalInfoForm() {
   // Get authenticated user
   const { user, profile } = useAuth();
@@ -374,6 +567,16 @@ export default function HospitalInfoForm() {
   const [activationType, setActivationType] = useState<'now' | 'scheduled'>('now');
   const [scheduledDate, setScheduledDate] = useState<string>('');
   const [scheduledTime, setScheduledTime] = useState<string>('');
+  
+  // State for loading active file
+  const [isLoadingActiveFile, setIsLoadingActiveFile] = useState(false);
+  const [activeFileError, setActiveFileError] = useState<string | null>(null);
+  
+  // State for draft operations
+  const [isLoadingDraft, setIsLoadingDraft] = useState(false);
+  const [isSavingDraft, setIsSavingDraft] = useState(false);
+  const [draftError, setDraftError] = useState<string | null>(null);
+  const [draftLoaded, setDraftLoaded] = useState(false);
   
   // Get admin name or identifier
   const getAdminIdentifier = () => {
@@ -422,6 +625,87 @@ export default function HospitalInfoForm() {
   const [activeSection, setActiveSection] = useState('metadata');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [invalidSections, setInvalidSections] = useState<string[]>([]);
+  const [attemptedActivation, setAttemptedActivation] = useState(false);
+  const [showValidationModal, setShowValidationModal] = useState(false);
+
+  // Create a memoized validation function to avoid infinite loops in useEffect
+  const validateFormData = useCallback((autoValidate = false) => {
+    const invalidList: string[] = [];
+    
+    if (!hospitalName) {
+      invalidList.push('metadata');
+    }
+    
+    if (wards.length === 0 || wards.some(ward => !ward.name || !ward.location)) {
+      invalidList.push('wards');
+    }
+    
+    if (labs.length === 0 || labs.some(lab => !lab.name || !lab.location)) {
+      invalidList.push('labs');
+    }
+    
+    if (alwaysAvailableSpecialists.length === 0 || !alwaysAvailableSpecialists.some(spec => spec.type)) {
+      invalidList.push('specialists');
+    }
+    
+    if (emergencyProcedures.length === 0 || emergencyProcedures.some(proc => !proc.name || !proc.initialResponse)) {
+      invalidList.push('emergency');
+    }
+    
+    if (pharmacyLocations.length === 0 || !pharmacyLocations.some(pharm => pharm.name && pharm.location)) {
+      invalidList.push('pharmacy');
+    }
+    
+    // Removed validation for referrals - this section can be empty
+    
+    if (accessPoints.length === 0 || !accessPoints.some(point => point.name)) {
+      invalidList.push('navigation');
+    }
+    
+    if (faq.length === 0 || !faq.some(item => item.question && item.answer)) {
+      invalidList.push('faq');
+    }
+    
+    setInvalidSections(invalidList);
+    
+    // If there are invalid sections, set the active section to the first invalid one
+    // But only do this when manually validating (not during auto-validation from useEffect)
+    if (invalidList.length > 0 && !autoValidate) {
+      setActiveSection(invalidList[0]);
+      return false;
+    }
+    
+    return true;
+  }, [
+    hospitalName, 
+    wards, 
+    labs, 
+    alwaysAvailableSpecialists, 
+    scheduledSpecialists,
+    emergencyProcedures,
+    pharmacyLocations,
+    partnerHospitals,
+    accessPoints,
+    keyLocations,
+    faq,
+    setInvalidSections,
+    setActiveSection
+  ]);
+
+  // Replace the regular validateForm function with the memoized one
+  const validateForm = validateFormData;
+
+  // Revalidate form when data changes to update invalid sections
+  useEffect(() => {
+    if (attemptedActivation) {
+      // Only revalidate after first activation attempt, using autoValidation mode
+      validateFormData(true);
+    }
+  }, [
+    attemptedActivation, 
+    validateFormData
+  ]);
 
   // Helper functions
   const addItem = <T extends Record<string, any>>(
@@ -470,6 +754,8 @@ export default function HospitalInfoForm() {
       case 'pharmacy':
         return pharmacyLocations.length > 0 && pharmacyLocations.every(pharm => pharm.name && pharm.location);
       case 'referrals':
+        // For visual display - show green checkmark only if there is content
+        // Section is still optional for validation purposes
         return partnerHospitals.length > 0 && partnerHospitals.every(hosp => hosp.name);
       case 'navigation':
         return accessPoints.length > 0 && accessPoints.every(point => point.name);
@@ -478,53 +764,6 @@ export default function HospitalInfoForm() {
       default:
         return false;
     }
-  };
-
-  // Form validation
-  const validateForm = () => {
-    if (!hospitalName) {
-      setError("Hospital name is required");
-      setActiveSection('metadata');
-      return false;
-    }
-    
-    if (wards.length === 0) {
-      setError("At least one ward must be added");
-      setActiveSection('wards');
-      return false;
-    }
-    
-    if (wards.some(ward => !ward.name || !ward.location)) {
-      setError("All wards must have a name and location");
-      setActiveSection('wards');
-      return false;
-    }
-    
-    if (labs.length === 0) {
-      setError("At least one lab must be added");
-      setActiveSection('labs');
-      return false;
-    }
-    
-    if (labs.some(lab => !lab.name || !lab.location)) {
-      setError("All labs must have a name and location");
-      setActiveSection('labs');
-      return false;
-    }
-    
-    if (emergencyProcedures.length === 0) {
-      setError("At least one emergency procedure must be added");
-      setActiveSection('emergency');
-      return false;
-    }
-    
-    if (emergencyProcedures.some(proc => !proc.name || !proc.initialResponse)) {
-      setError("All emergency procedures must have a name and initial response");
-      setActiveSection('emergency');
-      return false;
-    }
-    
-    return true;
   };
 
   // Calculate overall completion percentage
@@ -814,13 +1053,14 @@ export default function HospitalInfoForm() {
   // Regular save without activation
   const handleSaveOnly = async () => {
     setError(null);
+    setDraftError(null);
     
-    // Validate form before submitting
-    if (!validateForm()) {
-      return;
-    }
+    // Validate form before submitting - removed validation for draft save
+    // if (!validateForm()) {
+    //   return;
+    // }
     
-    setSaving(true);
+    setIsSavingDraft(true);
     
     try {
       // Prepare metadata with current date and authenticated user
@@ -834,13 +1074,14 @@ export default function HospitalInfoForm() {
       // Create content
       const content = generateMarkdown();
 
-      // Submit to API
-      const response = await fetch('/api/admin/hospital-info/save-structured', {
+      // Save as draft instead
+      const response = await fetch('/api/admin/hospital-info/drafts', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          userId: user?.id,
           content,
           metadata,
           notes: JSON.stringify({
@@ -856,9 +1097,7 @@ export default function HospitalInfoForm() {
             accessPoints,
             keyLocations,
             faq
-          }),
-          is_active: false,
-          scheduled_activation_time: null
+          })
         }),
       });
 
@@ -867,22 +1106,30 @@ export default function HospitalInfoForm() {
         throw new Error(errorData.message || `Error: ${response.status} ${response.statusText}`);
       }
 
-      toast.success('Hospital information saved successfully');
+      setDraftLoaded(true);
+      toast.success('Draft saved successfully');
     } catch (err) {
-      console.error('Error saving hospital information:', err);
-      setError(err instanceof Error ? err.message : 'Failed to save hospital information');
-      toast.error('Failed to save hospital information');
+      console.error('Error saving draft:', err);
+      setDraftError(err instanceof Error ? err.message : 'Failed to save draft');
+      toast.error('Failed to save draft');
     } finally {
-      setSaving(false);
+      setIsSavingDraft(false);
     }
   };
 
   // Handle form submission - replace the existing handleSubmit function
   const handleSubmit = async () => {
-    // Validate form before opening the activation modal
-    if (!validateForm()) {
+    // Set activation attempted to true (for red icons)
+    setAttemptedActivation(true);
+    
+    // Validate form
+    if (!validateFormData(false)) {
+      // Show validation error modal instead of auto-navigating
+      setShowValidationModal(true);
       return;
     }
+    
+    // If valid, open activation modal
     setIsActivationOpen(true);
   };
 
@@ -918,6 +1165,273 @@ export default function HospitalInfoForm() {
     setIsPreviewOpen(true);
   };
 
+  // Function to detect if the file data is from structured form
+  const isStructuredFormData = (notesStr: string | null): boolean => {
+    if (!notesStr) return false;
+    
+    try {
+      const notesObj = JSON.parse(notesStr);
+      
+      // Check if it has expected form data structures
+      return (
+        Array.isArray(notesObj.wards) ||
+        Array.isArray(notesObj.labs) ||
+        Array.isArray(notesObj.emergencyProcedures)
+      );
+    } catch (e) {
+      return false;
+    }
+  };
+  
+  // Function to fetch the active file
+  const fetchActiveFile = async () => {
+    setIsLoadingActiveFile(true);
+    // Don't set activeFileError for toasted messages
+    setActiveFileError(null);
+    
+    try {
+      const response = await fetch('/api/admin/hospital-info/active');
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || `Error ${response.status}: Could not fetch active file`);
+      }
+      
+      const data = await response.json();
+      
+      if (!data.active) {
+        // Only show a toast, don't set activeFileError for this message
+        toast.error('No active hospital information file found');
+        return;
+      }
+      
+      // Check if the file is from structured form
+      if (!isStructuredFormData(data.active.notes)) {
+        // Only show a toast, don't set activeFileError for this message
+        toast.error('Cannot load current file. File structure does not match the form.');
+        return;
+      }
+      
+      // Parse the notes field to get structured data
+      const notesData = JSON.parse(data.active.notes);
+      
+      // Set metadata - checking different possible structures
+      if (notesData.hospital_name) {
+        setHospitalName(notesData.hospital_name);
+      } else if (notesData.hospitalName) {
+        setHospitalName(notesData.hospitalName);
+      } else if (notesData.metadata && notesData.metadata.hospital_name) {
+        setHospitalName(notesData.metadata.hospital_name);
+      }
+      
+      if (notesData.additional_notes) {
+        setNotes(notesData.additional_notes);
+      } else if (notesData.notes) {
+        setNotes(notesData.notes);
+      }
+      
+      // Set all form data
+      if (notesData.wards) setWards(notesData.wards);
+      if (notesData.referralHospitals) setReferralHospitals(notesData.referralHospitals);
+      if (notesData.labs) setLabs(notesData.labs);
+      if (notesData.unavailableLabs) setUnavailableLabs(notesData.unavailableLabs);
+      if (notesData.alwaysAvailableSpecialists) setAlwaysAvailableSpecialists(notesData.alwaysAvailableSpecialists);
+      if (notesData.scheduledSpecialists) setScheduledSpecialists(notesData.scheduledSpecialists);
+      if (notesData.emergencyProcedures) setEmergencyProcedures(notesData.emergencyProcedures);
+      if (notesData.pharmacyLocations) setPharmacyLocations(notesData.pharmacyLocations);
+      if (notesData.partnerHospitals) setPartnerHospitals(notesData.partnerHospitals);
+      if (notesData.accessPoints) setAccessPoints(notesData.accessPoints);
+      if (notesData.keyLocations) setKeyLocations(notesData.keyLocations);
+      if (notesData.faq) setFaq(notesData.faq);
+      
+      toast.success('Active hospital information loaded successfully');
+    } catch (err) {
+      console.error('Error fetching active hospital info:', err);
+      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch active hospital information';
+      // Only set actual errors in the activeFileError, not UI feedback messages
+      setActiveFileError(errorMessage);
+      toast.error(errorMessage);
+    } finally {
+      setIsLoadingActiveFile(false);
+    }
+  };
+
+  // Function to check if a user draft exists and load it
+  const fetchUserDraft = async () => {
+    if (!user?.id) return;
+    
+    setIsLoadingDraft(true);
+    setDraftError(null);
+    
+    try {
+      const response = await fetch(`/api/admin/hospital-info/drafts?userId=${user.id}`);
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || `Error ${response.status}: Could not fetch draft`);
+      }
+      
+      const data = await response.json();
+      
+      if (!data.draft) {
+        // Only show toast, don't set draftError
+        toast.error('No draft found. You can load the active file or start fresh.');
+        return;
+      }
+      
+      // Parse the notes field to get structured data
+      const notesData = JSON.parse(data.draft.notes);
+      
+      // Set metadata
+      const metadata = JSON.parse(data.draft.metadata);
+      if (metadata?.hospital_name) {
+        setHospitalName(metadata.hospital_name);
+      }
+      
+      if (metadata?.additional_notes) {
+        setNotes(metadata.additional_notes);
+      }
+      
+      // Set all form data
+      if (notesData.wards) setWards(notesData.wards);
+      if (notesData.referralHospitals) setReferralHospitals(notesData.referralHospitals);
+      if (notesData.labs) setLabs(notesData.labs);
+      if (notesData.unavailableLabs) setUnavailableLabs(notesData.unavailableLabs);
+      if (notesData.alwaysAvailableSpecialists) setAlwaysAvailableSpecialists(notesData.alwaysAvailableSpecialists);
+      if (notesData.scheduledSpecialists) setScheduledSpecialists(notesData.scheduledSpecialists);
+      if (notesData.emergencyProcedures) setEmergencyProcedures(notesData.emergencyProcedures);
+      if (notesData.pharmacyLocations) setPharmacyLocations(notesData.pharmacyLocations);
+      if (notesData.partnerHospitals) setPartnerHospitals(notesData.partnerHospitals);
+      if (notesData.accessPoints) setAccessPoints(notesData.accessPoints);
+      if (notesData.keyLocations) setKeyLocations(notesData.keyLocations);
+      if (notesData.faq) setFaq(notesData.faq);
+      
+      setDraftLoaded(true);
+      toast.info('Your draft has been loaded');
+    } catch (err) {
+      console.error('Error fetching draft:', err);
+      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch draft';
+      // Only set actual errors in the draftError, not UI feedback messages
+      setDraftError(errorMessage);
+      toast.error(errorMessage);
+    } finally {
+      setIsLoadingDraft(false);
+    }
+  };
+
+  // Reset the form to defaults
+  const resetForm = () => {
+    // Reset metadata
+    setHospitalName('');
+    setNotes('');
+
+    // Reset all sections to default values
+    setWards([{ name: '', location: '', head: '', beds: '', dayShift: '', nightShift: '' }]);
+    setReferralHospitals([{ name: '' }]);
+    setLabs([{ name: '', location: '', head: '', services: '' }]);
+    setUnavailableLabs([{ name: '', description: '', referral: '' }]);
+    setAlwaysAvailableSpecialists([{ type: '', head: '' }]);
+    setScheduledSpecialists([{ type: '', availability: '', head: '', notes: '' }]);
+    setEmergencyProcedures([{ name: '', initialResponse: '', secondaryResponse: '', contact: '' }]);
+    setPharmacyLocations([{ name: '', location: '', hours: '', services: '' }]);
+    setPartnerHospitals([{ name: '', specialization: '', contact: '' }]);
+    setAccessPoints([{ name: '', description: '' }]);
+    setKeyLocations([{ name: '', description: '' }]);
+    setFaq([{ question: '', answer: '' }]);
+    
+    // Reset draft loaded state
+    setDraftLoaded(false);
+    
+    toast.success('Form has been reset');
+  };
+
+  // Delete user draft
+  const deleteDraft = async () => {
+    if (!user?.id) return;
+    
+    setIsSavingDraft(true);
+    setDraftError(null);
+    
+    try {
+      const response = await fetch(`/api/admin/hospital-info/drafts?userId=${user.id}`, {
+        method: 'DELETE'
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || `Error ${response.status}: Could not delete draft`);
+      }
+      
+      setDraftLoaded(false);
+      toast.success('Draft has been deleted');
+    } catch (err) {
+      console.error('Error deleting draft:', err);
+      setDraftError(err instanceof Error ? err.message : 'Failed to delete draft');
+      toast.error('Failed to delete draft');
+    } finally {
+      setIsSavingDraft(false);
+    }
+  };
+
+  // Check for draft when component loads
+  useEffect(() => {
+    if (user?.id) {
+      // Only check for draft but don't fallback to active file
+      setIsLoadingDraft(true);
+      setDraftError(null);
+      
+      fetch(`/api/admin/hospital-info/drafts?userId=${user.id}`)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`Error ${response.status}: Could not fetch draft`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.draft) {
+            // Parse the notes field to get structured data
+            const notesData = JSON.parse(data.draft.notes);
+            
+            // Set metadata
+            const metadata = JSON.parse(data.draft.metadata);
+            if (metadata?.hospital_name) {
+              setHospitalName(metadata.hospital_name);
+            }
+            
+            if (metadata?.additional_notes) {
+              setNotes(metadata.additional_notes);
+            }
+            
+            // Set all form data
+            if (notesData.wards) setWards(notesData.wards);
+            if (notesData.referralHospitals) setReferralHospitals(notesData.referralHospitals);
+            if (notesData.labs) setLabs(notesData.labs);
+            if (notesData.unavailableLabs) setUnavailableLabs(notesData.unavailableLabs);
+            if (notesData.alwaysAvailableSpecialists) setAlwaysAvailableSpecialists(notesData.alwaysAvailableSpecialists);
+            if (notesData.scheduledSpecialists) setScheduledSpecialists(notesData.scheduledSpecialists);
+            if (notesData.emergencyProcedures) setEmergencyProcedures(notesData.emergencyProcedures);
+            if (notesData.pharmacyLocations) setPharmacyLocations(notesData.pharmacyLocations);
+            if (notesData.partnerHospitals) setPartnerHospitals(notesData.partnerHospitals);
+            if (notesData.accessPoints) setAccessPoints(notesData.accessPoints);
+            if (notesData.keyLocations) setKeyLocations(notesData.keyLocations);
+            if (notesData.faq) setFaq(notesData.faq);
+            
+            setDraftLoaded(true);
+            toast.success('Your draft has been loaded');
+          }
+          // Do NOT automatically load active file if no draft exists
+        })
+        .catch(err => {
+          console.error('Error fetching draft:', err);
+          setDraftError(err.message || 'Failed to fetch draft');
+          // Do NOT automatically load active file on error
+        })
+        .finally(() => {
+          setIsLoadingDraft(false);
+        });
+    }
+  }, [user?.id]);
+
   // Render content based on active section
   const renderSectionContent = () => {
     switch (activeSection) {
@@ -939,12 +1453,9 @@ export default function HospitalInfoForm() {
                   placeholder="Enter hospital name"
                   className={cn(
                     "w-full",
-                    !hospitalName && error && "border-red-500 focus-visible:ring-red-500"
+                    attemptedActivation && !hospitalName && "border-red-500 focus-visible:ring-red-500"
                   )}
                 />
-                {!hospitalName && error && (
-                  <p className="text-red-500 text-sm mt-1.5">Hospital name is required</p>
-                )}
               </div>
               
               <div className="grid grid-cols-2 gap-6">
@@ -1012,12 +1523,6 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  {wards.length === 0 && error && (
-                    <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded-md mb-4">
-                      <p>At least one ward must be added</p>
-                    </div>
-                  )}
-
                   <Table className={tableStyles.table}>
                     <TableHeader className={tableStyles.tableHeader}>
                       <TableRow className={tableStyles.tableHeaderRow}>
@@ -1039,8 +1544,8 @@ export default function HospitalInfoForm() {
                               onChange={(e) => updateItem(wards, setWards, index, 'name', e.target.value)} 
                               placeholder="Ward name"
                               className={cn(
-                                "w-full",
-                                !ward.name && error && "border-red-500 focus-visible:ring-red-500"
+                                "w-full", 
+                                attemptedActivation && !ward.name && "border-red-500 focus-visible:ring-red-500"
                               )}
                             />
                           </TableCell>
@@ -1051,7 +1556,7 @@ export default function HospitalInfoForm() {
                               placeholder="Location"
                               className={cn(
                                 "w-full",
-                                !ward.location && error && "border-red-500 focus-visible:ring-red-500"
+                                attemptedActivation && !ward.location && "border-red-500 focus-visible:ring-red-500"
                               )}
                             />
                           </TableCell>
@@ -1193,12 +1698,6 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  {labs.length === 0 && error && (
-                    <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded-md mb-4">
-                      <p>At least one lab must be added</p>
-                    </div>
-                  )}
-
                   <Table className={tableStyles.table}>
                     <TableHeader className={tableStyles.tableHeader}>
                       <TableRow className={tableStyles.tableHeaderRow}>
@@ -1219,7 +1718,7 @@ export default function HospitalInfoForm() {
                               placeholder="Lab name"
                               className={cn(
                                 "w-full",
-                                !lab.name && error && "border-red-500 focus-visible:ring-red-500"
+                                attemptedActivation && !lab.name && "border-red-500 focus-visible:ring-red-500"
                               )}
                             />
                           </TableCell>
@@ -1230,7 +1729,7 @@ export default function HospitalInfoForm() {
                               placeholder="Location"
                               className={cn(
                                 "w-full",
-                                !lab.location && error && "border-red-500 focus-visible:ring-red-500"
+                                attemptedActivation && !lab.location && "border-red-500 focus-visible:ring-red-500"
                               )}
                             />
                           </TableCell>
@@ -1537,12 +2036,6 @@ export default function HospitalInfoForm() {
                   </Button>
                 </div>
 
-                {emergencyProcedures.length === 0 && error && (
-                  <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded-md mb-4">
-                    <p>At least one emergency procedure must be added</p>
-                  </div>
-                )}
-
                 {emergencyProcedures.map((procedure, index) => (
                   <Card key={index} className="border border-white/20 dark:border-white/5 p-5 mb-5 bg-white/30 dark:bg-gray-800/20 shadow-sm">
                     <div className="flex justify-between items-center mb-5 border-b pb-3 border-gray-100 dark:border-gray-700/20">
@@ -1568,12 +2061,9 @@ export default function HospitalInfoForm() {
                           placeholder="e.g., Heart Attacks & Trauma Cases"
                           className={cn(
                             "w-full",
-                            !procedure.name && error && "border-red-500 focus-visible:ring-red-500"
+                            attemptedActivation && !procedure.name && "border-red-500 focus-visible:ring-red-500"
                           )}
                         />
-                        {!procedure.name && error && (
-                          <p className="text-red-500 text-sm mt-1.5">Procedure name is required</p>
-                        )}
                       </div>
                       <div>
                         <label className="block text-sm font-medium mb-2.5">
@@ -1586,12 +2076,9 @@ export default function HospitalInfoForm() {
                           rows={2}
                           className={cn(
                             "w-full resize-none",
-                            !procedure.initialResponse && error && "border-red-500 focus-visible:ring-red-500"
+                            attemptedActivation && !procedure.initialResponse && "border-red-500 focus-visible:ring-red-500"
                           )}
                         />
-                        {!procedure.initialResponse && error && (
-                          <p className="text-red-500 text-sm mt-1.5">Initial response is required</p>
-                        )}
                       </div>
                       <div>
                         <label className="block text-sm font-medium mb-2.5">Secondary Response</label>
@@ -2015,18 +2502,48 @@ export default function HospitalInfoForm() {
         onDownload={downloadMarkdown}
         isSaving={saving}
         saveButtonText="Activate" // Change "Save Changes" to "Activate"
+        invalidSections={attemptedActivation ? invalidSections : []}
       >
-        {error && <Alert message={error} />}
+        {/* Only show errors for actual system errors, not validation errors */}
+        {activeFileError && activeFileError !== 'No active hospital information file found' && 
+          activeFileError !== 'Cannot load current file. File structure does not match the form.' && 
+          <Alert message={activeFileError} />}
+        {draftError && draftError !== 'No draft found. You can load the active file or start fresh.' && 
+          <Alert message={draftError} />}
         
-        <div className="mb-4 flex justify-end">
+        <div className="mb-4 flex flex-wrap gap-2">
           <Button 
             variant="outline" 
             onClick={handleSaveOnly} 
             className="flex items-center gap-2"
-            disabled={saving}
+            disabled={saving || isLoadingActiveFile || isSavingDraft || isLoadingDraft}
           >
-            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            {isSavingDraft ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             <span>Save Only</span>
+          </Button>
+          
+          <Button 
+            variant="outline" 
+            onClick={fetchActiveFile} 
+            className="flex items-center gap-2"
+            disabled={saving || isLoadingActiveFile || isSavingDraft || isLoadingDraft}
+          >
+            {isLoadingActiveFile ? (
+              <Loader2 className="h-4 w-4 animate-spin mr-2" />
+            ) : (
+              <Download className="h-4 w-4 mr-2" />
+            )}
+            <span>Load Active File</span>
+          </Button>
+          
+          <Button 
+            variant="outline" 
+            onClick={resetForm} 
+            className="flex items-center gap-2"
+            disabled={saving || isLoadingActiveFile || isSavingDraft || isLoadingDraft}
+          >
+            <RefreshCw className="h-4 w-4 mr-2" />
+            <span>Reset Form</span>
           </Button>
         </div>
         
@@ -2037,6 +2554,18 @@ export default function HospitalInfoForm() {
         content={generateMarkdown()} 
         isOpen={isPreviewOpen} 
         onClose={() => setIsPreviewOpen(false)} 
+      />
+      
+      {/* Validation Error Modal */}
+      <ValidationErrorModal 
+        isOpen={showValidationModal}
+        onClose={() => setShowValidationModal(false)}
+        invalidSections={invalidSections}
+        allSections={sections}
+        onNavigate={(sectionId) => {
+          setActiveSection(sectionId);
+          setShowValidationModal(false);
+        }}
       />
       
       {/* Activation Modal */}

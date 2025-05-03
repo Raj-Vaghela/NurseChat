@@ -143,10 +143,16 @@ export function ChatContainer() {
         setIsConnected(true);
       }
       
+      // Sanitize AI responses to remove any role prefixes
+      const sanitizeResponse = (response: string): string => {
+        // Remove "Nurse Assistant:" or "Assistant:" prefixes if present
+        return response.replace(/^(Nurse Assistant:|Assistant:)\s*/i, '');
+      };
+
       // Add bot response to chat
       const botMessage: Message = {
         id: uuidv4(),
-        content: response.data.response,
+        content: sanitizeResponse(response.data.response),
         isBot: true,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
@@ -159,7 +165,7 @@ export function ChatContainer() {
       // Add error message
       const errorMessage: Message = {
         id: uuidv4(),
-        content: "I'm sorry, I couldn't process your request. The backend appears to be disconnected. Please try again later.",
+        content: sanitizeResponse("I'm sorry, I couldn't process your request. The backend appears to be disconnected. Please try again later."),
         isBot: true,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
