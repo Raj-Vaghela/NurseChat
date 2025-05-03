@@ -51,6 +51,7 @@
     "react-markdown": "^8.0.7",
     "react-pdf": "^9.2.1",
     "shadcn-ui": "^0.9.5",
+    "showdown": "^2.1.0",
     "tailwind-merge": "^3.0.2",
     "tw-animate-css": "^1.2.4",
     "uuid": "^11.1.0",

@@ -4,7 +4,13 @@ import { createClient } from "@supabase/supabase-js";
 export async function POST(request: Request) {
   try {
     // Parse request body
-    const { content, metadata, notes } = await request.json();
+    const { 
+      content, 
+      metadata, 
+      notes, 
+      is_active = false, 
+      scheduled_activation_time = null 
+    } = await request.json();
 
     if (!content) {
       return NextResponse.json(
@@ -51,8 +57,8 @@ export async function POST(request: Request) {
           file_name: filename,
           file_content: content,
           version: parseInt(parsedMetadata?.version) || 1,
-          is_active: false, // Default to inactive
-          scheduled_activation_time: null,
+          is_active: is_active, // Use the provided activation status
+          scheduled_activation_time: scheduled_activation_time,
           notes: notes || null,
         },
       ])
@@ -66,9 +72,44 @@ export async function POST(request: Request) {
       );
     }
 
+    // If file is set as active, deactivate all other files
+    if (is_active && data && data.length > 0) {
+      const fileId = data[0].id;
+      
+      const { error: deactivateError } = await supabase
+        .from("hospital_info_files")
+        .update({ is_active: false })
+        .neq('id', fileId);
+      
+      if (deactivateError) {
+        console.error("Error deactivating other files:", deactivateError);
+        // Continue anyway as the upload succeeded
+      }
+    }
+    
+    // If a scheduled activation time is set, make sure any previously scheduled activations are cleared
+    if (scheduled_activation_time && data && data.length > 0) {
+      const fileId = data[0].id;
+      
+      const { error: scheduleUpdateError } = await supabase
+        .from("hospital_info_files")
+        .update({ scheduled_activation_time: null })
+        .neq('id', fileId)
+        .gt('scheduled_activation_time', new Date().toISOString()); // Only affect future scheduled activations
+      
+      if (scheduleUpdateError) {
+        console.error("Error updating other scheduled activations:", scheduleUpdateError);
+        // Continue anyway as the upload succeeded
+      }
+    }
+
     return NextResponse.json({
       success: true,
-      message: "Hospital information saved successfully",
+      message: is_active 
+        ? "Hospital information saved and activated successfully" 
+        : scheduled_activation_time 
+          ? "Hospital information saved and scheduled for activation" 
+          : "Hospital information saved successfully",
       data,
     });
   } catch (error) {

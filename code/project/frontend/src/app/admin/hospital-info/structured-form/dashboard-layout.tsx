@@ -56,9 +56,8 @@ interface DashboardLayoutProps {
   onSave: () => void;
   onPreviewToggle: () => void;
   onDownload: () => void;
-  showPreview: boolean;
-  previewContent: React.ReactNode;
   isSaving?: boolean;
+  saveButtonText?: string;
 }
 
 export function DashboardLayout({
@@ -70,9 +69,8 @@ export function DashboardLayout({
   onSave,
   onPreviewToggle,
   onDownload,
-  showPreview,
-  previewContent,
-  isSaving = false
+  isSaving = false,
+  saveButtonText = "Save Changes"
 }: DashboardLayoutProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -157,18 +155,18 @@ export function DashboardLayout({
                 {isSaving ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Saving...
+                    {saveButtonText === "Save Changes" ? "Saving..." : "Activating..."}
                   </>
                 ) : (
                   <>
                     <Save className="mr-2 h-4 w-4" />
-                    Save Changes
+                    {saveButtonText}
                   </>
                 )}
               </Button>
               <Button variant="outline" className="w-full" onClick={onPreviewToggle} disabled={isSaving}>
                 <Eye className="mr-2 h-4 w-4" />
-                {showPreview ? "Hide Preview" : "Show Preview"}
+                Preview
               </Button>
               <Button variant="secondary" className="w-full" onClick={onDownload} disabled={isSaving}>
                 <Download className="mr-2 h-4 w-4" />
@@ -191,30 +189,12 @@ export function DashboardLayout({
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className={cn(
-        "flex-1 overflow-hidden bg-white/40 dark:bg-gray-800/20",
-        showPreview ? "grid grid-cols-2 gap-4" : ""
-      )}>
+      {/* Main Content - Now uses full width */}
+      <div className="flex-1 overflow-hidden bg-white/40 dark:bg-gray-800/20">
         {/* Content Area */}
         <div className="overflow-auto h-full p-6">
           {children}
         </div>
-
-        {/* Preview Panel (conditional) */}
-        {showPreview && (
-          <div className="overflow-auto h-full border-l border-white/20 dark:border-white/5 p-6">
-            <Card className="bg-white/60 dark:bg-gray-800/30 border-white/20 dark:border-white/5">
-              <CardHeader>
-                <CardTitle>Preview</CardTitle>
-                <CardDescription>Preview of the hospital information document</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {previewContent}
-              </CardContent>
-            </Card>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -8,10 +8,18 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Trash2, Loader2, AlertCircle } from 'lucide-react';
+import { PlusCircle, Trash2, Loader2, AlertCircle, X, Eye, Maximize2, CheckCircle, CalendarClock } from 'lucide-react';
 import { DashboardLayout } from './dashboard-layout';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth-context';
+import showdown from 'showdown';
+
+// Add TypeScript interface for window with showdown
+declare global {
+  interface Window {
+    showdown: typeof showdown;
+  }
+}
 
 // Simple toast/notification function to replace sonner
 const toast = {
@@ -27,9 +35,345 @@ const Alert = ({ message }: { message: string }) => (
   </div>
 );
 
+// Add this common table styles component at the top of the file, after the Alert component
+const tableStyles = {
+  table: "border rounded-md overflow-hidden",
+  tableHeader: "bg-slate-50 dark:bg-slate-800/50",
+  tableHeaderRow: "",
+  tableHead: "font-semibold py-3",
+  tableRow: "hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors",
+  tableCell: "p-2",
+  actionCell: "p-2 text-right",
+  deleteButton: "p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+};
+
+// Preview Modal Component
+const PreviewModal = ({ content, isOpen, onClose }: { 
+  content: string; 
+  isOpen: boolean;
+  onClose: () => void;
+}) => {
+  const [htmlContent, setHtmlContent] = useState('');
+  
+  useEffect(() => {
+    // Only process the markdown when the modal is open
+    if (!isOpen || !content) return;
+    
+    // Create converter with all options at once
+    const converter = new showdown.Converter({
+      tables: true,
+      tasklists: true,
+      strikethrough: true,
+      openLinksInNewWindow: true
+    });
+    
+    // Convert markdown to HTML immediately
+    setHtmlContent(converter.makeHtml(content));
+  }, [content, isOpen]);
+
+  // Add custom styles for the rendered markdown and paper texture
+  const customStyles = `
+    .preview-container {
+      background-color: #faf7f7;
+      overflow: auto;
+      padding: 2rem;
+    }
+    
+    .markdown-preview {
+      background-color: #f7f5f4;
+      background-image: url("https://www.transparenttextures.com/patterns/groovepaper.png");
+      background-attachment: scroll;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      padding: 2rem;
+      border-radius: 0.5rem;
+      max-width: 48rem;
+      margin: 0 auto;
+    }
+    
+    .markdown-preview h1, .markdown-preview h2 {
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      padding-bottom: 0.3em;
+      margin-bottom: 0.75em;
+      color: #111111;
+    }
+    
+    .markdown-preview h1 {
+      font-size: 2rem;
+    }
+    
+    .markdown-preview h2 {
+      font-size: 1.5rem;
+    }
+    
+    .markdown-preview h3 {
+      font-size: 1.25rem;
+      color: #111111;
+    }
+    
+    .markdown-preview table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1em 0;
+    }
+    
+    .markdown-preview th, .markdown-preview td {
+      border: 1px solid rgba(0,0,0,0.1);
+      padding: 0.5em 0.75em;
+    }
+    
+    .markdown-preview th {
+      background-color: rgba(0,0,0,0.02);
+      font-weight: 600;
+    }
+    
+    .markdown-preview code {
+      background-color: rgba(0,0,0,0.04);
+      padding: 0.2em 0.4em;
+      border-radius: 3px;
+    }
+    
+    .markdown-preview img {
+      max-width: 100%;
+    }
+    
+    .markdown-preview blockquote {
+      border-left: 4px solid rgba(0,0,0,0.1);
+      padding-left: 1em;
+      margin-left: 0;
+      color: rgba(0,0,0,0.7);
+    }
+    
+    .markdown-preview p {
+      margin-bottom: 1em;
+    }
+    
+    .markdown-preview strong {
+      font-weight: 600;
+    }
+  `;
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/70 flex justify-center items-center p-4 overflow-hidden">
+      <style dangerouslySetInnerHTML={{ __html: customStyles }} />
+      <div className="w-full max-w-5xl h-[90vh] max-h-[90vh] bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 border-b border-gray-200 dark:border-gray-700 gap-3">
+          <h2 className="text-xl font-semibold">Hospital Information Preview</h2>
+          
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={onClose} 
+              className="h-8 px-2"
+            >
+              <X className="h-4 w-4 mr-1" />
+              Close
+            </Button>
+          </div>
+        </div>
+        
+        <div className="flex-1 overflow-auto preview-container">
+          <div className="markdown-preview">
+            <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Add this component for activation options
+const ActivationOptions = ({ 
+  activationType, 
+  setActivationType, 
+  scheduledDate, 
+  setScheduledDate, 
+  scheduledTime, 
+  setScheduledTime,
+  onActivate,
+  onSchedule,
+  isProcessing
+}: { 
+  activationType: 'now' | 'scheduled',
+  setActivationType: (type: 'now' | 'scheduled') => void,
+  scheduledDate: string,
+  setScheduledDate: (date: string) => void,
+  scheduledTime: string,
+  setScheduledTime: (time: string) => void,
+  onActivate: () => void,
+  onSchedule: () => void,
+  isProcessing: boolean
+}) => {
+  // Get current date and time for min values
+  const now = new Date();
+  const currentDate = now.toISOString().split('T')[0]; // YYYY-MM-DD
+  const currentTime = now.toTimeString().slice(0, 5); // HH:MM
+  
+  return (
+    <div className="space-y-6 p-6">
+      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800/50">
+        <h4 className="font-medium flex items-center gap-2 mb-2 text-gray-800 dark:text-gray-200">
+          <AlertCircle size={16} className="text-amber-500" /> 
+          Important Note
+        </h4>
+        <p className="text-sm text-gray-700 dark:text-gray-300">
+          This will update the hospital information used by the AI assistant. Activating this content will replace the currently active information.
+        </p>
+      </div>
+      
+      <div className="space-y-4">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">Choose Activation Method</h3>
+        
+        {/* Immediate Activation Option */}
+        <div 
+          className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
+            activationType === 'now' 
+              ? 'border-blue-400 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/30' 
+              : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-800/70'
+          }`}
+          onClick={() => setActivationType('now')}
+        >
+          <div className="flex items-start gap-3">
+            <div className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+              activationType === 'now' 
+                ? 'border-blue-500 bg-white dark:bg-gray-800' 
+                : 'border-gray-400 dark:border-gray-500'
+            }`}>
+              {activationType === 'now' && (
+                <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+              )}
+            </div>
+            <div>
+              <h4 className="font-medium text-gray-800 dark:text-gray-200">Activate Immediately</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                The content will become active as soon as you confirm, replacing any current information.
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        {/* Scheduled Activation Option */}
+        <div 
+          className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
+            activationType === 'scheduled' 
+              ? 'border-blue-400 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/30' 
+              : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-800/70'
+          }`}
+          onClick={() => setActivationType('scheduled')}
+        >
+          <div className="flex items-start gap-3">
+            <div className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+              activationType === 'scheduled' 
+                ? 'border-blue-500 bg-white dark:bg-gray-800' 
+                : 'border-gray-400 dark:border-gray-500'
+            }`}>
+              {activationType === 'scheduled' && (
+                <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+              )}
+            </div>
+            <div>
+              <h4 className="font-medium text-gray-800 dark:text-gray-200">Schedule for Later</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Set a future date and time when this content should become active.
+              </p>
+            </div>
+          </div>
+          
+          {/* Date/Time Selectors */}
+          {activationType === 'scheduled' && (
+            <div className="mt-4 ml-8 space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="scheduledDate" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">Date</label>
+                  <Input 
+                    id="scheduledDate"
+                    type="date" 
+                    value={scheduledDate} 
+                    onChange={(e) => setScheduledDate(e.target.value)}
+                    min={currentDate}
+                    className="w-full"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="scheduledTime" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">Time</label>
+                  <Input 
+                    id="scheduledTime"
+                    type="time" 
+                    value={scheduledTime} 
+                    onChange={(e) => setScheduledTime(e.target.value)}
+                    min={scheduledDate === currentDate ? currentTime : undefined}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Your local timezone will be used.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+      
+      <div className="flex justify-end gap-3 mt-6">
+        {activationType === 'now' ? (
+          <Button 
+            onClick={onActivate}
+            disabled={isProcessing} 
+            className="flex items-center gap-2"
+          >
+            {isProcessing ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>Activating...</span>
+              </>
+            ) : (
+              <>
+                <CheckCircle className="h-4 w-4" />
+                <span>Activate Now</span>
+              </>
+            )}
+          </Button>
+        ) : (
+          <Button 
+            onClick={onSchedule}
+            disabled={isProcessing || !scheduledDate || !scheduledTime} 
+            className="flex items-center gap-2"
+          >
+            {isProcessing ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>Scheduling...</span>
+              </>
+            ) : (
+              <>
+                <CalendarClock className="h-4 w-4" />
+                <span>Schedule Activation</span>
+              </>
+            )}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+};
+
 export default function HospitalInfoForm() {
   // Get authenticated user
   const { user, profile } = useAuth();
+  
+  // State for preview modal
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  
+  // State for activation modal
+  const [isActivationOpen, setIsActivationOpen] = useState(false);
+  const [activationType, setActivationType] = useState<'now' | 'scheduled'>('now');
+  const [scheduledDate, setScheduledDate] = useState<string>('');
+  const [scheduledTime, setScheduledTime] = useState<string>('');
   
   // Get admin name or identifier
   const getAdminIdentifier = () => {
@@ -76,7 +420,6 @@ export default function HospitalInfoForm() {
 
   // UI State
   const [activeSection, setActiveSection] = useState('metadata');
-  const [showPreview, setShowPreview] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -313,8 +656,163 @@ export default function HospitalInfoForm() {
     return markdown;
   };
 
-  // Handle form submission
-  const handleSubmit = async () => {
+  // Check if scheduled time is valid
+  const isScheduledTimeValid = (): boolean => {
+    if (activationType !== 'scheduled') return true;
+    
+    if (!scheduledDate || !scheduledTime) {
+      toast.error('Please select both date and time for scheduled activation');
+      return false;
+    }
+    
+    const scheduledDateTime = new Date(`${scheduledDate}T${scheduledTime}`);
+    const now = new Date();
+    
+    if (scheduledDateTime <= now) {
+      toast.error('Scheduled time must be in the future');
+      return false;
+    }
+    
+    return true;
+  };
+
+  // Handle immediate activation
+  const handleActivateNow = async () => {
+    // Validate form before submitting
+    if (!validateForm()) {
+      return;
+    }
+    
+    setSaving(true);
+    
+    try {
+      // Prepare metadata with current date and authenticated user
+      const metadata = {
+        last_updated: new Date().toISOString().split('T')[0],
+        updated_by: getAdminIdentifier(),
+        hospital_name: hospitalName,
+        additional_notes: notes
+      };
+      
+      // Create content
+      const content = generateMarkdown();
+
+      // Submit to API with is_active set to true
+      const response = await fetch('/api/admin/hospital-info/save-structured', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          content,
+          metadata,
+          notes: JSON.stringify({
+            wards,
+            referralHospitals,
+            labs,
+            unavailableLabs,
+            alwaysAvailableSpecialists,
+            scheduledSpecialists,
+            emergencyProcedures,
+            pharmacyLocations,
+            partnerHospitals,
+            accessPoints,
+            keyLocations,
+            faq
+          }),
+          is_active: true, // Activate immediately
+          scheduled_activation_time: null
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || `Error: ${response.status} ${response.statusText}`);
+      }
+
+      toast.success('Hospital information saved and activated successfully');
+      setIsActivationOpen(false);
+    } catch (err) {
+      console.error('Error saving and activating hospital information:', err);
+      setError(err instanceof Error ? err.message : 'Failed to save hospital information');
+      toast.error('Failed to save and activate hospital information');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Handle scheduled activation
+  const handleScheduleActivation = async () => {
+    if (!isScheduledTimeValid()) return;
+    
+    // Validate form before submitting
+    if (!validateForm()) {
+      return;
+    }
+    
+    setSaving(true);
+    
+    try {
+      // Prepare metadata with current date and authenticated user
+      const metadata = {
+        last_updated: new Date().toISOString().split('T')[0],
+        updated_by: getAdminIdentifier(),
+        hospital_name: hospitalName,
+        additional_notes: notes
+      };
+      
+      // Create content
+      const content = generateMarkdown();
+
+      // Prepare scheduled activation time
+      const scheduledActivationTime = new Date(`${scheduledDate}T${scheduledTime}:00`).toISOString();
+
+      // Submit to API with scheduled activation time
+      const response = await fetch('/api/admin/hospital-info/save-structured', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          content,
+          metadata,
+          notes: JSON.stringify({
+            wards,
+            referralHospitals,
+            labs,
+            unavailableLabs,
+            alwaysAvailableSpecialists,
+            scheduledSpecialists,
+            emergencyProcedures,
+            pharmacyLocations,
+            partnerHospitals,
+            accessPoints,
+            keyLocations,
+            faq
+          }),
+          is_active: false, // Not active immediately
+          scheduled_activation_time: scheduledActivationTime
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || `Error: ${response.status} ${response.statusText}`);
+      }
+
+      toast.success(`Hospital information saved and scheduled for activation on ${scheduledDate} at ${scheduledTime}`);
+      setIsActivationOpen(false);
+    } catch (err) {
+      console.error('Error saving and scheduling hospital information:', err);
+      setError(err instanceof Error ? err.message : 'Failed to save hospital information');
+      toast.error('Failed to save and schedule hospital information');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Regular save without activation
+  const handleSaveOnly = async () => {
     setError(null);
     
     // Validate form before submitting
@@ -359,6 +857,8 @@ export default function HospitalInfoForm() {
             keyLocations,
             faq
           }),
+          is_active: false,
+          scheduled_activation_time: null
         }),
       });
 
@@ -375,6 +875,15 @@ export default function HospitalInfoForm() {
     } finally {
       setSaving(false);
     }
+  };
+
+  // Handle form submission - replace the existing handleSubmit function
+  const handleSubmit = async () => {
+    // Validate form before opening the activation modal
+    if (!validateForm()) {
+      return;
+    }
+    setIsActivationOpen(true);
   };
 
   // Download markdown
@@ -403,6 +912,11 @@ export default function HospitalInfoForm() {
     { id: 'navigation', title: 'Navigation', count: accessPoints.length + keyLocations.length, isComplete: calculateCompletion('navigation') },
     { id: 'faq', title: 'FAQ', count: faq.length, isComplete: calculateCompletion('faq') }
   ];
+
+  // Preview button handler
+  const handlePreviewClick = () => {
+    setIsPreviewOpen(true);
+  };
 
   // Render content based on active section
   const renderSectionContent = () => {
@@ -504,22 +1018,22 @@ export default function HospitalInfoForm() {
                     </div>
                   )}
 
-                  <Table className="border rounded-md overflow-hidden">
-                    <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                      <TableRow>
-                        <TableHead className="font-semibold py-3">Ward Name <span className="text-red-500">*</span></TableHead>
-                        <TableHead className="font-semibold py-3">Location <span className="text-red-500">*</span></TableHead>
-                        <TableHead className="font-semibold py-3">Head Doctor</TableHead>
-                        <TableHead className="font-semibold py-3">Beds</TableHead>
-                        <TableHead className="font-semibold py-3">Day Shift</TableHead>
-                        <TableHead className="font-semibold py-3">Night Shift</TableHead>
-                        <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Ward Name <span className="text-red-500">*</span></TableHead>
+                        <TableHead className={tableStyles.tableHead}>Location <span className="text-red-500">*</span></TableHead>
+                        <TableHead className={tableStyles.tableHead}>Head Doctor</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Beds</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Day Shift</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Night Shift</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {wards.map((ward, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="p-2">
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={ward.name} 
                               onChange={(e) => updateItem(wards, setWards, index, 'name', e.target.value)} 
@@ -530,7 +1044,7 @@ export default function HospitalInfoForm() {
                               )}
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={ward.location} 
                               onChange={(e) => updateItem(wards, setWards, index, 'location', e.target.value)} 
@@ -541,7 +1055,7 @@ export default function HospitalInfoForm() {
                               )}
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={ward.head} 
                               onChange={(e) => updateItem(wards, setWards, index, 'head', e.target.value)} 
@@ -549,7 +1063,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={ward.beds} 
                               onChange={(e) => updateItem(wards, setWards, index, 'beds', e.target.value)} 
@@ -557,7 +1071,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={ward.dayShift} 
                               onChange={(e) => updateItem(wards, setWards, index, 'dayShift', e.target.value)} 
@@ -565,7 +1079,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={ward.nightShift} 
                               onChange={(e) => updateItem(wards, setWards, index, 'nightShift', e.target.value)} 
@@ -573,12 +1087,12 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2 text-right">
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(wards, setWards, index)}
-                              className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                              className={tableStyles.deleteButton}
                               disabled={wards.length <= 1}
                             >
                               <Trash2 className="h-4 w-4" />
@@ -615,28 +1129,29 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Hospital Name</TableHead>
-                        <TableHead>Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Hospital Name</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {referralHospitals.map((hospital, index) => (
-                        <TableRow key={index}>
-                          <TableCell>
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={hospital.name} 
                               onChange={(e) => updateItem(referralHospitals, setReferralHospitals, index, 'name', e.target.value)} 
                               placeholder="Hospital name"
                             />
                           </TableCell>
-                          <TableCell>
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(referralHospitals, setReferralHospitals, index)}
+                              className={tableStyles.deleteButton}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -684,20 +1199,20 @@ export default function HospitalInfoForm() {
                     </div>
                   )}
 
-                  <Table className="border rounded-md overflow-hidden">
-                    <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                      <TableRow>
-                        <TableHead className="font-semibold py-3">Lab Name <span className="text-red-500">*</span></TableHead>
-                        <TableHead className="font-semibold py-3">Location <span className="text-red-500">*</span></TableHead>
-                        <TableHead className="font-semibold py-3">Head</TableHead>
-                        <TableHead className="font-semibold py-3">Services</TableHead>
-                        <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Lab Name <span className="text-red-500">*</span></TableHead>
+                        <TableHead className={tableStyles.tableHead}>Location <span className="text-red-500">*</span></TableHead>
+                        <TableHead className={tableStyles.tableHead}>Head</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Services</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {labs.map((lab, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="p-2">
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={lab.name} 
                               onChange={(e) => updateItem(labs, setLabs, index, 'name', e.target.value)} 
@@ -708,7 +1223,7 @@ export default function HospitalInfoForm() {
                               )}
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={lab.location} 
                               onChange={(e) => updateItem(labs, setLabs, index, 'location', e.target.value)} 
@@ -719,7 +1234,7 @@ export default function HospitalInfoForm() {
                               )}
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={lab.head} 
                               onChange={(e) => updateItem(labs, setLabs, index, 'head', e.target.value)} 
@@ -727,7 +1242,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={lab.services} 
                               onChange={(e) => updateItem(labs, setLabs, index, 'services', e.target.value)} 
@@ -735,12 +1250,12 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2 text-right">
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(labs, setLabs, index)}
-                              className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                              className={tableStyles.deleteButton}
                               disabled={labs.length <= 1}
                             >
                               <Trash2 className="h-4 w-4" />
@@ -781,19 +1296,19 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  <Table className="border rounded-md overflow-hidden">
-                    <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                      <TableRow>
-                        <TableHead className="font-semibold py-3">Lab Name</TableHead>
-                        <TableHead className="font-semibold py-3">Description</TableHead>
-                        <TableHead className="font-semibold py-3">Referral To</TableHead>
-                        <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Lab Name</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Description</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Referral To</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {unavailableLabs.map((lab, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="p-2">
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={lab.name} 
                               onChange={(e) => updateItem(unavailableLabs, setUnavailableLabs, index, 'name', e.target.value)} 
@@ -801,7 +1316,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={lab.description} 
                               onChange={(e) => updateItem(unavailableLabs, setUnavailableLabs, index, 'description', e.target.value)} 
@@ -809,7 +1324,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={lab.referral} 
                               onChange={(e) => updateItem(unavailableLabs, setUnavailableLabs, index, 'referral', e.target.value)} 
@@ -817,12 +1332,12 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2 text-right">
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(unavailableLabs, setUnavailableLabs, index)}
-                              className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                              className={tableStyles.deleteButton}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -862,18 +1377,18 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  <Table className="border rounded-md overflow-hidden">
-                    <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                      <TableRow>
-                        <TableHead className="font-semibold py-3">Specialist Type</TableHead>
-                        <TableHead className="font-semibold py-3">Head</TableHead>
-                        <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Specialist Type</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Head</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {alwaysAvailableSpecialists.map((specialist, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="p-2">
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={specialist.type} 
                               onChange={(e) => updateItem(alwaysAvailableSpecialists, setAlwaysAvailableSpecialists, index, 'type', e.target.value)} 
@@ -881,7 +1396,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={specialist.head} 
                               onChange={(e) => updateItem(alwaysAvailableSpecialists, setAlwaysAvailableSpecialists, index, 'head', e.target.value)} 
@@ -889,12 +1404,12 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2 text-right">
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(alwaysAvailableSpecialists, setAlwaysAvailableSpecialists, index)}
-                              className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                              className={tableStyles.deleteButton}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -931,20 +1446,20 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  <Table className="border rounded-md overflow-hidden">
-                    <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                      <TableRow>
-                        <TableHead className="font-semibold py-3">Specialist Type</TableHead>
-                        <TableHead className="font-semibold py-3">Availability</TableHead>
-                        <TableHead className="font-semibold py-3">Head</TableHead>
-                        <TableHead className="font-semibold py-3">Notes</TableHead>
-                        <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Specialist Type</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Availability</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Head</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Notes</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {scheduledSpecialists.map((specialist, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="p-2">
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={specialist.type} 
                               onChange={(e) => updateItem(scheduledSpecialists, setScheduledSpecialists, index, 'type', e.target.value)} 
@@ -952,7 +1467,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={specialist.availability} 
                               onChange={(e) => updateItem(scheduledSpecialists, setScheduledSpecialists, index, 'availability', e.target.value)} 
@@ -960,7 +1475,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={specialist.head} 
                               onChange={(e) => updateItem(scheduledSpecialists, setScheduledSpecialists, index, 'head', e.target.value)} 
@@ -968,7 +1483,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={specialist.notes} 
                               onChange={(e) => updateItem(scheduledSpecialists, setScheduledSpecialists, index, 'notes', e.target.value)} 
@@ -976,12 +1491,12 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2 text-right">
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(scheduledSpecialists, setScheduledSpecialists, index)}
-                              className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                              className={tableStyles.deleteButton}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -1036,7 +1551,7 @@ export default function HospitalInfoForm() {
                         variant="ghost" 
                         size="sm"
                         onClick={() => removeItem(emergencyProcedures, setEmergencyProcedures, index)}
-                        className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                        className={tableStyles.deleteButton}
                         disabled={emergencyProcedures.length <= 1}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -1135,20 +1650,20 @@ export default function HospitalInfoForm() {
                   </Button>
                 </div>
 
-                <Table className="border rounded-md overflow-hidden">
-                  <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                    <TableRow>
-                      <TableHead className="font-semibold py-3">Name</TableHead>
-                      <TableHead className="font-semibold py-3">Location</TableHead>
-                      <TableHead className="font-semibold py-3">Hours</TableHead>
-                      <TableHead className="font-semibold py-3">Services</TableHead>
-                      <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                <Table className={tableStyles.table}>
+                  <TableHeader className={tableStyles.tableHeader}>
+                    <TableRow className={tableStyles.tableHeaderRow}>
+                      <TableHead className={tableStyles.tableHead}>Name</TableHead>
+                      <TableHead className={tableStyles.tableHead}>Location</TableHead>
+                      <TableHead className={tableStyles.tableHead}>Hours</TableHead>
+                      <TableHead className={tableStyles.tableHead}>Services</TableHead>
+                      <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {pharmacyLocations.map((pharmacy, index) => (
-                      <TableRow key={index}>
-                        <TableCell className="p-2">
+                      <TableRow key={index} className={tableStyles.tableRow}>
+                        <TableCell className={tableStyles.tableCell}>
                           <Input 
                             value={pharmacy.name} 
                             onChange={(e) => updateItem(pharmacyLocations, setPharmacyLocations, index, 'name', e.target.value)} 
@@ -1156,7 +1671,7 @@ export default function HospitalInfoForm() {
                             className="w-full"
                           />
                         </TableCell>
-                        <TableCell className="p-2">
+                        <TableCell className={tableStyles.tableCell}>
                           <Input 
                             value={pharmacy.location} 
                             onChange={(e) => updateItem(pharmacyLocations, setPharmacyLocations, index, 'location', e.target.value)} 
@@ -1164,7 +1679,7 @@ export default function HospitalInfoForm() {
                             className="w-full"
                           />
                         </TableCell>
-                        <TableCell className="p-2">
+                        <TableCell className={tableStyles.tableCell}>
                           <Input 
                             value={pharmacy.hours} 
                             onChange={(e) => updateItem(pharmacyLocations, setPharmacyLocations, index, 'hours', e.target.value)} 
@@ -1172,7 +1687,7 @@ export default function HospitalInfoForm() {
                             className="w-full"
                           />
                         </TableCell>
-                        <TableCell className="p-2">
+                        <TableCell className={tableStyles.tableCell}>
                           <Input 
                             value={pharmacy.services} 
                             onChange={(e) => updateItem(pharmacyLocations, setPharmacyLocations, index, 'services', e.target.value)} 
@@ -1180,12 +1695,12 @@ export default function HospitalInfoForm() {
                             className="w-full"
                           />
                         </TableCell>
-                        <TableCell className="p-2 text-right">
+                        <TableCell className={tableStyles.actionCell}>
                           <Button 
                             variant="ghost" 
                             size="sm"
                             onClick={() => removeItem(pharmacyLocations, setPharmacyLocations, index)}
-                            className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                            className={tableStyles.deleteButton}
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -1224,19 +1739,19 @@ export default function HospitalInfoForm() {
                   </Button>
                 </div>
 
-                <Table className="border rounded-md overflow-hidden">
-                  <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                    <TableRow>
-                      <TableHead className="font-semibold py-3">Hospital Name</TableHead>
-                      <TableHead className="font-semibold py-3">Specialization</TableHead>
-                      <TableHead className="font-semibold py-3">Contact</TableHead>
-                      <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                <Table className={tableStyles.table}>
+                  <TableHeader className={tableStyles.tableHeader}>
+                    <TableRow className={tableStyles.tableHeaderRow}>
+                      <TableHead className={tableStyles.tableHead}>Hospital Name</TableHead>
+                      <TableHead className={tableStyles.tableHead}>Specialization</TableHead>
+                      <TableHead className={tableStyles.tableHead}>Contact</TableHead>
+                      <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {partnerHospitals.map((hospital, index) => (
-                      <TableRow key={index}>
-                        <TableCell className="p-2">
+                      <TableRow key={index} className={tableStyles.tableRow}>
+                        <TableCell className={tableStyles.tableCell}>
                           <Input 
                             value={hospital.name} 
                             onChange={(e) => updateItem(partnerHospitals, setPartnerHospitals, index, 'name', e.target.value)} 
@@ -1244,7 +1759,7 @@ export default function HospitalInfoForm() {
                             className="w-full"
                           />
                         </TableCell>
-                        <TableCell className="p-2">
+                        <TableCell className={tableStyles.tableCell}>
                           <Input 
                             value={hospital.specialization} 
                             onChange={(e) => updateItem(partnerHospitals, setPartnerHospitals, index, 'specialization', e.target.value)} 
@@ -1252,7 +1767,7 @@ export default function HospitalInfoForm() {
                             className="w-full"
                           />
                         </TableCell>
-                        <TableCell className="p-2">
+                        <TableCell className={tableStyles.tableCell}>
                           <Input 
                             value={hospital.contact} 
                             onChange={(e) => updateItem(partnerHospitals, setPartnerHospitals, index, 'contact', e.target.value)} 
@@ -1260,12 +1775,12 @@ export default function HospitalInfoForm() {
                             className="w-full"
                           />
                         </TableCell>
-                        <TableCell className="p-2 text-right">
+                        <TableCell className={tableStyles.actionCell}>
                           <Button 
                             variant="ghost" 
                             size="sm"
                             onClick={() => removeItem(partnerHospitals, setPartnerHospitals, index)}
-                            className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                            className={tableStyles.deleteButton}
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -1304,18 +1819,18 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  <Table className="border rounded-md overflow-hidden">
-                    <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                      <TableRow>
-                        <TableHead className="font-semibold py-3">Name</TableHead>
-                        <TableHead className="font-semibold py-3">Description</TableHead>
-                        <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Name</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Description</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {accessPoints.map((point, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="p-2">
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={point.name} 
                               onChange={(e) => updateItem(accessPoints, setAccessPoints, index, 'name', e.target.value)} 
@@ -1323,7 +1838,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={point.description} 
                               onChange={(e) => updateItem(accessPoints, setAccessPoints, index, 'description', e.target.value)} 
@@ -1331,12 +1846,12 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2 text-right">
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(accessPoints, setAccessPoints, index)}
-                              className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                              className={tableStyles.deleteButton}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -1371,18 +1886,18 @@ export default function HospitalInfoForm() {
                     </Button>
                   </div>
 
-                  <Table className="border rounded-md overflow-hidden">
-                    <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
-                      <TableRow>
-                        <TableHead className="font-semibold py-3">Name</TableHead>
-                        <TableHead className="font-semibold py-3">Description</TableHead>
-                        <TableHead className="font-semibold py-3 text-right">Actions</TableHead>
+                  <Table className={tableStyles.table}>
+                    <TableHeader className={tableStyles.tableHeader}>
+                      <TableRow className={tableStyles.tableHeaderRow}>
+                        <TableHead className={tableStyles.tableHead}>Name</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Description</TableHead>
+                        <TableHead className={tableStyles.tableHead}>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {keyLocations.map((location, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="p-2">
+                        <TableRow key={index} className={tableStyles.tableRow}>
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={location.name} 
                               onChange={(e) => updateItem(keyLocations, setKeyLocations, index, 'name', e.target.value)} 
@@ -1390,7 +1905,7 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2">
+                          <TableCell className={tableStyles.tableCell}>
                             <Input 
                               value={location.description} 
                               onChange={(e) => updateItem(keyLocations, setKeyLocations, index, 'description', e.target.value)} 
@@ -1398,12 +1913,12 @@ export default function HospitalInfoForm() {
                               className="w-full"
                             />
                           </TableCell>
-                          <TableCell className="p-2 text-right">
+                          <TableCell className={tableStyles.actionCell}>
                             <Button 
                               variant="ghost" 
                               size="sm"
                               onClick={() => removeItem(keyLocations, setKeyLocations, index)}
-                              className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                              className={tableStyles.deleteButton}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -1450,7 +1965,7 @@ export default function HospitalInfoForm() {
                         variant="ghost" 
                         size="sm"
                         onClick={() => removeItem(faq, setFaq, index)}
-                        className="p-1.5 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
+                        className={tableStyles.deleteButton}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -1489,31 +2004,72 @@ export default function HospitalInfoForm() {
   };
 
   return (
-    <DashboardLayout
-      sections={sections}
-      activeSection={activeSection}
-      onSectionChange={setActiveSection}
-      completionPercentage={calculateCompletionPercentage()}
-      onSave={handleSubmit}
-      onPreviewToggle={() => setShowPreview(!showPreview)}
-      onDownload={downloadMarkdown}
-      showPreview={showPreview}
-      isSaving={saving}
-      previewContent={
-        <div className="space-y-8 pb-4">
-          <div className="border border-white/20 dark:border-white/5 rounded-md p-5 mb-6 text-xs font-mono bg-white/30 dark:bg-gray-800/20 overflow-auto max-h-[300px] whitespace-pre-wrap shadow-sm">
-            {generateMarkdown()}
-          </div>
-          
-          <h3 className="font-semibold text-lg mb-4">Rendered Preview</h3>
-          <div className="border border-white/20 dark:border-white/5 rounded-md p-5 overflow-auto max-h-[400px] prose prose-sm bg-white/30 dark:bg-gray-800/20 shadow-sm">
-            <ReactMarkdown>{generateMarkdown()}</ReactMarkdown>
+    <>
+      <DashboardLayout
+        sections={sections}
+        activeSection={activeSection}
+        onSectionChange={setActiveSection}
+        completionPercentage={calculateCompletionPercentage()}
+        onSave={handleSubmit}
+        onPreviewToggle={handlePreviewClick}
+        onDownload={downloadMarkdown}
+        isSaving={saving}
+        saveButtonText="Activate" // Change "Save Changes" to "Activate"
+      >
+        {error && <Alert message={error} />}
+        
+        <div className="mb-4 flex justify-end">
+          <Button 
+            variant="outline" 
+            onClick={handleSaveOnly} 
+            className="flex items-center gap-2"
+            disabled={saving}
+          >
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            <span>Save Only</span>
+          </Button>
+        </div>
+        
+        {renderSectionContent()}
+      </DashboardLayout>
+      
+      <PreviewModal 
+        content={generateMarkdown()} 
+        isOpen={isPreviewOpen} 
+        onClose={() => setIsPreviewOpen(false)} 
+      />
+      
+      {/* Activation Modal */}
+      {isActivationOpen && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex justify-center items-center p-4 overflow-hidden">
+          <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col">
+            <div className="flex justify-between items-center p-4 border-b border-gray-200 dark:border-gray-700">
+              <h2 className="text-xl font-semibold">Activate Hospital Information</h2>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setIsActivationOpen(false)} 
+                className="h-8 px-2"
+                disabled={saving}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            
+            <ActivationOptions 
+              activationType={activationType}
+              setActivationType={setActivationType}
+              scheduledDate={scheduledDate}
+              setScheduledDate={setScheduledDate}
+              scheduledTime={scheduledTime}
+              setScheduledTime={setScheduledTime}
+              onActivate={handleActivateNow}
+              onSchedule={handleScheduleActivation}
+              isProcessing={saving}
+            />
           </div>
         </div>
-      }
-    >
-      {error && <Alert message={error} />}
-      {renderSectionContent()}
-    </DashboardLayout>
+      )}
+    </>
   );
 } 
