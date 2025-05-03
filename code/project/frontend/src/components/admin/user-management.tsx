@@ -18,143 +18,24 @@ type UserData = {
 
 type UserManagementProps = {
   users: UserData[]
-  setUsers: (users: UserData[]) => void
-  user: User | null
-  isLoadingUsers: boolean
-  setIsLoadingUsers: (loading: boolean) => void
-  isUpdatingUser: boolean
-  setIsUpdatingUser: (updating: boolean) => void
-  error: string
-  setError: (error: string) => void
-  successMessage: string
-  setSuccessMessage: (message: string) => void
-  pendingUserId: string | null
-  setPendingUserId: (id: string | null) => void
-  pendingCurrentStatus: boolean | null
-  setPendingCurrentStatus: (status: boolean | null) => void
-  dialogTitle: string
-  setDialogTitle: (title: string) => void
-  dialogDescription: string
-  setDialogDescription: (description: string) => void
-  dialogConfirmText: string
-  setDialogConfirmText: (text: string) => void
-  dialogVariant: 'default' | 'destructive'
-  setDialogVariant: (variant: 'default' | 'destructive') => void
-  setShowForfeitDialog: (show: boolean) => void
+  isLoading: boolean
+  fetchUsers: () => void
+  confirmAdminAction: (userId: string, currentStatus: boolean) => void
+  currentUser: User | null
 }
 
 export function UserManagement({ 
   users, 
-  setUsers, 
-  user, 
-  isLoadingUsers, 
-  setIsLoadingUsers, 
-  isUpdatingUser, 
-  setIsUpdatingUser, 
-  error, 
-  setError, 
-  successMessage, 
-  setSuccessMessage,
-  pendingUserId,
-  setPendingUserId,
-  pendingCurrentStatus,
-  setPendingCurrentStatus,
-  dialogTitle,
-  setDialogTitle,
-  dialogDescription,
-  setDialogDescription,
-  dialogConfirmText,
-  setDialogConfirmText,
-  dialogVariant,
-  setDialogVariant,
-  setShowForfeitDialog
+  isLoading, 
+  fetchUsers,
+  confirmAdminAction,
+  currentUser
 }: UserManagementProps) {
   const { showToast } = useToast()
-  
-  const fetchUsers = async () => {
-    try {
-      setIsLoadingUsers(true)
-      setError('')
-      
-      // Remove success message timeout
-      setSuccessMessage('')
-      
-      // Get the current session
-      const { data: { session } } = await supabase.auth.getSession()
-      const accessToken = session?.access_token
-      
-      if (!accessToken) {
-        throw new Error('No access token available')
-      }
-      
-      const controller = new AbortController();
-      // Reduce timeout from 10 seconds to 5 seconds
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
-      
-      const response = await fetch('/api/admin/users', {
-        headers: {
-          'Authorization': `Bearer ${accessToken}`,
-          'Cache-Control': 'no-store'
-        },
-        signal: controller.signal
-      });
-      
-      clearTimeout(timeoutId);
-      
-      if (!response.ok) {
-        const errorData = await response.json()
-        throw new Error(errorData.error || 'Failed to fetch users')
-      }
-      
-      const data = await response.json()
-      setUsers(data)
-      showToast('Users loaded', 'success')
-    } catch (error: any) {
-      if (error.name === 'AbortError') {
-        showToast('Request timed out. Please try again.', 'error')
-      } else {
-        showToast(error.message || 'Failed to fetch users', 'error')
-      }
-    } finally {
-      setIsLoadingUsers(false)
-    }
-  }
 
   const updateAdminStatus = async (userId: string, currentStatus: boolean | undefined) => {
-    try {
-      // Check if admin is trying to remove themselves
-      const isSelfDemotion = userId === user?.id && currentStatus === true;
-      
-      // Set dialog content based on action type
-      if (isSelfDemotion) {
-        setDialogTitle("Forfeit Admin Privileges");
-        setDialogDescription("Are you sure you want to forfeit your admin privileges? You won't be able to access this dashboard anymore unless another admin restores your privileges.");
-        setDialogConfirmText("OK");
-        setDialogVariant("destructive");
-      } else if (currentStatus) {
-        // Removing admin from someone else
-        setDialogTitle("Remove Admin Privileges");
-        setDialogDescription("Are you sure you want to remove admin privileges from this user?");
-        setDialogConfirmText("Remove");
-        setDialogVariant("destructive");
-      } else {
-        // Making someone an admin
-        setDialogTitle("Grant Admin Privileges");
-        setDialogDescription("Are you sure you want to grant admin privileges to this user? They will have full access to the admin dashboard and user management.");
-        setDialogConfirmText("Grant");
-        setDialogVariant("default");
-      }
-      
-      // Show confirmation dialog for all cases
-      setPendingUserId(userId);
-      setPendingCurrentStatus(currentStatus || false);
-      setShowForfeitDialog(true);
-      return;
-    } catch (error: any) {
-      showToast(error.message || 'Failed to update user status', 'error')
-    } finally {
-      setIsUpdatingUser(false)
-    }
+    // Call the confirm action handler
+    confirmAdminAction(userId, currentStatus || false);
   }
   
   return (
@@ -251,11 +132,11 @@ export function UserManagement({
           <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200">User Management</h3>
           <button
             onClick={fetchUsers}
-            disabled={isLoadingUsers}
+            disabled={isLoading}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-100 shadow-sm hover:bg-blue-200 transition-colors border border-blue-200 disabled:opacity-70 text-sm dark:bg-blue-900/30 dark:border-blue-800/50 dark:hover:bg-blue-800/50"
             aria-label="Fetch Users"
           >
-            {isLoadingUsers ? (
+            {isLoading ? (
               <div className="flex items-center gap-1.5">
                 <svg 
                   className="animate-spin w-4 h-4 text-blue-600 dark:text-blue-400" 
@@ -308,7 +189,7 @@ export function UserManagement({
                 </tr>
               </thead>
               <tbody className="bg-white/80 divide-y divide-gray-200 dark:bg-gray-800/20 dark:divide-gray-700/40">
-                {isLoadingUsers ? (
+                {isLoading ? (
                   <tr>
                     <td colSpan={3} className="px-6 py-8 text-center">
                       <div className="flex flex-col items-center justify-center">
@@ -349,15 +230,15 @@ export function UserManagement({
                       <td className="px-6 py-4 whitespace-nowrap">
                         <button 
                           onClick={() => updateAdminStatus(userData.user_id, userData.metadata?.isAdmin)}
-                          disabled={isUpdatingUser || (pendingUserId === userData.user_id)}
+                          disabled={isLoading || (currentUser?.id === userData.user_id)}
                           className={`px-3 py-1 rounded-full text-xs font-medium shadow-sm ${
                             userData.metadata?.isAdmin
                               ? 'bg-amber-100 text-amber-800 border border-amber-200 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-800/50 dark:hover:bg-amber-800/60'
                               : 'bg-blue-100 text-blue-800 border border-blue-200 hover:bg-blue-200 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800/50 dark:hover:bg-blue-800/60'
-                          } ${(isUpdatingUser || (pendingUserId === userData.user_id)) ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90 cursor-pointer'} transition-colors`}
+                          } ${(isLoading || (currentUser?.id === userData.user_id)) ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90 cursor-pointer'} transition-colors`}
                         >
                           {userData.metadata?.isAdmin 
-                            ? (userData.user_id === user?.id ? 'Forfeit Admin' : 'Remove Admin')
+                            ? (userData.user_id === currentUser?.id ? 'Forfeit Admin' : 'Remove Admin')
                             : 'Make Admin'
                           }
                         </button>

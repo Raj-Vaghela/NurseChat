@@ -12,6 +12,7 @@ import { DashboardOverview } from '@/components/admin/dashboard-overview'
 import { UserManagement } from '@/components/admin/user-management'
 import { AccountSettings } from "@/components/admin/account-settings"
 import { HospitalInfoUpload } from '@/components/admin/hospital-info-upload'
+import { HospitalInfoStructured } from '@/components/admin/hospital-info-structured'
 import { FullScreenLoader } from '@/components/ui/loader'
 import { useToast } from '@/components/ui/toast-context'
 
@@ -41,7 +42,8 @@ export default function AdminDashboard() {
   const tabs = [
     { id: "dashboard", label: "Dashboard" },
     { id: "users", label: "Users" },
-    { id: "hospital", label: "Hospital Info" },
+    { id: "hospital", label: "Upload Doc" },
+    { id: "structured", label: "Update Hospital Info" },
     { id: "account", label: "Account Settings" },
   ]
 
@@ -230,63 +232,31 @@ export default function AdminDashboard() {
               activeTab === 'dashboard' ? 'Dashboard Overview' :
               activeTab === 'users' ? 'User Management' :
               activeTab === 'account' ? 'Account Settings' :
-              activeTab === 'hospital' ? 'Hospital Info' : ''
+              activeTab === 'hospital' ? 'Upload Doc' :
+              activeTab === 'structured' ? 'Update Hospital Info' : ''
             } 
             user={user} 
           />
           
           <main className="flex-1 overflow-y-auto p-6">
             {/* Tab content */}
-            {activeTab === 'dashboard' && (
-              <div className="space-y-6">
-                <DashboardOverview users={users} />
-              </div>
-            )}
-            
-            {activeTab === 'users' && (
-              <div className="space-y-4">
-                <UserManagement
-                  users={users}
-                  setUsers={setUsers}
-                  user={user}
-                  isLoadingUsers={isLoadingUsers}
-                  setIsLoadingUsers={setIsLoadingUsers}
-                  isUpdatingUser={isUpdatingUser}
-                  setIsUpdatingUser={setIsUpdatingUser}
-                  error={error}
-                  setError={setError}
-                  successMessage={successMessage}
-                  setSuccessMessage={setSuccessMessage}
-                  pendingUserId={pendingUserId}
-                  setPendingUserId={setPendingUserId}
-                  pendingCurrentStatus={pendingCurrentStatus}
-                  setPendingCurrentStatus={setPendingCurrentStatus}
-                  dialogTitle={dialogTitle}
-                  setDialogTitle={setDialogTitle}
-                  dialogDescription={dialogDescription}
-                  setDialogDescription={setDialogDescription}
-                  dialogConfirmText={dialogConfirmText}
-                  setDialogConfirmText={setDialogConfirmText}
-                  dialogVariant={dialogVariant}
-                  setDialogVariant={setDialogVariant}
-                  setShowForfeitDialog={setShowForfeitDialog}
+            <div className="flex-1 px-4 py-6 md:px-8 overflow-auto">
+              {activeTab === 'dashboard' && <DashboardOverview />}
+              {activeTab === 'users' && (
+                <UserManagement 
+                  users={users} 
+                  isLoading={isLoadingUsers}
+                  fetchUsers={fetchUsers}
+                  confirmAdminAction={performAdminStatusUpdate}
+                  currentUser={user}
                 />
-                </div>
-            )}
-            
-            {activeTab === 'account' && (
-              <div className="space-y-4">
-                <AccountSettings user={user} />
-              </div>
-            )}
-            
-            {activeTab === 'hospital' && (
-              <div className="space-y-4">
-                <HospitalInfoUpload />
-              </div>
-            )}
-          </main>
+              )}
+              {activeTab === 'hospital' && <HospitalInfoUpload />}
+              {activeTab === 'structured' && <div className="h-[calc(100vh-10rem)]"><HospitalInfoStructured /></div>}
+              {activeTab === 'account' && <AccountSettings />}
             </div>
+          </main>
+        </div>
       </div>
     </div>
   )
