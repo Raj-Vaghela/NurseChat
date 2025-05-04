@@ -73,7 +73,7 @@ export function AdminSidebar({
                   : 'text-gray-700 hover:bg-white/50 dark:text-gray-300 dark:hover:bg-gray-700/20'
               }`}
             >
-              <svg className="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg className={`${activeTab === 'dashboard' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="3" y="3" width="7" height="9" rx="2" stroke="currentColor" strokeWidth="2" />
                 <rect x="14" y="3" width="7" height="5" rx="2" stroke="currentColor" strokeWidth="2" />
                 <rect x="14" y="12" width="7" height="9" rx="2" stroke="currentColor" strokeWidth="2" />
@@ -93,7 +93,7 @@ export function AdminSidebar({
                   : 'text-gray-700 hover:bg-white/50 dark:text-gray-300 dark:hover:bg-gray-700/20'
               }`}
             >
-              <svg className="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg className={`${activeTab === 'users' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -113,7 +113,7 @@ export function AdminSidebar({
                   : 'text-gray-700 hover:bg-white/50 dark:text-gray-300 dark:hover:bg-gray-700/20'
               }`}
             >
-              <svg className="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg className={`${activeTab === 'hospital' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" strokeWidth="2" />
                 <path d="M12 8v8M8 12l4-4 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -131,9 +131,9 @@ export function AdminSidebar({
                   : 'text-gray-700 hover:bg-white/50 dark:text-gray-300 dark:hover:bg-gray-700/20'
               }`}
             >
-              <svg className="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg className={`${activeTab === 'structured' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
-                <path d="M7 8h10M7 12h10M7 16h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M7 8h10M7 12h10M7 16h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               
               {!isCollapsed && (
@@ -149,7 +149,7 @@ export function AdminSidebar({
                   : 'text-gray-700 hover:bg-white/50 dark:text-gray-300 dark:hover:bg-gray-700/20'
               }`}
             >
-              <CircleUserRound className="w-6 h-6 flex-shrink-0" />
+              <CircleUserRound className={`${activeTab === 'account' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} />
               
               {!isCollapsed && (
                 <span className="ml-3 truncate">Account</span>

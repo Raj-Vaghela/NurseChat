@@ -1,18 +1,26 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-// Replace sonner with a simple notification function
-import ReactMarkdown from 'react-markdown';
+import { useState, useEffect, useCallback, useRef } from 'react';
+// Import only what's actually used
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { PlusCircle, Trash2, Loader2, AlertCircle, X, Eye, Maximize2, CheckCircle, CalendarClock, Download, RefreshCw } from 'lucide-react';
+import { PlusCircle, Trash2, Loader2, AlertCircle, X, Eye, Maximize2, CheckCircle, CalendarClock, Download, RefreshCw, Bold, Italic, Heading2, List, ListOrdered, AlignLeft, AlignCenter, AlignRight, Highlighter } from 'lucide-react';
 import { DashboardLayout } from './dashboard-layout';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth-context';
 import showdown from 'showdown';
+
+// TipTap imports
+import { useEditor, EditorContent } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import Heading from '@tiptap/extension-heading';
+import BulletList from '@tiptap/extension-bullet-list';
+import OrderedList from '@tiptap/extension-ordered-list';
+import TextAlign from '@tiptap/extension-text-align';
+import Highlight from '@tiptap/extension-highlight';
 
 // Add TypeScript interface for window with showdown
 declare global {
@@ -28,7 +36,7 @@ function createToastContainer() {
   if (!container) {
     container = document.createElement('div');
     container.id = 'toast-container';
-    container.className = 'fixed top-4 left-1/2 -translate-x-1/2 flex flex-col gap-2 z-50 pointer-events-none';
+    container.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 flex flex-col gap-2 z-50 pointer-events-none';
     container.style.transition = 'opacity 0.3s';
     document.body.appendChild(container);
   }
@@ -78,7 +86,7 @@ const toast = {
     
     // Animate the toast
     toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.style.transform = 'translateY(-10px)';
     toast.style.transition = 'opacity 0.3s, transform 0.3s';
     
     // Force a reflow to ensure the transition works
@@ -89,7 +97,7 @@ const toast = {
     
     setTimeout(() => {
       toast.style.opacity = '0';
-      toast.style.transform = 'translateY(-10px)';
+      toast.style.transform = 'translateY(10px)';
       setTimeout(() => toast.remove(), 300);
     }, 5000);
     
@@ -107,7 +115,7 @@ const toast = {
     
     // Animate the toast
     toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.style.transform = 'translateY(-10px)';
     toast.style.transition = 'opacity 0.3s, transform 0.3s';
     
     // Force a reflow to ensure the transition works
@@ -118,7 +126,7 @@ const toast = {
     
     setTimeout(() => {
       toast.style.opacity = '0';
-      toast.style.transform = 'translateY(-10px)';
+      toast.style.transform = 'translateY(10px)';
       setTimeout(() => toast.remove(), 300);
     }, 5000);
     
@@ -137,7 +145,7 @@ const toast = {
     
     // Animate the toast
     toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
+    toast.style.transform = 'translateY(-10px)';
     toast.style.transition = 'opacity 0.3s, transform 0.3s';
     
     // Force a reflow to ensure the transition works
@@ -148,7 +156,7 @@ const toast = {
     
     setTimeout(() => {
       toast.style.opacity = '0';
-      toast.style.transform = 'translateY(-10px)';
+      toast.style.transform = 'translateY(10px)';
       setTimeout(() => toast.remove(), 300);
     }, 5000);
     
@@ -193,7 +201,11 @@ const PreviewModal = ({ content, isOpen, onClose }: {
       tables: true,
       tasklists: true,
       strikethrough: true,
-      openLinksInNewWindow: true
+      openLinksInNewWindow: true,
+      simplifiedAutoLink: true,
+      simpleLineBreaks: true,
+      literalMidWordUnderscores: true,
+      literalMidWordAsterisks: true
     });
     
     // Convert markdown to HTML immediately
@@ -555,9 +567,386 @@ const ValidationErrorModal = ({ isOpen, onClose, invalidSections, allSections, o
   );
 };
 
+// IMPORTANT section component using TipTap for rich text editing
+const RichTextEditor = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
+  const [isMounted, setIsMounted] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(false);
+  
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      Heading.configure({
+        levels: [1, 2, 3],
+        HTMLAttributes: {
+          class: 'text-xl font-bold',
+        },
+      }),
+      BulletList.configure({
+        HTMLAttributes: {
+          class: 'list-disc ml-4',
+        },
+      }),
+      OrderedList.configure({
+        HTMLAttributes: {
+          class: 'list-decimal ml-4',
+        },
+      }),
+      TextAlign.configure({
+        types: ['heading', 'paragraph'],
+      }),
+      Highlight,
+    ],
+    content: value,
+    editorProps: {
+      attributes: {
+        class: 'prose prose-sm max-w-none px-4 py-3 focus:outline-none text-gray-800 dark:text-gray-200',
+      },
+    },
+    onUpdate: ({ editor }) => {
+      onChange(editor.getHTML());
+    },
+  });
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return (
+      <div className="border rounded-md p-4 h-[300px] bg-white dark:bg-gray-800/50">
+        <div className="h-10 border-b mb-4 flex items-center">
+          <div className="w-36 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+        </div>
+        <div className="space-y-2">
+          <div className="w-full h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+          <div className="w-4/5 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+          <div className="w-3/5 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!editor) {
+    return null;
+  }
+
+  // Full screen mode layout
+  if (isFullScreen) {
+    return (
+      <div className="fixed inset-0 z-50 bg-white dark:bg-gray-900 flex flex-col">
+        {/* Header with title and close button */}
+        <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+          <h3 className="text-lg font-medium">Edit Important Information</h3>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsFullScreen(false)}
+            className="h-8 px-2"
+          >
+            <X className="h-4 w-4 mr-1" />
+            Exit Full Screen
+          </Button>
+        </div>
+        
+        {/* Toolbar */}
+        <div className="flex flex-wrap items-center gap-1 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-2 sticky top-0 z-10">
+          {/* Bold */}
+          <button
+            onClick={() => editor.chain().focus().toggleBold().run()}
+            disabled={!editor.can().chain().focus().toggleBold().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('bold') }
+            )}
+            title="Bold"
+            type="button"
+          >
+            <Bold className="h-4 w-4" />
+          </button>
+          
+          {/* Italic */}
+          <button
+            onClick={() => editor.chain().focus().toggleItalic().run()}
+            disabled={!editor.can().chain().focus().toggleItalic().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('italic') }
+            )}
+            title="Italic"
+            type="button"
+          >
+            <Italic className="h-4 w-4" />
+          </button>
+          
+          <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1"></div>
+          
+          {/* Heading */}
+          <button
+            onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('heading', { level: 2 }) }
+            )}
+            title="Heading"
+            type="button"
+          >
+            <Heading2 className="h-4 w-4" />
+          </button>
+          
+          <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1"></div>
+          
+          {/* Bullet List */}
+          <button
+            onClick={() => editor.chain().focus().toggleBulletList().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('bulletList') }
+            )}
+            title="Bullet List"
+            type="button"
+          >
+            <List className="h-4 w-4" />
+          </button>
+          
+          {/* Ordered List */}
+          <button
+            onClick={() => editor.chain().focus().toggleOrderedList().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('orderedList') }
+            )}
+            title="Ordered List"
+            type="button"
+          >
+            <ListOrdered className="h-4 w-4" />
+          </button>
+          
+          <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1"></div>
+          
+          {/* Text Align Left */}
+          <button
+            onClick={() => editor.chain().focus().setTextAlign('left').run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive({ textAlign: 'left' }) }
+            )}
+            title="Align Left"
+            type="button"
+          >
+            <AlignLeft className="h-4 w-4" />
+          </button>
+          
+          {/* Text Align Center */}
+          <button
+            onClick={() => editor.chain().focus().setTextAlign('center').run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive({ textAlign: 'center' }) }
+            )}
+            title="Align Center"
+            type="button"
+          >
+            <AlignCenter className="h-4 w-4" />
+          </button>
+          
+          {/* Text Align Right */}
+          <button
+            onClick={() => editor.chain().focus().setTextAlign('right').run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive({ textAlign: 'right' }) }
+            )}
+            title="Align Right"
+            type="button"
+          >
+            <AlignRight className="h-4 w-4" />
+          </button>
+          
+          <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1"></div>
+          
+          {/* Highlight */}
+          <button
+            onClick={() => editor.chain().focus().toggleHighlight().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('highlight') }
+            )}
+            title="Highlight"
+            type="button"
+          >
+            <Highlighter className="h-4 w-4" />
+          </button>
+        </div>
+        
+        {/* Editor - full screen with auto height */}
+        <div className="flex-grow overflow-auto bg-white dark:bg-gray-800">
+          <EditorContent editor={editor} className="h-full" />
+        </div>
+      </div>
+    );
+  }
+
+  // Normal mode layout
+  return (
+    <div className="border rounded-md overflow-hidden shadow-sm bg-white dark:bg-gray-800/30">
+      <div className="flex flex-wrap items-center justify-between gap-1 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-2 sticky top-0 z-10">
+        <div className="flex flex-wrap items-center gap-1">
+          {/* Bold */}
+          <button
+            onClick={() => editor.chain().focus().toggleBold().run()}
+            disabled={!editor.can().chain().focus().toggleBold().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('bold') }
+            )}
+            title="Bold"
+            type="button"
+          >
+            <Bold className="h-4 w-4" />
+          </button>
+          
+          {/* Italic */}
+          <button
+            onClick={() => editor.chain().focus().toggleItalic().run()}
+            disabled={!editor.can().chain().focus().toggleItalic().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('italic') }
+            )}
+            title="Italic"
+            type="button"
+          >
+            <Italic className="h-4 w-4" />
+          </button>
+          
+          <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1"></div>
+          
+          {/* Heading */}
+          <button
+            onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('heading', { level: 2 }) }
+            )}
+            title="Heading"
+            type="button"
+          >
+            <Heading2 className="h-4 w-4" />
+          </button>
+          
+          <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1"></div>
+          
+          {/* Bullet List */}
+          <button
+            onClick={() => editor.chain().focus().toggleBulletList().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('bulletList') }
+            )}
+            title="Bullet List"
+            type="button"
+          >
+            <List className="h-4 w-4" />
+          </button>
+          
+          {/* Ordered List */}
+          <button
+            onClick={() => editor.chain().focus().toggleOrderedList().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('orderedList') }
+            )}
+            title="Ordered List"
+            type="button"
+          >
+            <ListOrdered className="h-4 w-4" />
+          </button>
+          
+          <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1 hidden sm:block"></div>
+          
+          {/* Text Align - Hide on Small Screens */}
+          <div className="hidden sm:flex items-center gap-1">
+            <button
+              onClick={() => editor.chain().focus().setTextAlign('left').run()}
+              className={cn(
+                "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+                { "bg-gray-200 dark:bg-gray-700": editor.isActive({ textAlign: 'left' }) }
+              )}
+              title="Align Left"
+              type="button"
+            >
+              <AlignLeft className="h-4 w-4" />
+            </button>
+            
+            <button
+              onClick={() => editor.chain().focus().setTextAlign('center').run()}
+              className={cn(
+                "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+                { "bg-gray-200 dark:bg-gray-700": editor.isActive({ textAlign: 'center' }) }
+              )}
+              title="Align Center"
+              type="button"
+            >
+              <AlignCenter className="h-4 w-4" />
+            </button>
+            
+            <button
+              onClick={() => editor.chain().focus().setTextAlign('right').run()}
+              className={cn(
+                "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+                { "bg-gray-200 dark:bg-gray-700": editor.isActive({ textAlign: 'right' }) }
+              )}
+              title="Align Right"
+              type="button"
+            >
+              <AlignRight className="h-4 w-4" />
+            </button>
+            
+            <div className="h-4 border-r border-gray-300 dark:border-gray-600 mx-1"></div>
+          </div>
+          
+          {/* Highlight */}
+          <button
+            onClick={() => editor.chain().focus().toggleHighlight().run()}
+            className={cn(
+              "p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700",
+              { "bg-gray-200 dark:bg-gray-700": editor.isActive('highlight') }
+            )}
+            title="Highlight"
+            type="button"
+          >
+            <Highlighter className="h-4 w-4" />
+          </button>
+        </div>
+        
+        {/* Fullscreen toggle button */}
+        <button
+          onClick={() => setIsFullScreen(true)}
+          className="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 ml-auto"
+          title="Full Screen Mode"
+          type="button"
+        >
+          <Maximize2 className="h-4 w-4" />
+        </button>
+      </div>
+      
+      {/* Fixed height container with scrollable content */}
+      <div className="max-h-[300px] overflow-y-auto bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700">
+        <EditorContent editor={editor} />
+      </div>
+    </div>
+  );
+};
+
 export default function HospitalInfoForm() {
   // Get authenticated user
   const { user, profile } = useAuth();
+  
+  // Ref to track if we've shown the toast already (won't reset on re-renders)
+  const draftToastShownRef = useRef(false);
+  
+  // Ref to track if we've already attempted to load a draft (to prevent infinite loops)
+  const loadingAttemptedRef = useRef(false);
   
   // State for preview modal
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -590,8 +979,8 @@ export default function HospitalInfoForm() {
 
   // Metadata
   const [hospitalName, setHospitalName] = useState('');
-  const [lastUpdated] = useState(new Date().toISOString().split('T')[0]); // Current date, non-editable
   const [notes, setNotes] = useState('');
+  const [importantInfo, setImportantInfo] = useState('');
 
   // Wards
   const [wards, setWards] = useState([{ name: '', location: '', head: '', beds: '', dayShift: '', nightShift: '' }]);
@@ -682,12 +1071,9 @@ export default function HospitalInfoForm() {
     wards, 
     labs, 
     alwaysAvailableSpecialists, 
-    scheduledSpecialists,
     emergencyProcedures,
     pharmacyLocations,
-    partnerHospitals,
     accessPoints,
-    keyLocations,
     faq,
     setInvalidSections,
     setActiveSection
@@ -757,6 +1143,9 @@ export default function HospitalInfoForm() {
         // For visual display - show green checkmark only if there is content
         // Section is still optional for validation purposes
         return partnerHospitals.length > 0 && partnerHospitals.every(hosp => hosp.name);
+      case 'important':
+        // Visual display only - section is optional
+        return importantInfo.trim().length > 0;
       case 'navigation':
         return accessPoints.length > 0 && accessPoints.every(point => point.name);
       case 'faq':
@@ -768,7 +1157,7 @@ export default function HospitalInfoForm() {
 
   // Calculate overall completion percentage
   const calculateCompletionPercentage = () => {
-    const sections = ['metadata', 'wards', 'labs', 'specialists', 'emergency', 'pharmacy', 'referrals', 'navigation', 'faq'];
+    const sections = ['metadata', 'wards', 'labs', 'specialists', 'emergency', 'pharmacy', 'referrals', 'important', 'navigation', 'faq'];
     const completedSections = sections.filter(calculateCompletion).length;
     return Math.round((completedSections / sections.length) * 100);
   };
@@ -778,7 +1167,15 @@ export default function HospitalInfoForm() {
     let markdown = '';
 
     // Metadata is separate from markdown content, but we'll display it in preview
-    markdown += `## ${hospitalName || 'Hospital Name'}\n\n`;
+    markdown += `## Hospital Name: ${hospitalName || 'Unknown'}\n\n`;
+
+    // Important information section if it exists
+    if (importantInfo.trim()) {
+      markdown += '## ⚠️ IMPORTANT INFORMATION ⚠️\n\n';
+      // Use the HTML content directly since it's already formatted by the rich text editor
+      markdown += importantInfo.trim() + '\n\n';
+      markdown += '---\n\n';
+    }
 
     // Wards section
     markdown += '## Hospital Wards\n\n';
@@ -929,6 +1326,8 @@ export default function HospitalInfoForm() {
       const metadata = {
         last_updated: new Date().toISOString().split('T')[0],
         updated_by: getAdminIdentifier(),
+        activated_by: getAdminIdentifier(),
+        activation_time: new Date().toISOString(),
         hospital_name: hospitalName,
         additional_notes: notes
       };
@@ -946,6 +1345,13 @@ export default function HospitalInfoForm() {
           content,
           metadata,
           notes: JSON.stringify({
+            metadata: {
+              hospital_name: hospitalName,
+              activated_by: getAdminIdentifier(),
+              activation_time: new Date().toISOString(),
+              last_updated: new Date().toISOString().split('T')[0],
+              additional_notes: notes
+            },
             wards,
             referralHospitals,
             labs,
@@ -957,7 +1363,8 @@ export default function HospitalInfoForm() {
             partnerHospitals,
             accessPoints,
             keyLocations,
-            faq
+            faq,
+            importantInfo
           }),
           is_active: true, // Activate immediately
           scheduled_activation_time: null
@@ -969,8 +1376,25 @@ export default function HospitalInfoForm() {
         throw new Error(errorData.message || `Error: ${response.status} ${response.statusText}`);
       }
 
+      // After successful activation, delete the draft
+      if (user?.id) {
+        try {
+          await fetch(`/api/admin/hospital-info/drafts?userId=${user.id}`, {
+            method: 'DELETE'
+          });
+          // Reset draft loaded state
+          setDraftLoaded(false);
+        } catch (draftError) {
+          console.error('Failed to delete draft after activation:', draftError);
+          // Non-blocking error - we still want to show success for the activation
+        }
+      }
+
       toast.success('Hospital information saved and activated successfully');
       setIsActivationOpen(false);
+      
+      // Remove the resetForm call to preserve form data
+      // resetForm();
     } catch (err) {
       console.error('Error saving and activating hospital information:', err);
       setError(err instanceof Error ? err.message : 'Failed to save hospital information');
@@ -996,6 +1420,7 @@ export default function HospitalInfoForm() {
       const metadata = {
         last_updated: new Date().toISOString().split('T')[0],
         updated_by: getAdminIdentifier(),
+        scheduled_by: getAdminIdentifier(),
         hospital_name: hospitalName,
         additional_notes: notes
       };
@@ -1016,6 +1441,13 @@ export default function HospitalInfoForm() {
           content,
           metadata,
           notes: JSON.stringify({
+            metadata: {
+              hospital_name: hospitalName,
+              scheduled_by: getAdminIdentifier(),
+              scheduled_time: scheduledActivationTime,
+              last_updated: new Date().toISOString().split('T')[0],
+              additional_notes: notes
+            },
             wards,
             referralHospitals,
             labs,
@@ -1027,7 +1459,8 @@ export default function HospitalInfoForm() {
             partnerHospitals,
             accessPoints,
             keyLocations,
-            faq
+            faq,
+            importantInfo
           }),
           is_active: false, // Not active immediately
           scheduled_activation_time: scheduledActivationTime
@@ -1039,8 +1472,25 @@ export default function HospitalInfoForm() {
         throw new Error(errorData.message || `Error: ${response.status} ${response.statusText}`);
       }
 
+      // After successful scheduling, delete the draft
+      if (user?.id) {
+        try {
+          await fetch(`/api/admin/hospital-info/drafts?userId=${user.id}`, {
+            method: 'DELETE'
+          });
+          // Reset draft loaded state
+          setDraftLoaded(false);
+        } catch (draftError) {
+          console.error('Failed to delete draft after scheduling activation:', draftError);
+          // Non-blocking error - we still want to show success for the scheduling
+        }
+      }
+
       toast.success(`Hospital information saved and scheduled for activation on ${scheduledDate} at ${scheduledTime}`);
       setIsActivationOpen(false);
+      
+      // Remove the resetForm call to preserve form data
+      // resetForm();
     } catch (err) {
       console.error('Error saving and scheduling hospital information:', err);
       setError(err instanceof Error ? err.message : 'Failed to save hospital information');
@@ -1085,6 +1535,12 @@ export default function HospitalInfoForm() {
           content,
           metadata,
           notes: JSON.stringify({
+            metadata: {
+              hospital_name: hospitalName,
+              draft_by: getAdminIdentifier(),
+              last_updated: new Date().toISOString().split('T')[0],
+              additional_notes: notes
+            },
             wards,
             referralHospitals,
             labs,
@@ -1096,7 +1552,8 @@ export default function HospitalInfoForm() {
             partnerHospitals,
             accessPoints,
             keyLocations,
-            faq
+            faq,
+            importantInfo
           })
         }),
       });
@@ -1156,6 +1613,7 @@ export default function HospitalInfoForm() {
     { id: 'emergency', title: 'Emergency', count: emergencyProcedures.length, isComplete: calculateCompletion('emergency') },
     { id: 'pharmacy', title: 'Pharmacy', count: pharmacyLocations.length, isComplete: calculateCompletion('pharmacy') },
     { id: 'referrals', title: 'Referrals', count: partnerHospitals.length, isComplete: calculateCompletion('referrals') },
+    { id: 'important', title: 'IMPORTANT', count: importantInfo ? 1 : 0, isComplete: calculateCompletion('important') },
     { id: 'navigation', title: 'Navigation', count: accessPoints.length + keyLocations.length, isComplete: calculateCompletion('navigation') },
     { id: 'faq', title: 'FAQ', count: faq.length, isComplete: calculateCompletion('faq') }
   ];
@@ -1215,13 +1673,50 @@ export default function HospitalInfoForm() {
       // Parse the notes field to get structured data
       const notesData = JSON.parse(data.active.notes);
       
-      // Set metadata - checking different possible structures
-      if (notesData.hospital_name) {
-        setHospitalName(notesData.hospital_name);
-      } else if (notesData.hospitalName) {
-        setHospitalName(notesData.hospitalName);
-      } else if (notesData.metadata && notesData.metadata.hospital_name) {
-        setHospitalName(notesData.metadata.hospital_name);
+      // Try to find hospital name in different possible locations
+      try {
+        // First check for the new metadata structure inside notes
+        if (notesData.metadata && notesData.metadata.hospital_name) {
+          setHospitalName(notesData.metadata.hospital_name);
+          
+          // Display activation info if available
+          if (notesData.metadata.activated_by && notesData.metadata.activation_time) {
+            const activationTime = new Date(notesData.metadata.activation_time);
+            const formattedTime = activationTime.toLocaleString();
+            toast.info(`This hospital info was activated by ${notesData.metadata.activated_by} on ${formattedTime}`);
+          } else if (notesData.metadata.scheduled_by) {
+            toast.info(`This hospital info was scheduled by ${notesData.metadata.scheduled_by}`);
+          }
+        } 
+        // Then check for old formats
+        else if (typeof notesData === 'string') {
+          // If notes is a string that contains JSON
+          const parsedNotes = JSON.parse(notesData);
+          if (parsedNotes.metadata && parsedNotes.metadata.hospital_name) {
+            setHospitalName(parsedNotes.metadata.hospital_name);
+          } else if (parsedNotes.hospital_name) {
+            setHospitalName(parsedNotes.hospital_name);
+          }
+        } else if (notesData.hospital_name) {
+          // Direct hospital_name property
+          setHospitalName(notesData.hospital_name);
+        } else if (notesData.hospitalName) {
+          // Alternative property name
+          setHospitalName(notesData.hospitalName);
+        } else {
+          // Extract from filename as fallback
+          const nameMatch = data.active.file_name.match(/(.+)_info\.md/);
+          if (nameMatch && nameMatch[1]) {
+            // Convert underscores back to spaces and capitalize words
+            const extractedName = nameMatch[1].replace(/_/g, ' ')
+              .split(' ')
+              .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
+              .join(' ');
+            setHospitalName(extractedName);
+          }
+        }
+      } catch (e) {
+        console.error('Error parsing hospital name from active file:', e);
       }
       
       if (notesData.additional_notes) {
@@ -1243,6 +1738,7 @@ export default function HospitalInfoForm() {
       if (notesData.accessPoints) setAccessPoints(notesData.accessPoints);
       if (notesData.keyLocations) setKeyLocations(notesData.keyLocations);
       if (notesData.faq) setFaq(notesData.faq);
+      if (notesData.importantInfo) setImportantInfo(notesData.importantInfo);
       
       toast.success('Active hospital information loaded successfully');
     } catch (err) {
@@ -1282,13 +1778,22 @@ export default function HospitalInfoForm() {
       // Parse the notes field to get structured data
       const notesData = JSON.parse(data.draft.notes);
       
-      // Set metadata
-      const metadata = JSON.parse(data.draft.metadata);
-      if (metadata?.hospital_name) {
+      // Parse the metadata from the draft
+      const metadata = data.draft.metadata ? JSON.parse(data.draft.metadata) : null;
+      
+      // Check for metadata inside notes first (new format)
+      if (notesData.metadata && notesData.metadata.hospital_name) {
+        setHospitalName(notesData.metadata.hospital_name);
+      } 
+      // Then check external metadata (old format)
+      else if (metadata && metadata.hospital_name) {
         setHospitalName(metadata.hospital_name);
       }
       
-      if (metadata?.additional_notes) {
+      // Set additional notes from wherever available
+      if (notesData.metadata && notesData.metadata.additional_notes) {
+        setNotes(notesData.metadata.additional_notes);
+      } else if (metadata && metadata.additional_notes) {
         setNotes(metadata.additional_notes);
       }
       
@@ -1305,9 +1810,10 @@ export default function HospitalInfoForm() {
       if (notesData.accessPoints) setAccessPoints(notesData.accessPoints);
       if (notesData.keyLocations) setKeyLocations(notesData.keyLocations);
       if (notesData.faq) setFaq(notesData.faq);
+      if (notesData.importantInfo) setImportantInfo(notesData.importantInfo);
       
       setDraftLoaded(true);
-      toast.info('Your draft has been loaded');
+      toast.success('Your draft has been loaded');
     } catch (err) {
       console.error('Error fetching draft:', err);
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch draft';
@@ -1319,11 +1825,93 @@ export default function HospitalInfoForm() {
     }
   };
 
+  // Function to silently load draft without showing toasts
+  const silentlyLoadDraft = async (userId: string | undefined) => {
+    if (!userId || draftLoaded || isLoadingDraft) return;
+    
+    setIsLoadingDraft(true);
+    
+    try {
+      const response = await fetch(`/api/admin/hospital-info/drafts?userId=${userId}`);
+      
+      if (!response.ok) return;
+      
+      const data = await response.json();
+      
+      if (!data.draft) return;
+      
+      // Parse the notes field to get structured data
+      const notesData = JSON.parse(data.draft.notes);
+      
+      // Parse the metadata from the draft
+      const metadata = data.draft.metadata ? JSON.parse(data.draft.metadata) : null;
+      
+      // Check for metadata inside notes first (new format)
+      if (notesData.metadata && notesData.metadata.hospital_name) {
+        setHospitalName(notesData.metadata.hospital_name);
+      } 
+      // Then check external metadata (old format)
+      else if (metadata && metadata.hospital_name) {
+        setHospitalName(metadata.hospital_name);
+      }
+      
+      // Set additional notes from wherever available
+      if (notesData.metadata && notesData.metadata.additional_notes) {
+        setNotes(notesData.metadata.additional_notes);
+      } else if (metadata && metadata.additional_notes) {
+        setNotes(metadata.additional_notes);
+      }
+      
+      // Set all form data
+      if (notesData.wards) setWards(notesData.wards);
+      if (notesData.referralHospitals) setReferralHospitals(notesData.referralHospitals);
+      if (notesData.labs) setLabs(notesData.labs);
+      if (notesData.unavailableLabs) setUnavailableLabs(notesData.unavailableLabs);
+      if (notesData.alwaysAvailableSpecialists) setAlwaysAvailableSpecialists(notesData.alwaysAvailableSpecialists);
+      if (notesData.scheduledSpecialists) setScheduledSpecialists(notesData.scheduledSpecialists);
+      if (notesData.emergencyProcedures) setEmergencyProcedures(notesData.emergencyProcedures);
+      if (notesData.pharmacyLocations) setPharmacyLocations(notesData.pharmacyLocations);
+      if (notesData.partnerHospitals) setPartnerHospitals(notesData.partnerHospitals);
+      if (notesData.accessPoints) setAccessPoints(notesData.accessPoints);
+      if (notesData.keyLocations) setKeyLocations(notesData.keyLocations);
+      if (notesData.faq) setFaq(notesData.faq);
+      if (notesData.importantInfo) setImportantInfo(notesData.importantInfo);
+      
+      // Set draft loaded status
+      setDraftLoaded(true);
+      
+      // Only show the toast if we haven't shown it before in this session
+      if (!draftToastShownRef.current) {
+        toast.success('Your draft has been loaded');
+        draftToastShownRef.current = true;
+      }
+    } catch (err) {
+      // Silently fail
+      console.error('Silent draft loading failed:', err);
+    } finally {
+      setIsLoadingDraft(false);
+    }
+  };
+
+  // Check for draft when component loads - silently load draft
+  useEffect(() => {
+    // Only try to load draft if:
+    // 1. We have a valid user ID
+    // 2. Draft isn't already loaded
+    // 3. Not currently loading a draft
+    // 4. Haven't already attempted to load a draft in this component lifecycle
+    if (user?.id && !draftLoaded && !isLoadingDraft && !loadingAttemptedRef.current) {
+      loadingAttemptedRef.current = true; // Mark that we've attempted loading
+      silentlyLoadDraft(user.id);
+    }
+  }, [user?.id]); // Only depend on user ID changes, not on draftLoaded/isLoadingDraft to prevent loops
+
   // Reset the form to defaults
   const resetForm = () => {
     // Reset metadata
     setHospitalName('');
     setNotes('');
+    setImportantInfo('');
 
     // Reset all sections to default values
     setWards([{ name: '', location: '', head: '', beds: '', dayShift: '', nightShift: '' }]);
@@ -1341,6 +1929,9 @@ export default function HospitalInfoForm() {
     
     // Reset draft loaded state
     setDraftLoaded(false);
+    
+    // Reset the loading attempted flag to allow loading a new draft if needed
+    loadingAttemptedRef.current = false;
     
     toast.success('Form has been reset');
   };
@@ -1372,65 +1963,6 @@ export default function HospitalInfoForm() {
       setIsSavingDraft(false);
     }
   };
-
-  // Check for draft when component loads
-  useEffect(() => {
-    if (user?.id) {
-      // Only check for draft but don't fallback to active file
-      setIsLoadingDraft(true);
-      setDraftError(null);
-      
-      fetch(`/api/admin/hospital-info/drafts?userId=${user.id}`)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error(`Error ${response.status}: Could not fetch draft`);
-          }
-          return response.json();
-        })
-        .then(data => {
-          if (data.draft) {
-            // Parse the notes field to get structured data
-            const notesData = JSON.parse(data.draft.notes);
-            
-            // Set metadata
-            const metadata = JSON.parse(data.draft.metadata);
-            if (metadata?.hospital_name) {
-              setHospitalName(metadata.hospital_name);
-            }
-            
-            if (metadata?.additional_notes) {
-              setNotes(metadata.additional_notes);
-            }
-            
-            // Set all form data
-            if (notesData.wards) setWards(notesData.wards);
-            if (notesData.referralHospitals) setReferralHospitals(notesData.referralHospitals);
-            if (notesData.labs) setLabs(notesData.labs);
-            if (notesData.unavailableLabs) setUnavailableLabs(notesData.unavailableLabs);
-            if (notesData.alwaysAvailableSpecialists) setAlwaysAvailableSpecialists(notesData.alwaysAvailableSpecialists);
-            if (notesData.scheduledSpecialists) setScheduledSpecialists(notesData.scheduledSpecialists);
-            if (notesData.emergencyProcedures) setEmergencyProcedures(notesData.emergencyProcedures);
-            if (notesData.pharmacyLocations) setPharmacyLocations(notesData.pharmacyLocations);
-            if (notesData.partnerHospitals) setPartnerHospitals(notesData.partnerHospitals);
-            if (notesData.accessPoints) setAccessPoints(notesData.accessPoints);
-            if (notesData.keyLocations) setKeyLocations(notesData.keyLocations);
-            if (notesData.faq) setFaq(notesData.faq);
-            
-            setDraftLoaded(true);
-            toast.success('Your draft has been loaded');
-          }
-          // Do NOT automatically load active file if no draft exists
-        })
-        .catch(err => {
-          console.error('Error fetching draft:', err);
-          setDraftError(err.message || 'Failed to fetch draft');
-          // Do NOT automatically load active file on error
-        })
-        .finally(() => {
-          setIsLoadingDraft(false);
-        });
-    }
-  }, [user?.id]);
 
   // Render content based on active section
   const renderSectionContent = () => {
@@ -2276,6 +2808,45 @@ export default function HospitalInfoForm() {
                     ))}
                   </TableBody>
                 </Table>
+              </div>
+            </CardContent>
+          </Card>
+        );
+        
+      case 'important':
+        return (
+          <Card className="bg-white/60 dark:bg-gray-800/30 border-white/20 dark:border-white/5 shadow-sm">
+            <CardHeader className="py-6 px-6">
+              <CardTitle className="text-xl font-semibold text-amber-600 dark:text-amber-500">IMPORTANT INFORMATION</CardTitle>
+              <CardDescription className="mt-1.5">
+                Critical information, updates, or alerts that the AI assistant should prioritize
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="px-6 pb-10 pt-0">
+              <div className="space-y-4">
+                <div className="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-lg border border-amber-200 dark:border-amber-800/50 mb-4">
+                  <p className="text-amber-800 dark:text-amber-300 text-sm flex items-start">
+                    <AlertCircle className="h-5 w-5 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>
+                      Use this editor to format critical information that will be prominently displayed to the AI assistant. 
+                      You can use the formatting options to emphasize important details, create lists for procedures, 
+                      and highlight urgent information. Click the maximize button (top-right) for a full-screen editing experience.
+                    </span>
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2.5">
+                    Important Information
+                  </label>
+                  <RichTextEditor
+                    value={importantInfo}
+                    onChange={(value) => setImportantInfo(value)}
+                  />
+                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    This information will be displayed at the top of the hospital information with warning symbols to ensure visibility.
+                  </p>
+                </div>
               </div>
             </CardContent>
           </Card>

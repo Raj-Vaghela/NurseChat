@@ -98,18 +98,34 @@ export default function StructuredHospitalInfoForm() {
     { question: "How do I find a specific department?", answer: "Check the information desk at the main entrance. All departments are color-coded on maps throughout the hospital." }
   ]);
 
-  // Helper functions for adding/removing items from arrays
-  const addItem = (array, setArray, defaultItem) => {
+  // Type-safe helper functions for adding/removing items from arrays
+  type SetStateFunction<T> = React.Dispatch<React.SetStateAction<T[]>>;
+
+  const addItem = <T,>(
+    array: T[], 
+    setArray: SetStateFunction<T>, 
+    defaultItem: T
+  ): void => {
     setArray([...array, defaultItem]);
   };
 
-  const removeItem = (array, setArray, index) => {
+  const removeItem = <T,>(
+    array: T[], 
+    setArray: SetStateFunction<T>, 
+    index: number
+  ): void => {
     const newArray = [...array];
     newArray.splice(index, 1);
     setArray(newArray);
   };
 
-  const updateItem = (array, setArray, index, field, value) => {
+  const updateItem = <T, K extends keyof T>(
+    array: T[], 
+    setArray: SetStateFunction<T>, 
+    index: number, 
+    field: K, 
+    value: T[K]
+  ): void => {
     const newArray = [...array];
     newArray[index] = { ...newArray[index], [field]: value };
     setArray(newArray);
@@ -117,7 +133,7 @@ export default function StructuredHospitalInfoForm() {
 
   // Function to generate markdown
   const generateMarkdown = () => {
-    let markdown = `# ${hospitalName} - Facilities Report
+    let markdown = `# Hospital Name: ${hospitalName} - Facilities Report
 
 > **IMPORTANT**: This document contains essential information about hospital facilities, staff, and procedures for medical personnel. Please refer to this guide when directing patients or seeking resources.
 
@@ -296,9 +312,9 @@ A: ${item.answer}`).join('\n\n')}
       }
 
       showToast("Hospital information saved successfully", "success");
-    } catch (error) {
+    } catch (error: unknown) {
       console.error('Error saving hospital information:', error);
-      showToast(error.message || "Failed to save hospital information", "error");
+      showToast(error instanceof Error ? error.message : "Failed to save hospital information", "error");
     }
   };
 

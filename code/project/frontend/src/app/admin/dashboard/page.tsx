@@ -242,9 +242,9 @@ export default function AdminDashboard() {
             {/* Tab content */}
             <div className="flex-1 px-4 py-6 md:px-8 overflow-auto">
               {activeTab === 'dashboard' && <DashboardOverview />}
-              {activeTab === 'users' && (
-                <UserManagement 
-                  users={users} 
+            {activeTab === 'users' && (
+                <UserManagement
+                  users={users}
                   isLoading={isLoadingUsers}
                   fetchUsers={fetchUsers}
                   confirmAdminAction={performAdminStatusUpdate}
@@ -254,9 +254,9 @@ export default function AdminDashboard() {
               {activeTab === 'hospital' && <HospitalInfoUpload />}
               {activeTab === 'structured' && <div className="h-[calc(100vh-10rem)]"><HospitalInfoStructured /></div>}
               {activeTab === 'account' && <AccountSettings />}
-            </div>
+              </div>
           </main>
-        </div>
+            </div>
       </div>
     </div>
   )

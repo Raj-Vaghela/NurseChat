@@ -332,7 +332,7 @@ Conversation History:
         if history:
             # Include all history instead of just the last 5 messages
             for msg in history:
-                system_prompt += f"User: {msg['user']}\nNurse Assistant: {msg['ai']}\n"
+                system_prompt += f"User: {msg['user']}\nAssistant: {msg['ai']}\n"
         system_prompt += f"User: {user_message}\n"
 
         # Log when document content is present
