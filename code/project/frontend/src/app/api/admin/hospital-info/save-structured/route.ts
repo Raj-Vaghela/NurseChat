@@ -9,7 +9,8 @@ export async function POST(request: Request) {
       metadata, 
       notes, 
       is_active = false, 
-      scheduled_activation_time = null 
+      scheduled_activation_time = null,
+      uploaded_by = null // Extract uploaded_by from request
     } = await request.json();
 
     if (!content) {
@@ -49,25 +50,36 @@ export async function POST(request: Request) {
       ? `${parsedMetadata.hospital_name.replace(/\s+/g, '_').toLowerCase()}_info.md` 
       : `hospital_info_${Date.now()}.md`;
 
+    // Prepare the data object to insert
+    const insertData = {
+      file_name: filename,
+      file_content: content,
+      version: parseInt(parsedMetadata?.version) || 1,
+      is_active: is_active, // Use the provided activation status
+      scheduled_activation_time: scheduled_activation_time,
+      notes: notes || null,
+    };
+
+    // Only add uploaded_by if it's provided
+    if (uploaded_by) {
+      insertData.uploaded_by = uploaded_by;
+    } else {
+      // Skip trying to get user from session to avoid profile queries
+      // Just log that no user ID was provided
+      console.warn("No user ID provided in the request");
+    }
+
     // Insert the new file
     const { data, error } = await supabase
       .from("hospital_info_files")
-      .insert([
-        {
-          file_name: filename,
-          file_content: content,
-          version: parseInt(parsedMetadata?.version) || 1,
-          is_active: is_active, // Use the provided activation status
-          scheduled_activation_time: scheduled_activation_time,
-          notes: notes || null,
-        },
-      ])
+      .insert([insertData])
       .select();
 
     if (error) {
       console.error("Error inserting hospital info:", error);
+      console.error("Attempted to insert data:", insertData);
       return NextResponse.json(
-        { error: "Failed to save hospital information" },
+        { error: `Failed to save hospital information: ${error.message}` },
         { status: 500 }
       );
     }

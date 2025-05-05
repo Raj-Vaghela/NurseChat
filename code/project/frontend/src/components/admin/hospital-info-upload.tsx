@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useCallback, useMemo, useEffect } from 'react'
+import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react'
 import { useAuth } from '@/lib/auth-context'
 import { supabase } from '@/lib/supabase'
 import { useToast } from '@/components/ui/toast-context'
@@ -8,10 +8,12 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card'
 import { Loader } from '@/components/ui/loader'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog'
-import { FileText, Upload, X, Check, AlertTriangle, CalendarClock, UploadCloud, Info, CheckCircle, Sparkles, Trash2, Clock, ArrowUpDown, Eye, ChevronDown, ChevronUp, User, FileUp } from 'lucide-react'
+import { FileText, AlertCircle, CheckCircle, Calendar, Clock, Upload, Eye, X } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Particles } from './particles'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 // Maximum file size in MB
 const MAX_FILE_SIZE_MB = 2;
@@ -66,17 +68,6 @@ const StatusItem = ({
   </motion.div>
 );
 
-// Define interfaces for better type safety
-interface HospitalInfoFile {
-  id: string;
-  file_name: string;
-  file_content: string;
-  is_active: boolean;
-  uploaded_at: string;
-  uploaded_by: string;
-  scheduled_activation_time: string | null;
-}
-
 // Add a UserData interface to properly type the API response
 interface UserData {
   id: string;
@@ -117,15 +108,6 @@ export function HospitalInfoUpload() {
   const [scheduledDate, setScheduledDate] = useState<string>('')
   const [scheduledTime, setScheduledTime] = useState<string>('')
   
-  // File history state
-  const [fileHistory, setFileHistory] = useState<HospitalInfoFile[]>([])
-  const [isLoadingHistory, setIsLoadingHistory] = useState(false)
-  const [selectedHistoryFile, setSelectedHistoryFile] = useState<string | null>(null)
-  const [showHistoryPreview, setShowHistoryPreview] = useState(false)
-  const [historyFileContent, setHistoryFileContent] = useState('')
-  const [showFileHistory, setShowFileHistory] = useState(false)
-  const [uploaderNames, setUploaderNames] = useState<Record<string, string>>({})
-  
   // Animation states
   const [showParticles, setShowParticles] = useState(false)
   
@@ -140,9 +122,6 @@ export function HospitalInfoUpload() {
   const currentDate = now.toISOString().split('T')[0] // YYYY-MM-DD
   const currentTime = now.toTimeString().slice(0, 5) // HH:MM
   
-  // Add a state for rendered rows to avoid type issues
-  const [fileHistoryRows, setFileHistoryRows] = useState<React.ReactNode[]>([]);
-  
   // Fetch file history on component mount
   useEffect(() => {
     // Don't automatically fetch on mount
@@ -152,166 +131,31 @@ export function HospitalInfoUpload() {
   // Fetch file history after successful upload/activation
   useEffect(() => {
     if (activationStatus === 'success' || activationStatus === 'scheduled') {
-      if (showFileHistory) {
-        fetchFileHistory();
-      }
+      fetchFileHistory();
     }
-  }, [activationStatus, showFileHistory]);
+  }, [activationStatus]);
   
-  // Modify the fetchFileHistory function to use the user data
+  // Simplified fetchFileHistory function - just refresh data in the background
   const fetchFileHistory = async () => {
     try {
-      setIsLoadingHistory(true);
-      
       // Get current session
       const { data: { session } } = await supabase.auth.getSession();
       if (!session || !session.access_token) {
         throw new Error('You must be signed in to view file history');
       }
       
-      const response = await fetch('/api/admin/hospital-info/history', {
+      // Just send request to refresh cache, we don't need to process the response here
+      await fetch('/api/admin/hospital-info/history', {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${session.access_token}`
         }
       });
       
-      if (!response.ok) {
-        throw new Error('Failed to fetch file history');
-      }
-      
-      const data = await response.json();
-      const files = (data.files || []) as HospitalInfoFile[];
-      setFileHistory(files);
-      
-      // Fetch user details for all uploaders
-      if (files && files.length > 0) {
-        const uploaderIds = [...new Set(files.map(file => file.uploaded_by))];
-        const userNames: Record<string, string> = {};
-        
-        // Fetch user details for each uploader
-        for (const id of uploaderIds) {
-          try {
-            if (!id) continue; // Skip if id is null or undefined
-            
-            const userResponse = await fetch(`/api/admin/users/${id}`, {
-              headers: {
-                'Authorization': `Bearer ${session.access_token}`
-              }
-            });
-            
-            if (userResponse.ok) {
-              const userData = await userResponse.json();
-              // Use name if available, otherwise use email
-              userNames[id] = userData.name || userData.email || 'Unknown User';
-            } else {
-              console.error(`Error response from user API for ID ${id}:`, await userResponse.text());
-              userNames[id] = 'Unknown User';
-            }
-          } catch (error) {
-            console.error(`Error fetching user details for ${id}:`, error);
-            userNames[id] = 'Unknown User';
-          }
-        }
-        
-        // Store the safe names map
-        setUploaderNames(userNames);
-        
-        // Generate the table rows as React elements
-        const rows = files.map((item, index) => {
-          // Use type assertion to safely access the property
-          const uploaderId = item.uploaded_by as string;
-          const uploaderName = userNames[uploaderId] || 'Unknown User';
-          
-          return (
-            <tr 
-              key={item.id} 
-              className={`${index % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-gray-50/50 dark:bg-gray-800/30'} hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-colors`}
-            >
-              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
-                <div className="flex items-center gap-2">
-                  <FileText size={16} className="text-blue-500" />
-                  <span>{item.file_name}</span>
-                  {item.is_active && (
-                    <span className="px-2 py-0.5 text-xs rounded-full bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 flex items-center gap-1">
-                      <CheckCircle size={10} />
-                      Active
-                    </span>
-                  )}
-                </div>
-              </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                {formatDate(item.uploaded_at)}
-              </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                {uploaderName}
-              </td>
-              <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                <Button
-                  onClick={() => handleViewHistoryFile(item.id)}
-                  variant="outline"
-                  size="sm"
-                  className="text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/40 hover:bg-blue-50 dark:hover:bg-blue-900/20"
-                >
-                  <Eye size={14} className="mr-1" />
-                  View
-                </Button>
-              </td>
-            </tr>
-          );
-        });
-        
-        setFileHistoryRows(rows);
-      }
     } catch (error) {
       console.error('Error fetching file history:', error);
-      showToast('Failed to load file history', 'error');
-    } finally {
-      setIsLoadingHistory(false);
+      showToast('Failed to refresh file history', 'error');
     }
-  };
-  
-  // Handle viewing a historical file
-  const handleViewHistoryFile = async (fileId: string) => {
-    try {
-      setSelectedHistoryFile(fileId);
-      setShowHistoryPreview(true);
-      
-      // Get current session
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session || !session.access_token) {
-        throw new Error('You must be signed in to view file content');
-      }
-      
-      const response = await fetch(`/api/admin/hospital-info/${fileId}`, {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${session.access_token}`
-        }
-      });
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch file content');
-      }
-      
-      const data = await response.json();
-      setHistoryFileContent(data.content || '');
-    } catch (error) {
-      console.error('Error fetching file content:', error);
-      showToast('Failed to load file content', 'error');
-    }
-  };
-  
-  // Format date for display
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    }).format(date);
   };
   
   // Handle file drop or selection
@@ -637,7 +481,7 @@ export function HospitalInfoUpload() {
                   transition={{ type: 'spring', stiffness: 300, damping: 15 }}
                 >
                   <motion.div animate={{ scale: isDragging ? 1.1 : 1 }} transition={{ duration: 0.2 }}>
-                    <FileUp 
+                    <FileText 
                       className={`w-20 h-20 mb-4 transition-colors duration-300 ${
                         isDragging ? 'text-blue-500 drop-shadow-md' : 'text-gray-400 dark:text-gray-500'
                       }`} 
@@ -701,7 +545,7 @@ export function HospitalInfoUpload() {
                     onClick={handlePreviewClick}
                     className="px-6 py-2.5 flex items-center gap-2"
                 >
-                    <Sparkles size={18} />
+                    <FileText size={18} />
                     <span>Preview & Activate</span>
                 </Button>
                   
@@ -712,7 +556,7 @@ export function HospitalInfoUpload() {
                     className="h-10 w-10 text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/40 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-700 dark:hover:text-red-300"
                     title="Remove File"
                   >
-                    <Trash2 size={18} />
+                    <X size={18} />
               </Button>
             </div>
               </motion.div>
@@ -722,7 +566,7 @@ export function HospitalInfoUpload() {
           {/* Important Note (moved from status panel) */}
           <div className="mt-2 mb-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800/50">
             <h4 className="font-medium flex items-center gap-2 mb-2 text-gray-800 dark:text-gray-200">
-              <AlertTriangle size={16} className="text-amber-500" /> 
+              <AlertCircle size={16} className="text-amber-500" /> 
               Important Note
             </h4>
             <p className="text-sm text-gray-700 dark:text-gray-300">
@@ -753,28 +597,28 @@ export function HospitalInfoUpload() {
               transition={{ duration: 0.3 }}
             >
               {activationStatus === 'success' && <CheckCircle size={18} className="text-green-600 dark:text-green-400" />}
-              {activationStatus === 'scheduled' && <CalendarClock size={18} className="text-blue-600 dark:text-blue-400" />}
-              {activationStatus === 'error' && <AlertTriangle size={18} className="text-red-600 dark:text-red-400" />}
+              {activationStatus === 'scheduled' && <Calendar size={18} className="text-blue-600 dark:text-blue-400" />}
+              {activationStatus === 'error' && <AlertCircle size={18} className="text-red-600 dark:text-red-400" />}
               {activationStatus === 'processing' && (
                 <div className="w-4 h-4 mr-2 relative flex-shrink-0">
                   <div className="w-full h-full rounded-full border-2 border-yellow-500 border-t-transparent animate-spin"></div>
                 </div>
               )}
-              {!activationStatus && <Info size={18} className="text-gray-600 dark:text-gray-400" />}
+              {!activationStatus && <FileText size={18} className="text-gray-600 dark:text-gray-400" />}
               <span>{statusMessage}</span>
             </motion.div>
             
             {/* Workflow Steps */}
             <div className="space-y-3">
               <StatusItem
-                icon={FileUp}
+                icon={FileText}
                 title="Upload File"
                 description="Select or drag a .txt knowledge file"
                 isActive={currentStep === 1}
                 isCompleted={currentStep > 1}
               />
               <StatusItem
-                icon={Sparkles}
+                icon={FileText}
                 title="Preview & Configure"
                 description="Review and set activation options"
                 isActive={currentStep === 2}
@@ -791,131 +635,6 @@ export function HospitalInfoUpload() {
           </div>
         </div>
       </div>
-      
-      {/* File History Section */}
-      <div className="border-2 border-blue-100/50 dark:border-blue-900/30 rounded-xl shadow-lg bg-white dark:bg-gray-900 overflow-hidden mb-6">
-        <div className="p-6 border-b border-gray-200 dark:border-gray-800">
-          <div 
-            className="flex items-center justify-between cursor-pointer"
-            onClick={() => {
-              if (!showFileHistory) {
-                fetchFileHistory();
-              }
-              setShowFileHistory(!showFileHistory);
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <div className="bg-purple-100 dark:bg-purple-900/40 p-2 rounded-lg">
-                <Clock size={22} className="text-purple-600 dark:text-purple-400" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">File History</h2>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  Previous versions of hospital information files
-                </p>
-              </div>
-            </div>
-            <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-full">
-              {showFileHistory ? (
-                <ChevronUp size={20} className="text-gray-600 dark:text-gray-400" />
-              ) : (
-                <ChevronDown size={20} className="text-gray-600 dark:text-gray-400" />
-              )}
-              </div>
-            </div>
-            
-          {/* History table - only show when expanded */}
-          {showFileHistory && (
-            <div className="mt-4 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
-              {isLoadingHistory ? (
-                <div className="py-16 flex items-center justify-center">
-                  <div className="w-10 h-10 relative">
-                    <div className="w-full h-full rounded-full border-4 border-purple-500 border-t-transparent animate-spin"></div>
-                  </div>
-                </div>
-              ) : fileHistory.length === 0 ? (
-                <div className="py-12 text-center">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
-                    <Info size={24} className="text-gray-400 dark:text-gray-500" />
-                  </div>
-                  <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-1">No File History</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Upload a hospital information file to start building a history.
-                  </p>
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-800">
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          <div className="flex items-center gap-1">
-                            <span>File Name</span>
-                            <ArrowUpDown size={14} />
-                          </div>
-                        </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          <div className="flex items-center gap-1">
-                            <span>Uploaded</span>
-                            <ArrowUpDown size={14} />
-                          </div>
-                        </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          <div className="flex items-center gap-1">
-                            <span>Uploaded By</span>
-                            <User size={14} />
-                          </div>
-                        </th>
-                        <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
-                      {fileHistoryRows}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
-      
-      {/* History File Preview Modal */}
-      <AnimatePresence>
-        {showHistoryPreview && (
-          <Dialog open={showHistoryPreview} onOpenChange={setShowHistoryPreview}>
-            <DialogContent className="max-w-4xl max-h-[90vh] p-0 overflow-hidden bg-white dark:bg-gray-900 border-2 border-blue-100/50 dark:border-blue-900/30 shadow-xl">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3 }}
-                className="relative"
-              >
-                <DialogHeader className="border-b border-gray-200 dark:border-gray-800 p-6">
-                  <DialogTitle className="flex items-center gap-2 text-xl text-gray-800 dark:text-gray-100">
-                    <Clock size={22} className="text-purple-500" />
-                    Historical File Version
-                  </DialogTitle>
-                  <DialogDescription className="text-gray-600 dark:text-gray-400">
-                    Viewing a previous version of hospital information
-                  </DialogDescription>
-                </DialogHeader>
-                
-                <div className="p-6">
-                  <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg border border-gray-200 dark:border-gray-800 p-4 overflow-auto max-h-[60vh] custom-scrollbar">
-                    <pre className="text-sm whitespace-pre-wrap font-mono text-gray-800 dark:text-gray-300">
-                      {historyFileContent}
-                    </pre>
-                  </div>
-                </div>
-                
-                {/* Removed redundant close button */}
-              </motion.div>
-            </DialogContent>
-          </Dialog>
-        )}
-      </AnimatePresence>
       
       {/* Preview Modal Dialog */}
       <AnimatePresence>
@@ -975,7 +694,7 @@ export function HospitalInfoUpload() {
                     <div className="space-y-6">
                       <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800/50">
                         <h4 className="font-medium flex items-center gap-2 mb-2 text-gray-800 dark:text-gray-200">
-                          <AlertTriangle size={16} className="text-amber-500" /> 
+                          <AlertCircle size={16} className="text-amber-500" /> 
                           Important Note
                         </h4>
                         <p className="text-sm text-gray-700 dark:text-gray-300">

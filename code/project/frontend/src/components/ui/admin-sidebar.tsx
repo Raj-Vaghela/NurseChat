@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useTheme } from '@/components/theme-provider'
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog'
 import { TiDocumentText } from "react-icons/ti"
-import { CircleUserRound } from "lucide-react"
+import { CircleUserRound, FileUp } from "lucide-react"
 
 interface AdminSidebarProps {
   user: any;
@@ -113,13 +113,29 @@ export function AdminSidebar({
                   : 'text-gray-700 hover:bg-white/50 dark:text-gray-300 dark:hover:bg-gray-700/20'
               }`}
             >
-              <svg className={`${activeTab === 'hospital' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" strokeWidth="2" />
-                <path d="M12 8v8M8 12l4-4 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <FileUp className={`${activeTab === 'hospital' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} />
               
               {!isCollapsed && (
                 <span className="ml-3 truncate">Upload Doc</span>
+              )}
+            </button>
+            
+            <button
+              onClick={() => setActiveTab('filehistory')}
+              className={`w-full flex items-center ${isCollapsed ? 'justify-center' : 'justify-start'} px-3 py-2 rounded-lg transition-colors ${
+                activeTab === 'filehistory' 
+                  ? 'bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800/30' 
+                  : 'text-gray-700 hover:bg-white/50 dark:text-gray-300 dark:hover:bg-gray-700/20'
+              }`}
+            >
+              <svg className={`${activeTab === 'filehistory' ? 'w-7 h-7' : 'w-6 h-6'} flex-shrink-0`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 8v4l3 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              
+              {!isCollapsed && (
+                <span className="ml-3 truncate">File History</span>
               )}
             </button>
 

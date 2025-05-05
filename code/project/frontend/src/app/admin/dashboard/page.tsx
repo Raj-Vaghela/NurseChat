@@ -15,6 +15,7 @@ import { HospitalInfoUpload } from '@/components/admin/hospital-info-upload'
 import { HospitalInfoStructured } from '@/components/admin/hospital-info-structured'
 import { FullScreenLoader } from '@/components/ui/loader'
 import { useToast } from '@/components/ui/toast-context'
+import { FileHistory } from '@/components/admin/file-history'
 
 export default function AdminDashboard() {
   const router = useRouter()
@@ -43,6 +44,7 @@ export default function AdminDashboard() {
     { id: "dashboard", label: "Dashboard" },
     { id: "users", label: "Users" },
     { id: "hospital", label: "Upload Doc" },
+    { id: "filehistory", label: "File History" },
     { id: "structured", label: "Update Hospital Info" },
     { id: "account", label: "Account Settings" },
   ]
@@ -233,7 +235,8 @@ export default function AdminDashboard() {
               activeTab === 'users' ? 'User Management' :
               activeTab === 'account' ? 'Account Settings' :
               activeTab === 'hospital' ? 'Upload Doc' :
-              activeTab === 'structured' ? 'Update Hospital Info' : ''
+              activeTab === 'structured' ? 'Update Hospital Info' :
+              activeTab === 'filehistory' ? 'File History' : ''
             } 
             user={user} 
           />
@@ -252,6 +255,7 @@ export default function AdminDashboard() {
                 />
               )}
               {activeTab === 'hospital' && <HospitalInfoUpload />}
+              {activeTab === 'filehistory' && <FileHistory />}
               {activeTab === 'structured' && <div className="h-[calc(100vh-10rem)]"><HospitalInfoStructured /></div>}
               {activeTab === 'account' && <AccountSettings />}
               </div>

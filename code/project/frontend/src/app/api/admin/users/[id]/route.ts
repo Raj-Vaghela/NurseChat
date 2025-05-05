@@ -43,7 +43,7 @@ export async function GET(
     
     if (authError || !user) {
       return NextResponse.json(
-        { error: 'Unauthorized' },
+        { error: authError?.message || 'Authentication failed' },
         { status: 401 }
       )
     }
@@ -61,7 +61,7 @@ export async function GET(
     
     if (userError) {
       return NextResponse.json(
-        { error: userError.message },
+        { error: userError.message || 'Failed to fetch user data' },
         { status: 500 }
       )
     }
@@ -73,11 +73,14 @@ export async function GET(
       )
     }
     
-    // Format the user data to return
+    // Format the user data to return directly from auth data
     const formattedUser = {
       id: userData.user.id,
-      email: userData.user.email,
-      name: userData.user.user_metadata?.name || null,
+      email: userData.user.email || null,
+      name: userData.user.user_metadata?.name || 
+            userData.user.user_metadata?.full_name || 
+            userData.user.user_metadata?.preferred_name || 
+            null,
       created_at: userData.user.created_at
     }
     
@@ -85,7 +88,7 @@ export async function GET(
   } catch (error: any) {
     console.error('Error fetching user:', error)
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: error?.message || 'Internal server error' },
       { status: 500 }
     )
   }

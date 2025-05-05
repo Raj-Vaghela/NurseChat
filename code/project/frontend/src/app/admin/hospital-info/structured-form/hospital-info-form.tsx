@@ -1319,15 +1319,17 @@ export default function HospitalInfoForm() {
       return;
     }
     
+    // Check if user is logged in
+    if (!user?.id) {
+      toast.error('You must be logged in to activate hospital information');
+      return;
+    }
+    
     setSaving(true);
     
     try {
       // Prepare metadata with current date and authenticated user
       const metadata = {
-        last_updated: new Date().toISOString().split('T')[0],
-        updated_by: getAdminIdentifier(),
-        activated_by: getAdminIdentifier(),
-        activation_time: new Date().toISOString(),
         hospital_name: hospitalName,
         additional_notes: notes
       };
@@ -1344,12 +1346,10 @@ export default function HospitalInfoForm() {
         body: JSON.stringify({
           content,
           metadata,
+          uploaded_by: user.id, // Send user ID, ensuring it exists
           notes: JSON.stringify({
             metadata: {
               hospital_name: hospitalName,
-              activated_by: getAdminIdentifier(),
-              activation_time: new Date().toISOString(),
-              last_updated: new Date().toISOString().split('T')[0],
               additional_notes: notes
             },
             wards,
@@ -1413,14 +1413,17 @@ export default function HospitalInfoForm() {
       return;
     }
     
+    // Check if user is logged in
+    if (!user?.id) {
+      toast.error('You must be logged in to schedule hospital information activation');
+      return;
+    }
+    
     setSaving(true);
     
     try {
       // Prepare metadata with current date and authenticated user
       const metadata = {
-        last_updated: new Date().toISOString().split('T')[0],
-        updated_by: getAdminIdentifier(),
-        scheduled_by: getAdminIdentifier(),
         hospital_name: hospitalName,
         additional_notes: notes
       };
@@ -1440,12 +1443,10 @@ export default function HospitalInfoForm() {
         body: JSON.stringify({
           content,
           metadata,
+          uploaded_by: user.id, // Send user ID, ensuring it exists
           notes: JSON.stringify({
             metadata: {
               hospital_name: hospitalName,
-              scheduled_by: getAdminIdentifier(),
-              scheduled_time: scheduledActivationTime,
-              last_updated: new Date().toISOString().split('T')[0],
               additional_notes: notes
             },
             wards,
@@ -1515,8 +1516,6 @@ export default function HospitalInfoForm() {
     try {
       // Prepare metadata with current date and authenticated user
       const metadata = {
-        last_updated: new Date().toISOString().split('T')[0],
-        updated_by: getAdminIdentifier(),
         hospital_name: hospitalName,
         additional_notes: notes
       };
@@ -1531,14 +1530,12 @@ export default function HospitalInfoForm() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          userId: user?.id,
+          userId: user?.id, // This is used for the user_id column in the drafts table
           content,
           metadata,
           notes: JSON.stringify({
             metadata: {
               hospital_name: hospitalName,
-              draft_by: getAdminIdentifier(),
-              last_updated: new Date().toISOString().split('T')[0],
               additional_notes: notes
             },
             wards,
@@ -1679,6 +1676,11 @@ export default function HospitalInfoForm() {
         if (notesData.metadata && notesData.metadata.hospital_name) {
           setHospitalName(notesData.metadata.hospital_name);
           
+          // Set additional notes if available in metadata
+          if (notesData.metadata.additional_notes) {
+            setNotes(notesData.metadata.additional_notes);
+          }
+          
           // Display activation info if available
           if (notesData.metadata.activated_by && notesData.metadata.activation_time) {
             const activationTime = new Date(notesData.metadata.activation_time);
@@ -1694,6 +1696,9 @@ export default function HospitalInfoForm() {
           const parsedNotes = JSON.parse(notesData);
           if (parsedNotes.metadata && parsedNotes.metadata.hospital_name) {
             setHospitalName(parsedNotes.metadata.hospital_name);
+            if (parsedNotes.metadata.additional_notes) {
+              setNotes(parsedNotes.metadata.additional_notes);
+            }
           } else if (parsedNotes.hospital_name) {
             setHospitalName(parsedNotes.hospital_name);
           }
@@ -1719,10 +1724,13 @@ export default function HospitalInfoForm() {
         console.error('Error parsing hospital name from active file:', e);
       }
       
-      if (notesData.additional_notes) {
-        setNotes(notesData.additional_notes);
-      } else if (notesData.notes) {
-        setNotes(notesData.notes);
+      // Only set notes from these locations if not already set from metadata
+      if (!notesData.metadata?.additional_notes) {
+        if (notesData.additional_notes) {
+          setNotes(notesData.additional_notes);
+        } else if (notesData.notes) {
+          setNotes(notesData.notes);
+        }
       }
       
       // Set all form data
