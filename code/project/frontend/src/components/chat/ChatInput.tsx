@@ -33,7 +33,7 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
 
   const MAX_FILES_PER_MESSAGE = 3;
   const MAX_TOTAL_FILES = 6;
-  
+
   const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const prevLoadingState = useRef(isLoading);
@@ -86,45 +86,45 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
             const progressPerFile = 80 / uploadedFiles.length;
             setUploadingProgress(10 + i * progressPerFile);
             
-            // Create FormData with the file
-            const formData = new FormData();
+          // Create FormData with the file
+          const formData = new FormData();
             formData.append('file', file);
-            
-            // Send to backend API for OCR processing
-            const response = await fetch('/api/ocr/mistral', {
-              method: 'POST',
-              body: formData,
-            });
-            
-            if (!response.ok) {
-              throw new Error(`OCR request failed with status: ${response.status}`);
-            }
-            
-            const data = await response.json();
+          
+          // Send to backend API for OCR processing
+          const response = await fetch('/api/ocr/mistral', {
+            method: 'POST',
+            body: formData,
+          });
+          
+          if (!response.ok) {
+            throw new Error(`OCR request failed with status: ${response.status}`);
+          }
+          
+          const data = await response.json();
             setUploadingProgress(10 + (i + 0.5) * progressPerFile);
-            
-            // For images, also create a base64 representation to display in the UI
-            let fileContent = '';
-            
+          
+          // For images, also create a base64 representation to display in the UI
+          let fileContent = '';
+          
             if (file.type.startsWith('image/')) {
-              // Create base64 representation for image preview
-              const reader = new FileReader();
-              fileContent = await new Promise((resolve) => {
-                reader.onloadend = () => {
-                  const result = reader.result as string;
-                  // Get the base64 part after the data:image/xxx;base64, prefix
-                  const base64 = result.split(',')[1];
-                  resolve(base64);
-                };
+            // Create base64 representation for image preview
+            const reader = new FileReader();
+            fileContent = await new Promise((resolve) => {
+              reader.onloadend = () => {
+                const result = reader.result as string;
+                // Get the base64 part after the data:image/xxx;base64, prefix
+                const base64 = result.split(',')[1];
+                resolve(base64);
+              };
                 reader.readAsDataURL(file);
-              });
-            }
-            
+            });
+          }
+          
             documentDataArray.push({
               fileName: file.name,
               fileType: file.type,
-              fileContent: fileContent, // Base64 content for images
-              markdownContent: data.markdown || data.text || ''  // Separate field for OCR content
+            fileContent: fileContent, // Base64 content for images
+            markdownContent: data.markdown || data.text || ''  // Separate field for OCR content
             });
             
             setUploadingProgress(10 + (i + 1) * progressPerFile);
@@ -657,7 +657,7 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                         <XIcon className="h-4 w-4" />
                       </button>
                     </div>
-                  </div>
+                </div>
                   
                   {/* Quick file overview list */}
                   <div className="flex gap-1 flex-wrap justify-center mb-3">
@@ -733,51 +733,51 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                       </div>
                       
                       {uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') ? (
-                        <div className="relative w-full">
-                          <img src={filePreview} alt="Preview" className={`${isFullScreen ? 'max-h-[65vh] max-w-full object-contain' : 'max-h-40 max-w-full'} mb-4 rounded-lg shadow-md mx-auto`} />
+                    <div className="relative w-full">
+                      <img src={filePreview} alt="Preview" className={`${isFullScreen ? 'max-h-[65vh] max-w-full object-contain' : 'max-h-40 max-w-full'} mb-4 rounded-lg shadow-md mx-auto`} />
                           {(uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') || uploadedFiles[currentPreviewIndex]?.type === 'application/pdf') && (
-                            <Button 
-                              variant="secondary" 
-                              size="icon"
-                              onClick={() => setIsFullScreen(!isFullScreen)}
-                              className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
-                            >
-                              {isFullScreen ? <MinimizeIcon className="h-3.5 w-3.5" /> : <MaximizeIcon className="h-3.5 w-3.5" />}
-                            </Button>
-                          )}
-                        </div>
+                        <Button 
+                          variant="secondary" 
+                          size="icon"
+                          onClick={() => setIsFullScreen(!isFullScreen)}
+                          className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
+                        >
+                          {isFullScreen ? <MinimizeIcon className="h-3.5 w-3.5" /> : <MaximizeIcon className="h-3.5 w-3.5" />}
+                        </Button>
+                      )}
+                    </div>
                       ) : (
-                        <div className={`relative mb-4 rounded-lg shadow-md overflow-hidden ${isFullScreen ? 'h-[65vh] w-full' : 'h-[200px] w-full max-w-[300px]'}`}>
-                          <object 
-                            data={filePreview} 
-                            type="application/pdf" 
-                            className="w-full h-full"
-                          >
-                            <div className="flex items-center justify-center w-full h-full bg-gray-100 dark:bg-gray-800 p-4 text-center">
-                              <div>
-                                <FileTextIcon className="w-10 h-10 text-red-500 mx-auto mb-2" />
-                                <p className="text-sm text-gray-600 dark:text-gray-300">PDF preview not available</p>
-                              </div>
-                            </div>
-                          </object>
-                          {!isFullScreen && (uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') || uploadedFiles[currentPreviewIndex]?.type === 'application/pdf') && (
-                            <Button 
-                              variant="secondary" 
-                              size="icon"
-                              onClick={() => setIsFullScreen(!isFullScreen)}
-                              className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
-                            >
-                              <MaximizeIcon className="h-3.5 w-3.5" />
-                            </Button>
-                          )}
+                    <div className={`relative mb-4 rounded-lg shadow-md overflow-hidden ${isFullScreen ? 'h-[65vh] w-full' : 'h-[200px] w-full max-w-[300px]'}`}>
+                      <object 
+                        data={filePreview} 
+                        type="application/pdf" 
+                        className="w-full h-full"
+                      >
+                        <div className="flex items-center justify-center w-full h-full bg-gray-100 dark:bg-gray-800 p-4 text-center">
+                          <div>
+                            <FileTextIcon className="w-10 h-10 text-red-500 mx-auto mb-2" />
+                            <p className="text-sm text-gray-600 dark:text-gray-300">PDF preview not available</p>
+                          </div>
                         </div>
+                      </object>
+                          {!isFullScreen && (uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') || uploadedFiles[currentPreviewIndex]?.type === 'application/pdf') && (
+                        <Button 
+                          variant="secondary" 
+                          size="icon"
+                          onClick={() => setIsFullScreen(!isFullScreen)}
+                          className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
+                        >
+                          <MaximizeIcon className="h-3.5 w-3.5" />
+                        </Button>
+                      )}
+                    </div>
                       )}
                     </div>
                   )}
                   
                   {/* Add more files button - use a more direct approach */}
                   <div className="text-center mt-2">
-                    <Button 
+                      <Button 
                       variant="outline" 
                       onClick={(e) => {
                         e.preventDefault();
@@ -787,12 +787,12 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                         }
                         openFileSelector();
                       }}
-                      size="sm"
+                        size="sm" 
                       disabled={uploadedFiles.length >= MAX_FILES_PER_MESSAGE || 
                                (uploadedFiles.length + totalExistingFiles) >= MAX_TOTAL_FILES}
-                    >
+                      >
                       Add More Files
-                    </Button>
+                      </Button>
                     {fileError && <p className="text-sm text-red-500 mt-2">{fileError}</p>}
                   </div>
                 </div>
@@ -812,8 +812,8 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                     Limits: {MAX_FILES_PER_MESSAGE} files per message, {MAX_TOTAL_FILES} total files in chat
                   </p>
                   <div className="text-center mb-6">
-                    <Button 
-                      variant="outline"
+                  <Button 
+                    variant="outline" 
                       onClick={(e) => {
                         e.preventDefault();
                         if (totalExistingFiles >= MAX_TOTAL_FILES) {
@@ -822,9 +822,9 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                         openFileSelector();
                       }}
                       disabled={totalExistingFiles >= MAX_TOTAL_FILES}
-                    >
+                  >
                       Select Files
-                    </Button>
+                  </Button>
                   </div>
                   
                   {fileError && <p className="text-sm text-red-500 mt-2 text-center">{fileError}</p>}
