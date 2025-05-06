@@ -67881,3 +67881,60 @@ data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAgICAgJCAkKCgkNDgwODRMRE
 2025-05-06 22:36:01,537 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A36%3A01.482133&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
 2025-05-06 22:36:01,592 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
 2025-05-06 22:36:01,593 - INFO - No files scheduled for activation at this time
+2025-05-06 22:37:01,604 - INFO - Checking for scheduled hospital info activations...
+2025-05-06 22:37:01,729 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-06 22:37:01,731 - INFO - Current active file: ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Name: mumbai_2.99_check_info.md, Version: 1
+2025-05-06 22:37:01,784 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A37%3A01.732494&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-06 22:37:01,839 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-06 22:37:01,841 - INFO - No files scheduled for activation at this time
+2025-05-06 22:38:01,853 - INFO - Checking for scheduled hospital info activations...
+2025-05-06 22:38:02,120 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-06 22:38:02,122 - INFO - Current active file: ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Name: mumbai_2.99_check_info.md, Version: 1
+2025-05-06 22:38:02,168 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A38%3A02.122940&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-06 22:38:02,244 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-06 22:38:02,247 - INFO - No files scheduled for activation at this time
+2025-05-06 22:39:02,264 - INFO - Checking for scheduled hospital info activations...
+2025-05-06 22:39:02,395 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-06 22:39:02,397 - INFO - Current active file: ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Name: mumbai_2.99_check_info.md, Version: 1
+2025-05-06 22:39:02,451 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A39%3A02.399040&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-06 22:39:02,522 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-06 22:39:02,524 - INFO - No files scheduled for activation at this time
+2025-05-06 22:39:51,744 - INFO - HTTP Request: POST https://api.mistral.ai/v1/ocr "HTTP/1.1 200 OK"
+2025-05-06 22:39:56,584 - INFO - HTTP Request: POST https://api.mistral.ai/v1/ocr "HTTP/1.1 200 OK"
+2025-05-06 22:39:57,016 - INFO - Added document to session 3c008f8b-9c14-4c57-a7a6-72b76ab5f446: WhatsApp Image 2025-03-22 at 11.27.52_b0b70972.jpg
+2025-05-06 22:39:57,018 - INFO - Added document to session 3c008f8b-9c14-4c57-a7a6-72b76ab5f446: Screenshot 2025-05-06 210434.png
+2025-05-06 22:39:57,767 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-05-06 22:39:58,101 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-05-06 22:39:58,139 - INFO - Retrieved 3 relevant chunks from vector store
+2025-05-06 22:39:58,141 - INFO - Cache expired, refreshing hospital document
+2025-05-06 22:39:58,144 - INFO - Fetching hospital info from Supabase...
+2025-05-06 22:39:58,201 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True&order=uploaded_at.desc&limit=1 "HTTP/2 200 OK"
+2025-05-06 22:39:58,206 - INFO - Retrieved hospital info from Supabase - ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Version: 1, File: mumbai_2.99_check_info.md
+2025-05-06 22:39:58,209 - INFO - Document too small for caching: 214 tokens, using directly
+2025-05-06 22:40:02,537 - INFO - Checking for scheduled hospital info activations...
+2025-05-06 22:40:02,642 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-06 22:40:02,646 - INFO - Current active file: ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Name: mumbai_2.99_check_info.md, Version: 1
+2025-05-06 22:40:02,707 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A40%3A02.646637&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-06 22:40:02,786 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-06 22:40:02,789 - INFO - No files scheduled for activation at this time
+2025-05-06 22:40:11,865 - INFO - HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2025-05-06 22:40:12,007 - INFO - HTTP Request: POST https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/rpc/find_similar_embeddings_medical "HTTP/2 200 OK"
+2025-05-06 22:40:12,021 - INFO - Retrieved 3 relevant chunks from vector store
+2025-05-06 22:41:02,798 - INFO - Checking for scheduled hospital info activations...
+2025-05-06 22:41:02,954 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-06 22:41:02,956 - INFO - Current active file: ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Name: mumbai_2.99_check_info.md, Version: 1
+2025-05-06 22:41:03,016 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A41%3A02.957221&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-06 22:41:03,074 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-06 22:41:03,076 - INFO - No files scheduled for activation at this time
+2025-05-06 22:42:03,088 - INFO - Checking for scheduled hospital info activations...
+2025-05-06 22:42:03,350 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-06 22:42:03,353 - INFO - Current active file: ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Name: mumbai_2.99_check_info.md, Version: 1
+2025-05-06 22:42:03,402 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A42%3A03.353738&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-06 22:42:03,450 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-06 22:42:03,454 - INFO - No files scheduled for activation at this time
+2025-05-06 22:43:03,465 - INFO - Checking for scheduled hospital info activations...
+2025-05-06 22:43:03,597 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-06 22:43:03,600 - INFO - Current active file: ID: 0386edda-a8b6-4c7d-ab52-8dab9aa75e71, Name: mumbai_2.99_check_info.md, Version: 1
+2025-05-06 22:43:03,658 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-06T22%3A43%3A03.602085&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-06 22:43:03,715 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-06 22:43:03,718 - INFO - No files scheduled for activation at this time
