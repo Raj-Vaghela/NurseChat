@@ -6,13 +6,42 @@ export async function POST(request: Request) {
     // Extract the request body
     const body = await request.json();
     
-    // Log document content for debugging
-    console.log("Chat API received document content:", 
-      body.document_content ? `${body.document_content.substring(0, 200)}...` : "None");
+    // Prepare request body for backend
+    const backendRequest = {
+      session_id: body.session_id,
+      message: body.message,
+    };
+    
+    // Handle multiple documents if available
+    if (body.documents && Array.isArray(body.documents)) {
+      backendRequest.documents = body.documents;
+      console.log(`Chat API received ${body.documents.length} documents`);
+    } 
+    // Legacy single document handling
+    else if (body.document_content) {
+      backendRequest.document_content = body.document_content;
+      
+      // Add document metadata if available
+      if (body.document_metadata) {
+        backendRequest.document_metadata = body.document_metadata;
+      }
+      
+      // Add filename and file type if available
+      if (body.document_metadata?.fileName) {
+        backendRequest.file_name = body.document_metadata.fileName;
+      }
+      
+      if (body.document_metadata?.fileType) {
+        backendRequest.file_type = body.document_metadata.fileType;
+      }
+      
+      // Log document content for debugging
+      console.log("Chat API received document content:", 
+        body.document_content ? `${body.document_content.substring(0, 200)}...` : "None");
+    }
     
     // Make a direct POST request to the backend
-    // The body already contains the document_content field from ChatContainer
-    const response = await axios.post('http://localhost:8000/ai/chat', body, {
+    const response = await axios.post('http://localhost:8000/ai/chat', backendRequest, {
       headers: {
         'Content-Type': 'application/json',
       },
@@ -28,7 +57,7 @@ export async function POST(request: Request) {
         'Access-Control-Allow-Headers': 'Content-Type'
       }
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error forwarding request to backend:', error);
     
     // Return appropriate error message

@@ -38,7 +38,7 @@ interface Message {
     fileType: string;
     fileContent?: string;
     markdownContent?: string;
-  };
+  }[];
 }
 
 // Setup axios with default config for backend API
@@ -78,6 +78,7 @@ export function ChatContainer() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { theme, setTheme } = useTheme();
   const { signOut, user, isAdmin, profile } = useAuth();
+  const [documentCount, setDocumentCount] = useState(0);
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -104,7 +105,7 @@ export function ChatContainer() {
     fileType: string, 
     fileContent?: string,
     markdownContent?: string 
-  }) => {
+  }[]) => {
     // Add user message to chat
     const userMessage: Message = {
       id: uuidv4(),
@@ -122,11 +123,17 @@ export function ChatContainer() {
       // Try direct connection to backend first
       let response;
       try {
-        // Include document data in the API request if available
+        // Prepare request with document metadata
         const requestBody = {
           session_id: sessionId,
           message: content,
-          document_content: documentData?.markdownContent || null,
+          documents: documentData ? documentData.map(doc => ({
+            content: doc.markdownContent || null,
+            metadata: {
+              fileName: doc.fileName,
+              fileType: doc.fileType
+            }
+          })) : []
         };
 
         response = await backendClient.post('/chat', requestBody);
@@ -136,11 +143,22 @@ export function ChatContainer() {
         const requestBody = {
           session_id: sessionId,
           message: content,
-          document_content: documentData?.markdownContent || null,
+          documents: documentData ? documentData.map(doc => ({
+            content: doc.markdownContent || null,
+            metadata: {
+              fileName: doc.fileName,
+              fileType: doc.fileType
+            }
+          })) : []
         };
 
         response = await apiClient.post('/chat', requestBody);
         setIsConnected(true);
+      }
+      
+      // Update document count if available in response
+      if (response.data.document_count !== undefined) {
+        setDocumentCount(response.data.document_count);
       }
       
       // Sanitize AI responses to remove any role prefixes
@@ -225,7 +243,6 @@ export function ChatContainer() {
             </div>
             
             <div className="flex items-center gap-2">
-              {/* Theme Toggle Button */}
               <button
                 onClick={toggleTheme}
                 className="p-2 rounded-full hover:bg-white/30 dark:hover:bg-gray-700/30 transition-colors"
@@ -250,7 +267,6 @@ export function ChatContainer() {
                 )}
               </button>
               
-              {/* Profile/Signout Button */}
               {user && (
                 <button
                   onClick={() => setShowSignOutDialog(true)}
@@ -277,6 +293,17 @@ export function ChatContainer() {
           cancelText="Cancel"
           variant="destructive"
         />
+        
+        {/* Document status indicator as a floating element above the messages */}
+        {/* Option 1: Floating badge (currently disabled, uncomment to use) */}
+        {/* {documentCount > 0 && (
+          <div className="absolute right-5 top-16 z-10">
+            <div className="document-status px-3 py-1.5 bg-blue-500/90 dark:bg-blue-600/90 text-white dark:text-blue-50 rounded-full text-xs font-medium flex items-center shadow-md backdrop-blur-sm">
+              <span className="inline-block w-2 h-2 bg-white rounded-full mr-1.5 animate-pulse"></span>
+              {documentCount} document{documentCount !== 1 ? 's' : ''} in context
+            </div>
+          </div>
+        )} */}
         
         {interfaceType === "chat" ? (
           <>
@@ -388,11 +415,40 @@ export function ChatContainer() {
           </div>
         )}
             <CardFooter className="p-2 border-t border-white/10 dark:border-gray-800/30 bg-white/20 dark:bg-gray-900/40">
-          <ChatInput 
-            onSendMessage={handleSendMessage} 
-            isLoading={isLoading} 
-            draftMessage={draftMessage}
-          />
+          {/* Option 2: Document indicator above chat input (commented out) */}
+          {/* {documentCount > 0 && (
+            <div className="absolute top-0 left-0 right-0 transform -translate-y-full">
+              <div className="flex justify-center mb-1">
+                <div className="document-status px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-xs font-medium flex items-center shadow-sm">
+                  <svg className="w-3.5 h-3.5 mr-1 text-blue-500" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  {documentCount} document{documentCount !== 1 ? 's' : ''} in context
+                </div>
+              </div>
+            </div>
+          )} */}
+          
+          {/* Option 3: Document indicator in the chat footer next to input - enabled by default */}
+          <div className="w-full flex gap-2">
+            {documentCount > 0 && (
+              <div className="flex items-center relative group">
+                <div className="document-status px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-xs font-medium flex items-center hover:bg-blue-200 dark:hover:bg-blue-800/40 transition-colors cursor-help">
+                  <svg className="w-3 h-3 mr-1 text-blue-500" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span data-document-count={documentCount}>{documentCount} doc{documentCount !== 1 ? 's' : ''}</span>
+                </div>
+              </div>
+            )}
+            <div className="flex-1">
+              <ChatInput 
+                onSendMessage={handleSendMessage} 
+                isLoading={isLoading} 
+                draftMessage={draftMessage}
+              />
+            </div>
+          </div>
         </CardFooter>
           </>
         ) : (
