@@ -13,15 +13,44 @@ from mistralai.models import HTTPValidationError, SDKError
 load_dotenv()
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
 
-router = APIRouter()
+router = APIRouter(tags=["ocr"])
 
 class OCRResponse(BaseModel):
+    """
+    Response model for OCR processing.
+    
+    Attributes:
+        markdown (str, optional): Processed text in markdown format
+        text (str, optional): Processed text in plain text format
+        error (str, optional): Error message if processing failed
+    """
     markdown: Optional[str] = None
     text:     Optional[str] = None
     error:    Optional[str] = None
 
 @router.post("/mistral", response_model=OCRResponse)
 async def process_mistral_ocr(file: UploadFile = File(...)):
+    """
+    Process images or PDFs using Mistral's OCR capabilities.
+    
+    This endpoint extracts text from uploaded images or PDF documents and returns
+    both plain text and markdown formatted versions of the content.
+    
+    Parameters:
+    - **file**: Uploaded file (image or PDF) to process
+        - Supported formats: images (jpg, png, etc.) and PDF files
+        - Maximum file size: Determined by FastAPI configuration
+    
+    Returns:
+    - **OCRResponse**: Object containing:
+        - markdown (str): Extracted text in markdown format (preserving document structure)
+        - text (str): Extracted text in plain text format
+        - error (str, optional): Error message if processing failed
+    
+    Raises:
+    - HTTPException(500): If the Mistral API key is not configured or API error occurs
+    - HTTPException(400): If an unsupported file type is provided
+    """
     if not MISTRAL_API_KEY:
         raise HTTPException(500, "Mistral API key is not configured")
 

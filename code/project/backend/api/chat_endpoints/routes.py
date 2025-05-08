@@ -2,7 +2,7 @@ import asyncio
 from fastapi import APIRouter
 # from .chat import chat_endpoint, ChatRequest, ChatResponse
 from .chat import NurseAssistantService, ChatRequest, ChatResponse
-chat_router = APIRouter()
+chat_router = APIRouter(tags=["chat"])
 
 # @chat_router.post("/chat", response_model=ChatResponse)
 # async def chat(request: ChatRequest):
@@ -12,6 +12,27 @@ chat_service = NurseAssistantService()
 
 @chat_router.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
+    """
+    Process a chat message and generate an AI response.
+    
+    This endpoint handles user chat messages, integrates with uploaded documents,
+    and provides contextually relevant responses using the NurseAssistant service.
+    
+    Parameters:
+    - **request**: ChatRequest object containing:
+        - session_id (str): Unique identifier for the chat session
+        - message (str): User's message text
+        - documents (List[DocumentItem], optional): List of documents to include with the message
+          
+    Returns:
+    - **ChatResponse**: Object containing:
+        - response (str): AI-generated response to the user's message
+        - references (List[Dict]): Metadata about referenced information sources
+        - document_count (int): Number of active documents in the current session
+    
+    Raises:
+    - HTTPException(500): If there's an error processing the message
+    """
     return await chat_service.chat(request)
 
 

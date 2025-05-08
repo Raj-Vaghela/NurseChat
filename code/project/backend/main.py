@@ -43,13 +43,61 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 version = "1.0.0"
+# Initialize FastAPI with documentation information
 app = FastAPI(
-    title="rcv2",
-    description="Medical Screening Assistant - A Chatbot to Help Nurses",
-    version=version
+    title="Medical Screening Assistant API",
+    description="""
+    # Medical Screening Assistant
+
+    This API powers a chatbot application designed to help nurses with medical screening using AI and voice technologies.
+    
+    ## Features
+    
+    * **AI-powered chat** for answering medical questions
+    * **Multi-document context** for referencing patient information
+    * **Voice interfaces** with multiple technology options
+    * **OCR capabilities** for document processing
+    * **Hospital information management** for administrators
+    
+    ## Authentication
+    
+    Admin endpoints require JWT authentication via the Authorization header.
+    """,
+    version=version,
+    contact={
+        "name": "Medical Screening Assistant Team",
+        "email": "support@example.com"
+    },
+    license_info={
+        "name": "Private License",
+    },
+    openapi_tags=[
+        {
+            "name": "chat",
+            "description": "Operations for interacting with the AI assistant through text"
+        },
+        {
+            "name": "voice",
+            "description": "Speech-to-text and text-to-speech services with multiple technology options"
+        },
+        {
+            "name": "ocr",
+            "description": "Document processing capabilities for extracting text from images and PDFs"
+        },
+        {
+            "name": "admin",
+            "description": "Administrative operations for managing users and hospital information"
+        },
+        {
+            "name": "scraping",
+            "description": "Utilities for retrieving and processing medical information"
+        }
+    ]
 )
 
-# Configure CORS
+# Configure CORS to allow frontend connections
+# This is important for local development where frontend and backend
+# run on different ports
 origins = [
     "http://localhost:3000",
     "http://localhost:3001",
@@ -68,18 +116,25 @@ app.add_middleware(
     expose_headers=["*"]
 )
 
-# Initialize Supabase client
+# Initialize Supabase client for database operations
 supabase = create_client(supabase_url, supabase_key)
 
-app.include_router(scrape_router, prefix="/scrape")
-app.include_router(chat_router, prefix="/ai")
-app.include_router(admin_router, prefix="/admin")
+# Include API routers for all feature areas
+app.include_router(scrape_router, prefix="/scrape", tags=["scraping"])
+app.include_router(chat_router, prefix="/ai", tags=["chat"])
+app.include_router(admin_router, prefix="/admin", tags=["admin"])
 app.include_router(voice_router, prefix="/voice", tags=["voice"])
 app.include_router(ocr_router, prefix="/ocr", tags=["ocr"])
 
 # Background task to check for scheduled hospital info activations
 async def check_scheduled_activations():
-    """Check for hospital info files scheduled for activation and activate them if it's time"""
+    """
+    Check for hospital info files scheduled for activation and activate them if it's time.
+    
+    This background task runs continuously, checking every 60 seconds for hospital
+    information files that have been scheduled for activation. When a file's scheduled
+    time is reached, it is activated and becomes the current hospital information source.
+    """
     while True:
         try:
             logger.info("Checking for scheduled hospital info activations...")
@@ -163,13 +218,47 @@ async def check_scheduled_activations():
 
 @app.on_event("startup")
 async def startup_event():
+    """
+    Execute tasks when the application starts up.
+    
+    This initializes background tasks and performs any necessary startup operations.
+    """
     logger.info("Starting up the application...")
     asyncio.create_task(check_scheduled_activations())
     logger.info("Started background task for checking scheduled hospital info activations")
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to the Medical Screening Assistant API", "version": version}
+    """
+    Root endpoint that returns basic API information.
+    
+    This endpoint provides basic information about the API including version, 
+    documentation links, and available endpoints.
+    
+    Returns:
+        dict: Information about the API including:
+            - message: Welcome message
+            - version: Current API version
+            - docs: Links to API documentation
+            - endpoints: List of main API endpoint categories
+    """
+    return {
+        "message": "Welcome to the Medical Screening Assistant API",
+        "version": version,
+        "docs": {
+            "swagger": "/docs",
+            "redoc": "/redoc"
+        },
+        "endpoints": {
+            "chat": "/ai/chat",
+            "voice": {
+                "speech_to_text": ["/voice/stt", "/voice/ai/stt"],
+                "text_to_speech": ["/voice/tts", "/voice/ai/tts"]
+            },
+            "ocr": "/ocr/mistral",
+            "admin": ["/admin/dashboard", "/admin/users", "/admin/hospital-info"]
+        }
+    }
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

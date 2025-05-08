@@ -21,7 +21,7 @@ jwt_secret = os.getenv("JWT_SECRET")
 # Initialize Supabase client
 supabase = create_client(supabase_url, supabase_key)
 
-admin_router = APIRouter()
+admin_router = APIRouter(tags=["admin"])
 
 class AdminResponse(BaseModel):
     message: str

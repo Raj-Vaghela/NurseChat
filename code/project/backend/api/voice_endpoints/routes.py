@@ -54,6 +54,21 @@ if not ELEVEN_LABS_API_KEY:
 
 @router.post("/stt")
 async def speech_to_text(request: Request):
+    """
+    Convert speech audio to text using Google Cloud Speech-to-Text.
+    
+    This endpoint accepts an audio file in WEBM OPUS format and returns the transcribed text.
+    
+    Parameters:
+    - **request**: Request object containing audio data in the body
+    
+    Returns:
+    - **dict**: Object containing:
+        - text (str): Transcribed text from the audio
+    
+    Raises:
+    - HTTPException(500): If the Google Cloud Speech client is not initialized or there's an error processing the audio
+    """
     try:
         if not speech_client:
             raise HTTPException(status_code=500, detail="Google Cloud Speech client not initialized")
@@ -77,6 +92,25 @@ async def speech_to_text(request: Request):
 
 @router.post("/tts")
 async def text_to_speech(request: Request):
+    """
+    Convert text to speech using Google Cloud Text-to-Speech.
+    
+    This endpoint accepts text or SSML and returns synthesized audio.
+    
+    Parameters:
+    - **request**: Request object containing JSON with:
+        - text (str): Text to convert to speech
+        - use_ssml (bool, optional): Whether the text is in SSML format
+    
+    Returns:
+    - **Response**: Response object containing:
+        - content: Audio data in MP3 format
+        - media_type: "audio/mp3"
+    
+    Raises:
+    - HTTPException(500): If the Google Cloud TTS client is not initialized
+    - HTTPException(400): If no text is provided
+    """
     try:
         if not tts_client:
             raise HTTPException(status_code=500, detail="Google Cloud TTS client not initialized")
@@ -124,7 +158,22 @@ async def text_to_speech(request: Request):
 # New AI routes
 @router.post("/ai/stt")
 async def whisper_speech_to_text(request: Request):
-    """OpenAI Whisper for Speech-to-Text"""
+    """
+    Convert speech audio to text using OpenAI Whisper.
+    
+    This endpoint provides an alternative to Google Cloud Speech-to-Text with 
+    potentially better accuracy for medical terminology.
+    
+    Parameters:
+    - **request**: Request object containing audio data in the body (WEBM format)
+    
+    Returns:
+    - **dict**: Object containing:
+        - text (str): Transcribed text from the audio
+    
+    Raises:
+    - HTTPException(500): If the OpenAI API key is not configured or there's an error processing the audio
+    """
     try:
         if not OPENAI_API_KEY:
             raise HTTPException(status_code=500, detail="OpenAI API key not configured")
@@ -170,7 +219,24 @@ async def whisper_speech_to_text(request: Request):
 
 @router.post("/ai/tts")
 async def eleven_labs_text_to_speech(request: Request):
-    """ElevenLabs for Text-to-Speech with true streaming - Nurse Voice"""
+    """
+    Convert text to speech using ElevenLabs with streaming support.
+    
+    This endpoint provides an alternative to Google Cloud Text-to-Speech with
+    more natural voice quality and real-time streaming capabilities.
+    
+    Parameters:
+    - **request**: Request object containing JSON with:
+        - text (str): Text to convert to speech
+    
+    Returns:
+    - **StreamingResponse**: Streaming response with audio data chunks
+        - media_type: "audio/mpeg"
+    
+    Raises:
+    - HTTPException(400): If no text is provided
+    - HTTPException(500): If there's an error communicating with ElevenLabs
+    """
     try:
         if not ELEVEN_LABS_API_KEY:
             logger.warning("ElevenLabs API key not set, using demo mode")

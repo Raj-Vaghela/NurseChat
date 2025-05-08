@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Avatar } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { PaperclipIcon, FileIcon, FileTextIcon, ImageIcon } from "lucide-react";
+import { PaperclipIcon, FileIcon, FileTextIcon, ImageIcon, LinkIcon } from "lucide-react";
 
 interface ChatMessageProps {
   message: string;
@@ -17,10 +17,233 @@ interface ChatMessageProps {
   }[];
 }
 
+// Helper function to detect URLs in text
+const findUrls = (text: string): string[] => {
+  const urlRegex = /(https?:\/\/[^\s]+)/g;
+  return text.match(urlRegex) || [];
+};
+
+// Component for displaying links with thumbnails
+const InlineLinkDisplay = ({ url }: { url: string }) => {
+  // Extract domain name for display
+  const domainMatch = url.match(/^https?:\/\/(?:www\.)?([^\/]+)/i);
+  const domain = domainMatch ? domainMatch[1] : url;
+  
+  // Handle click to open link in new tab
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <div 
+      className="inline-flex items-center gap-1 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded my-1 cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-800/30"
+      onClick={handleClick}
+    >
+      <LinkIcon className="h-3.5 w-3.5 text-blue-500" />
+      <span className="text-xs text-blue-600 dark:text-blue-300 font-medium">{domain}</span>
+    </div>
+  );
+};
+
+// Enhanced thumbnail link display that appears below message
+const ThumbnailLinkDisplay = ({ url, title }: { url: string; title?: string }) => {
+  // Extract domain name and path for display
+  const domainMatch = url.match(/^https?:\/\/(?:www\.)?([^\/]+)/i);
+  const domain = domainMatch ? domainMatch[1] : "website";
+  
+  // Generate more descriptive title from URL
+  const generateDescriptiveTitle = (url: string): string => {
+    // For NHS links, extract the condition name from URL
+    if (url.includes('nhs.uk')) {
+      // Extract condition from URL path
+      const conditionMatch = url.match(/conditions\/([^\/]+)/i);
+      if (conditionMatch && conditionMatch[1]) {
+        // Convert hyphenated condition to title case with spaces
+        const condition = conditionMatch[1]
+          .replace(/-/g, ' ')
+          .split(' ')
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' ');
+        
+        return `${condition} - NHS`;
+      }
+      
+      // Try to extract symptoms, medicines, etc.
+      const topicMatch = url.match(/\/([^\/]+)\/([^\/]+)/i);
+      if (topicMatch && topicMatch[1] && topicMatch[2]) {
+        const category = topicMatch[1].charAt(0).toUpperCase() + topicMatch[1].slice(1);
+        const topic = topicMatch[2]
+          .replace(/-/g, ' ')
+          .split(' ')
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' ');
+        
+        return `${topic} - NHS ${category}`;
+      }
+    }
+    
+    // For WebMD links
+    if (url.includes('webmd.com')) {
+      const topicMatch = url.match(/\/([^\/]+)\/([^\/]+)/i);
+      if (topicMatch && topicMatch[2]) {
+        const topic = topicMatch[2]
+          .replace(/-/g, ' ')
+          .split(' ')
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' ');
+        
+        return `${topic} - WebMD`;
+      }
+    }
+    
+    // Generic title formation for other medical sites
+    const pathSegments = url.split('/').filter(Boolean);
+    if (pathSegments.length > 2) {
+      const lastSegment = pathSegments[pathSegments.length - 1]
+        .replace(/-/g, ' ')
+        .replace(/\.html|\.php|\.aspx/g, '')
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+      
+      if (lastSegment.length > 3) {
+        return lastSegment;
+      }
+    }
+    
+    // Default to domain name if we couldn't extract anything meaningful
+    return domain;
+  };
+  
+  // Generate title if not provided
+  const linkTitle = title || generateDescriptiveTitle(url);
+  
+  // Determine link category/type for the thumbnail
+  const getLinkCategory = (url: string): string => {
+    if (url.includes('nhs.uk')) return 'NHS';
+    if (url.includes('webmd.com')) return 'WebMD';
+    if (url.includes('mayoclinic.org')) return 'Mayo Clinic';
+    if (url.includes('medlineplus.gov')) return 'MedlinePlus';
+    if (url.includes('health')) return 'Health';
+    if (url.includes('med')) return 'Medical';
+    return 'Info';
+  };
+  
+  const category = getLinkCategory(url);
+  
+  // Define background color based on category
+  const getBgColor = (category: string): string => {
+    switch(category) {
+      case 'NHS': return 'bg-blue-100 dark:bg-blue-900/30';
+      case 'WebMD': return 'bg-green-100 dark:bg-green-900/30';
+      case 'Mayo Clinic': return 'bg-red-100 dark:bg-red-900/30';
+      case 'MedlinePlus': return 'bg-purple-100 dark:bg-purple-900/30';
+      case 'Health': return 'bg-teal-100 dark:bg-teal-900/30';
+      case 'Medical': return 'bg-indigo-100 dark:bg-indigo-900/30';
+      default: return 'bg-gray-100 dark:bg-gray-800/30';
+    }
+  };
+  
+  // Handle click to open link in new tab
+  const handleClick = () => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  // State to track mouse position for gradient effect
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+
+  // Handle mouse movement to update the gradient position
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePosition({
+      x: e.clientX - rect.left, // x position within the element
+      y: e.clientY - rect.top   // y position within the element
+    });
+  };
+
+  return (
+    <div 
+      className="flex items-stretch overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm cursor-pointer hover:shadow-md transition-shadow relative"
+      onClick={handleClick}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+      style={{ position: 'relative', overflow: 'hidden' }}
+    >
+      {/* Animated gradient overlay that follows cursor */}
+      {isHovering && (
+        <div 
+          className="absolute inset-0 opacity-30 pointer-events-none transition-opacity duration-200 z-0"
+          style={{
+            background: `radial-gradient(circle 100px at ${mousePosition.x}px ${mousePosition.y}px, 
+                        rgba(99, 102, 241, 0.4), 
+                        rgba(99, 102, 241, 0) 70%)`,
+          }}
+        />
+      )}
+      
+      {/* Left category indicator */}
+      <div className={`flex items-center justify-center w-16 ${getBgColor(category)} p-2 relative z-10`}>
+        <span className="text-xs font-medium text-center">{category}</span>
+      </div>
+      
+      {/* Right content area */}
+      <div className="flex flex-col justify-between py-2 px-3 flex-1 relative z-10">
+        <div className="font-medium text-sm line-clamp-1">{linkTitle}</div>
+        <div className="text-xs text-gray-500 dark:text-gray-400 truncate">{url.replace(/^https?:\/\/(?:www\.)?/i, '')}</div>
+      </div>
+    </div>
+  );
+};
+
+// Function to process text and replace URLs with link components
+const processMessageWithLinks = (message: string): React.ReactNode[] => {
+  const urls = findUrls(message);
+  if (urls.length === 0) return [message];
+
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+
+  // Process each URL found in the message
+  urls.forEach((url, index) => {
+    const urlIndex = message.indexOf(url, lastIndex);
+    
+    // Add text before the URL
+    if (urlIndex > lastIndex) {
+      parts.push(message.substring(lastIndex, urlIndex));
+    }
+    
+    // Add the URL component
+    parts.push(<InlineLinkDisplay key={`link-${index}`} url={url} />);
+    
+    lastIndex = urlIndex + url.length;
+  });
+  
+  // Add any remaining text after the last URL
+  if (lastIndex < message.length) {
+    parts.push(message.substring(lastIndex));
+  }
+  
+  return parts;
+};
+
+// Function to extract links for thumbnail display
+const extractLinksForThumbnails = (message: string): string[] => {
+  return findUrls(message);
+};
+
 export function ChatMessage({ message, isBot, timestamp, documentData }: ChatMessageProps) {
   const [showDocumentDialog, setShowDocumentDialog] = useState(false);
   const [currentDocumentIndex, setCurrentDocumentIndex] = useState(0);
   
+  // Process message to display links
+  const processedMessage = message; // Just display regular text without inline links
+  
+  // Extract links for thumbnail display
+  const links = extractLinksForThumbnails(message);
+
   const getDocumentIcon = (doc: ChatMessageProps['documentData'][0]) => {
     if (!doc) return null;
     
@@ -61,14 +284,41 @@ export function ChatMessage({ message, isBot, timestamp, documentData }: ChatMes
         </div>
       )}
       <div className={`flex flex-col ${isBot ? 'items-start' : 'items-end'} max-w-[75%]`}>
-        <div className={`${isBot ? 'frosted-bubble-green dark:frosted-bubble-green-dark' : 'frosted-bubble-blue dark:frosted-bubble-blue-dark'} shadow-sm ${documentData?.length ? 'pb-2' : ''}`}>
-          <p className="text-sm">{message}</p>
+        <div className={`${isBot ? 'frosted-bubble-green dark:frosted-bubble-green-dark' : 'frosted-bubble-blue dark:frosted-bubble-blue-dark'} shadow-sm ${documentData?.length || links.length > 0 ? 'pb-2' : ''}`}>
+          <div className="text-sm">{processedMessage}</div>
           
-          {/* Document attachment indicators */}
+          {/* Links section with gradient border */}
+          {links.length > 0 && (
+            <div className="mt-3 pt-2 relative">
+              {/* Gradient border */}
+              <div 
+                className="absolute top-0 left-0 right-0 h-[1px]"
+                style={{
+                  background: isBot 
+                    ? 'linear-gradient(to right, rgba(134, 239, 172, 0.3), rgba(245, 158, 11, 0.5), rgba(59, 130, 246, 0.5), rgba(134, 239, 172, 0.3))' 
+                    : 'linear-gradient(to right, rgba(59, 130, 246, 0.3), rgba(245, 158, 11, 0.5), rgba(168, 85, 247, 0.5), rgba(59, 130, 246, 0.3))'
+                }}
+              />
+              <div className="space-y-2">
+                {links.map((url, index) => (
+                  <ThumbnailLinkDisplay key={`thumbnail-${index}`} url={url} />
+                ))}
+              </div>
+            </div>
+          )}
+          
+          {/* Document attachment indicators with gradient border */}
           {documentData && documentData.length > 0 && (
-            <div className={`mt-2 pt-2 border-t ${
-              isBot ? 'border-green-200/30 dark:border-green-800/30' : 'border-blue-200/30 dark:border-blue-800/30'
-            }`}>
+            <div className="mt-3 pt-2 relative">
+              {/* Gradient border */}
+              <div 
+                className="absolute top-0 left-0 right-0 h-[1px]"
+                style={{
+                  background: isBot 
+                    ? 'linear-gradient(to right, rgba(134, 239, 172, 0.3), rgba(245, 158, 11, 0.5), rgba(59, 130, 246, 0.5), rgba(134, 239, 172, 0.3))' 
+                    : 'linear-gradient(to right, rgba(59, 130, 246, 0.3), rgba(245, 158, 11, 0.5), rgba(168, 85, 247, 0.5), rgba(59, 130, 246, 0.3))'
+                }}
+              />
               {documentData.map((doc, index) => (
                 <div 
                   key={index}
