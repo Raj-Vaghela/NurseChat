@@ -1,4 +1,12 @@
 {
+  "name": "medical-screening-assistant",
+  "version": "1.0.0",
+  "description": "A medical screening assistant chatbot to help nurses, using AI and voice technologies",
+  "scripts": {
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && python main.py",
+    "dev": "concurrently \"npm run frontend\" \"npm run backend\""
+  },
   "dependencies": {
     "@radix-ui/react-progress": "^1.1.4",
     "@radix-ui/react-scroll-area": "^1.2.6",
@@ -7,6 +15,7 @@
     "showdown": "^2.1.0"
   },
   "devDependencies": {
-    "@types/showdown": "^2.0.6"
+    "@types/showdown": "^2.0.6",
+    "concurrently": "^8.2.2"
   }
 }

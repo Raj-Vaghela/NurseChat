@@ -1018,7 +1018,20 @@ export default function HospitalInfoForm() {
   const [attemptedActivation, setAttemptedActivation] = useState(false);
   const [showValidationModal, setShowValidationModal] = useState(false);
 
-  // Create a memoized validation function to avoid infinite loops in useEffect
+  /**
+   * Validates the form data and tracks invalid sections
+   * 
+   * This memoized function performs validation on all form sections:
+   * - Checks required fields in each section
+   * - Updates the invalidSections state with names of incomplete sections
+   * - Optionally redirects to the first invalid section (when not in auto-validate mode)
+   * 
+   * The function is memoized to prevent unnecessary re-renders during validation
+   * that's triggered by useEffect hooks.
+   * 
+   * @param autoValidate - When true, only validates without changing active section
+   * @returns Boolean indicating if the entire form is valid
+   */
   const validateFormData = useCallback((autoValidate = false) => {
     const invalidList: string[] = [];
     
@@ -1124,7 +1137,19 @@ export default function HospitalInfoForm() {
     setArray(newArray);
   };
 
-  // Calculate section completion
+  /**
+   * Determines if a specific section is complete based on its required fields
+   * 
+   * This function evaluates each section's completion status by checking:
+   * - Required fields have values
+   * - Arrays have at least one valid entry
+   * - All required subfields in objects are filled
+   * 
+   * Some sections (like important info) are optional but still get visual completion indicators.
+   * 
+   * @param section - The section identifier to check
+   * @returns Boolean indicating if section is complete
+   */
   const calculateCompletion = (section: string) => {
     switch (section) {
       case 'metadata':
@@ -1155,7 +1180,15 @@ export default function HospitalInfoForm() {
     }
   };
 
-  // Calculate overall completion percentage
+  /**
+   * Calculates the overall form completion percentage
+   * 
+   * This function determines what percentage of sections are complete
+   * by counting sections that pass the calculateCompletion check
+   * and dividing by the total number of sections.
+   * 
+   * @returns Integer percentage from 0-100 representing form completion
+   */
   const calculateCompletionPercentage = () => {
     const sections = ['metadata', 'wards', 'labs', 'specialists', 'emergency', 'pharmacy', 'referrals', 'important', 'navigation', 'faq'];
     const completedSections = sections.filter(calculateCompletion).length;
@@ -1312,7 +1345,19 @@ export default function HospitalInfoForm() {
     return true;
   };
 
-  // Handle immediate activation
+  /**
+   * Handles immediate activation of the hospital information
+   * 
+   * This function:
+   * 1. Validates the form content is complete and valid
+   * 2. Checks user authentication status
+   * 3. Generates markdown content from form data
+   * 4. Saves the content to the backend with active status
+   * 5. Handles success and error states with appropriate UI feedback
+   * 
+   * On successful activation, the content is immediately available
+   * to the medical chatbot system.
+   */
   const handleActivateNow = async () => {
     // Validate form before submitting
     if (!validateForm()) {
@@ -1587,18 +1632,24 @@ export default function HospitalInfoForm() {
     setIsActivationOpen(true);
   };
 
-  // Download markdown
-  const downloadMarkdown = () => {
-    const markdown = generateMarkdown();
-    const blob = new Blob([markdown], { type: 'text/markdown' });
+  // Handle download markdown
+  const handleDownloadMarkdown = () => {
+    if (!validateForm()) {
+      return;
+    }
+    
+    const content = generateMarkdown();
+    const blob = new Blob([content], { type: 'text/markdown' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${hospitalName || 'hospital'}_info.md`;
+    a.download = `${hospitalName.replace(/\s+/g, '_').toLowerCase()}_hospital_info.md`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    
+    toast.success('Markdown file downloaded successfully');
   };
 
   // Define sections for the sidebar
@@ -1638,7 +1689,19 @@ export default function HospitalInfoForm() {
     }
   };
   
-  // Function to fetch the active file
+  /**
+   * Fetches the currently active hospital information file
+   * 
+   * This function:
+   * 1. Retrieves the active hospital information from the backend API
+   * 2. Validates that the file is structured in the compatible format
+   * 3. Parses and populates the form data from the retrieved JSON
+   * 4. Handles error cases with appropriate error messages
+   * 
+   * The function supports loading previously saved structured form data,
+   * but will not attempt to load free-form markdown that wasn't created 
+   * by the structured form.
+   */
   const fetchActiveFile = async () => {
     setIsLoadingActiveFile(true);
     // Don't set activeFileError for toasted messages
@@ -3078,7 +3141,7 @@ export default function HospitalInfoForm() {
         completionPercentage={calculateCompletionPercentage()}
         onSave={handleSubmit}
         onPreviewToggle={handlePreviewClick}
-        onDownload={downloadMarkdown}
+        onDownload={handleDownloadMarkdown}
         isSaving={saving}
         saveButtonText="Activate" // Change "Save Changes" to "Activate"
         invalidSections={attemptedActivation ? invalidSections : []}

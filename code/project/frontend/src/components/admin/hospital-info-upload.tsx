@@ -75,7 +75,16 @@ interface UserData {
   email?: string;
 }
 
-// Add a function to safely get uploader name
+/**
+ * Safely retrieves a user's name from the uploader mapping
+ * 
+ * This helper function safely gets the user name by ID from the uploader map,
+ * providing a fallback "Unknown User" when the ID is missing or not found.
+ * 
+ * @param id - User ID to lookup in the mapping
+ * @param uploaderMap - Dictionary of user IDs to display names
+ * @returns User's display name or "Unknown User" if not found
+ */
 function getUploaderName(id: string, uploaderMap: Record<string, string>): string {
   if (!id) return 'Unknown User';
   if (!uploaderMap) return 'Unknown User';

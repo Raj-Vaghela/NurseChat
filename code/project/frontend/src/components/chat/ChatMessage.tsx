@@ -229,7 +229,15 @@ const processMessageWithLinks = (message: string): React.ReactNode[] => {
   return parts;
 };
 
-// Function to extract links for thumbnail display
+/**
+ * Extracts URLs from a message string for thumbnail generation
+ * 
+ * This utility function parses the message text to identify any URLs
+ * that could be displayed as thumbnails in the chat interface.
+ * 
+ * @param message - The chat message text to parse
+ * @returns Array of URLs found in the message
+ */
 const extractLinksForThumbnails = (message: string): string[] => {
   return findUrls(message);
 };
