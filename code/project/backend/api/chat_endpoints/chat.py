@@ -719,7 +719,8 @@ Medical Context (from vector store):
 {vector_context if vector_context else "No medical context available."}
 
 Hospital Document (for hospital-related questions and directions):
-{document_text if hospital_info_available and not cached_content else "[Using cached hospital document for hospital-related information and directions.]" if hospital_info_available else "Hospital specific information is currently unavailable."}
+{document_text if hospital_info_available and not cached_content else "[Using cached hospital document for hospital-related information and directions.]" if hospital_info_available else 
+"Hospital specific information is currently unavailable."}
 
 {hospital_document_warnings}
 

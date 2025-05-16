@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     
     // Fetch the active hospital info
     const { data, error } = await adminSupabase
-      .from('hospital_info')
+      .from('hospital_info_files')
       .select('*')
       .eq('is_active', true)
       .maybeSingle()
