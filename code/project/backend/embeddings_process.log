@@ -84437,3 +84437,21 @@ data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAgICAgJCAkKCgkNDgwODRMRE
 2025-05-16 06:14:35,751 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-16T06%3A14%3A35.701541&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
 2025-05-16 06:14:35,803 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
 2025-05-16 06:14:35,805 - INFO - No files scheduled for activation at this time
+2025-05-16 06:15:35,829 - INFO - Checking for scheduled hospital info activations...
+2025-05-16 06:15:36,110 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-16 06:15:36,116 - INFO - Current active file: ID: 1e8dff84-2723-4a7d-8098-8acae45ca3db, Name: general_hospital_of_leicester_info.md, Version: 3
+2025-05-16 06:15:36,160 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-16T06%3A15%3A36.117543&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-16 06:15:36,198 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-16 06:15:36,200 - INFO - No files scheduled for activation at this time
+2025-05-16 06:16:36,200 - INFO - Checking for scheduled hospital info activations...
+2025-05-16 06:16:36,316 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-16 06:16:36,321 - INFO - Current active file: ID: 1e8dff84-2723-4a7d-8098-8acae45ca3db, Name: general_hospital_of_leicester_info.md, Version: 3
+2025-05-16 06:16:36,363 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-16T06%3A16%3A36.321751&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-16 06:16:36,405 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-16 06:16:36,406 - INFO - No files scheduled for activation at this time
+2025-05-16 06:17:36,415 - INFO - Checking for scheduled hospital info activations...
+2025-05-16 06:17:36,680 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&is_active=eq.True "HTTP/2 200 OK"
+2025-05-16 06:17:36,685 - INFO - Current active file: ID: 1e8dff84-2723-4a7d-8098-8acae45ca3db, Name: general_hospital_of_leicester_info.md, Version: 3
+2025-05-16 06:17:36,805 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=lt.2025-05-16T06%3A17%3A36.686678&scheduled_activation_time=not.is.null&is_active=is.false "HTTP/2 200 OK"
+2025-05-16 06:17:36,860 - INFO - HTTP Request: GET https://lhmvuasyptpxanaizmoh.supabase.co/rest/v1/hospital_info_files?select=%2A&scheduled_activation_time=not.is.null "HTTP/2 200 OK"
+2025-05-16 06:17:36,861 - INFO - No files scheduled for activation at this time
