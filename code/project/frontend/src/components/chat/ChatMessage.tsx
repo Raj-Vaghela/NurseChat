@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { Avatar } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { PaperclipIcon, FileIcon, FileTextIcon, ImageIcon, LinkIcon } from "lucide-react";
+import { PaperclipIcon, FileIcon, FileTextIcon, ImageIcon, LinkIcon, MinimizeIcon, MaximizeIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import ReactMarkdown from "react-markdown";
 
 interface ChatMessageProps {
   message: string;
@@ -245,6 +247,7 @@ const extractLinksForThumbnails = (message: string): string[] => {
 export function ChatMessage({ message, isBot, timestamp, documentData }: ChatMessageProps) {
   const [showDocumentDialog, setShowDocumentDialog] = useState(false);
   const [currentDocumentIndex, setCurrentDocumentIndex] = useState(0);
+  const [isFullScreen, setIsFullScreen] = useState(false);
   
   // Process message to display links
   const processedMessage = message; // Just display regular text without inline links
@@ -373,8 +376,18 @@ export function ChatMessage({ message, isBot, timestamp, documentData }: ChatMes
 
       {/* Document preview dialog */}
       {documentData && documentData.length > 0 && (
-        <Dialog open={showDocumentDialog} onOpenChange={setShowDocumentDialog}>
-          <DialogContent className="sm:max-w-lg max-h-[80vh] overflow-hidden">
+        <Dialog open={showDocumentDialog} onOpenChange={(open) => {
+          if (!open && isFullScreen) {
+            // If closing when in fullscreen, just exit fullscreen first
+            setIsFullScreen(false);
+            return;
+          }
+          setShowDocumentDialog(open);
+          if (!open) {
+            setIsFullScreen(false);
+          }
+        }}>
+          <DialogContent className={isFullScreen ? "sm:max-w-[90vw] w-[90vw] h-[85vh] max-h-[85vh] overflow-hidden" : "sm:max-w-lg max-h-[80vh] overflow-hidden"}>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 {getDocumentIcon(documentData[currentDocumentIndex])}
@@ -403,14 +416,20 @@ export function ChatMessage({ message, isBot, timestamp, documentData }: ChatMes
                   </button>
                 </div>
               )}
-              <div className="overflow-auto flex-grow border rounded-md p-4 bg-white dark:bg-gray-950 max-h-[60vh]">
+              <div className="relative overflow-auto flex-grow border rounded-md p-4 bg-white dark:bg-gray-950 max-h-[60vh]">
                 {documentData[currentDocumentIndex].fileType.startsWith('image/') && documentData[currentDocumentIndex].fileContent ? (
-                  <div className="flex justify-center">
-                    <img 
-                      src={`data:${documentData[currentDocumentIndex].fileType};base64,${documentData[currentDocumentIndex].fileContent}`} 
-                      alt={documentData[currentDocumentIndex].fileName}
-                      className="max-w-full max-h-[50vh] object-contain"
-                    />
+                  <div className="flex justify-center relative w-full h-full">
+                    <div className="overflow-auto max-h-[58vh] w-full flex items-center justify-center">
+                      <img 
+                        src={`data:${documentData[currentDocumentIndex].fileType};base64,${documentData[currentDocumentIndex].fileContent}`} 
+                        alt={documentData[currentDocumentIndex].fileName}
+                        className={`${isFullScreen ? 'max-w-[95%]' : 'max-h-[50vh] max-w-full'} object-contain`}
+                      />
+                    </div>
+                  </div>
+                ) : documentData[currentDocumentIndex].markdownContent ? (
+                  <div className="prose dark:prose-invert max-w-none">
+                    <ReactMarkdown>{documentData[currentDocumentIndex].markdownContent}</ReactMarkdown>
                   </div>
                 ) : (
                   <div className="prose dark:prose-invert max-w-none">
@@ -419,6 +438,15 @@ export function ChatMessage({ message, isBot, timestamp, documentData }: ChatMes
                     </p>
                   </div>
                 )}
+                
+                <Button 
+                  variant="secondary" 
+                  size="icon"
+                  onClick={() => setIsFullScreen(!isFullScreen)}
+                  className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
+                >
+                  {isFullScreen ? <MinimizeIcon className="h-3.5 w-3.5" /> : <MaximizeIcon className="h-3.5 w-3.5" />}
+                </Button>
               </div>
             </div>
           </DialogContent>

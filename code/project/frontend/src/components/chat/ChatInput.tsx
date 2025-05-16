@@ -576,7 +576,7 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
           }
         }
       }}>
-        <DialogContent className={isFullScreen ? "sm:max-w-[95vw] h-[90vh] max-h-[90vh]" : "sm:max-w-md"}>
+        <DialogContent className={isFullScreen ? "sm:max-w-[90vw] w-[90vw] h-[85vh] max-h-[85vh] overflow-hidden" : "sm:max-w-md"}>
           <DialogHeader className="flex flex-row justify-between items-center">
             <DialogTitle>Upload Documents</DialogTitle>
           </DialogHeader>
@@ -733,8 +733,16 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                       </div>
                       
                       {uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') ? (
-                    <div className="relative w-full">
-                      <img src={filePreview} alt="Preview" className={`${isFullScreen ? 'max-h-[65vh] max-w-full object-contain' : 'max-h-40 max-w-full'} mb-4 rounded-lg shadow-md mx-auto`} />
+                    <div className="relative w-full flex items-center justify-center">
+                      <div className={isFullScreen ? "w-full h-full flex items-center justify-center overflow-auto" : "w-full"}>
+                        <div className={`${isFullScreen ? 'overflow-auto max-h-[65vh] w-full' : ''}`}>
+                          <img 
+                            src={filePreview} 
+                            alt="Preview" 
+                            className={`${isFullScreen ? 'max-w-[90%] object-contain' : 'max-h-40 max-w-full'} mb-4 rounded-lg shadow-md mx-auto`} 
+                          />
+                        </div>
+                      </div>
                           {(uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') || uploadedFiles[currentPreviewIndex]?.type === 'application/pdf') && (
                         <Button 
                           variant="secondary" 
@@ -747,27 +755,29 @@ export function ChatInput({ onSendMessage, isLoading = false, draftMessage = '' 
                       )}
                     </div>
                       ) : (
-                    <div className={`relative mb-4 rounded-lg shadow-md overflow-hidden ${isFullScreen ? 'h-[65vh] w-full' : 'h-[200px] w-full max-w-[300px]'}`}>
-                      <object 
-                        data={filePreview} 
-                        type="application/pdf" 
-                        className="w-full h-full"
-                      >
-                        <div className="flex items-center justify-center w-full h-full bg-gray-100 dark:bg-gray-800 p-4 text-center">
-                          <div>
-                            <FileTextIcon className="w-10 h-10 text-red-500 mx-auto mb-2" />
-                            <p className="text-sm text-gray-600 dark:text-gray-300">PDF preview not available</p>
+                    <div className={`relative mb-4 rounded-lg shadow-md ${isFullScreen ? 'h-[65vh] w-full' : 'h-[200px] w-full max-w-[300px]'}`}>
+                      <div className="w-full h-full overflow-auto">
+                        <object 
+                          data={filePreview} 
+                          type="application/pdf" 
+                          className="w-full h-full"
+                        >
+                          <div className="flex items-center justify-center w-full h-full bg-gray-100 dark:bg-gray-800 p-4 text-center">
+                            <div>
+                              <FileTextIcon className="w-10 h-10 text-red-500 mx-auto mb-2" />
+                              <p className="text-sm text-gray-600 dark:text-gray-300">PDF preview not available</p>
+                            </div>
                           </div>
-                        </div>
-                      </object>
-                          {!isFullScreen && (uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') || uploadedFiles[currentPreviewIndex]?.type === 'application/pdf') && (
+                        </object>
+                      </div>
+                          {(uploadedFiles[currentPreviewIndex]?.type.startsWith('image/') || uploadedFiles[currentPreviewIndex]?.type === 'application/pdf') && (
                         <Button 
                           variant="secondary" 
                           size="icon"
                           onClick={() => setIsFullScreen(!isFullScreen)}
                           className="absolute top-2 right-2 h-7 w-7 bg-gray-800/70 hover:bg-gray-700/80 text-white shadow-md rounded-full"
                         >
-                          <MaximizeIcon className="h-3.5 w-3.5" />
+                          {isFullScreen ? <MinimizeIcon className="h-3.5 w-3.5" /> : <MaximizeIcon className="h-3.5 w-3.5" />}
                         </Button>
                       )}
                     </div>
